@@ -1,14 +1,14 @@
 # Offline decisions
 
-The test plan covers the public Rust interface and the pinned file adapter.
+These checks run in `remit/tests/offline.rs`. From `remit/`, run `cargo test --offline --locked --test offline` after fetching the locked dependencies. The generated cases use seed 29.
 
-| ID | Case | Oracle | Status |
+| ID | Case | Oracle | Passing evidence |
 | --- | --- | --- | --- |
-| R1 | Replay the documented request | Original independent Root receipt | Planned |
-| R2 | Remove coverage after withdrawal | Denied becomes Underdetermined | Planned |
-| R3 | Leave standing open or dispute it | Open and Conflict remain distinct | Planned |
-| R4 | Alter bytes, fields or limits | Reject input or report mismatch before disclosure | Planned |
-| R5 | Restrict a projection | Only the observer’s permitted information survives | Planned |
-| R6 | Vary JSON and receipt bytes | Round-trip a real record and reject altered meaning | Planned |
+| R1 | Replay the example | [Root byte vector](../../../tests/root.hex) | `independent_root_bytes`, `replay_from_separate_observer` |
+| R2 | Withdraw the only known route | Denied with coverage, Underdetermined without it | `covered_withdrawal_denies`, `withdrawal_without_inventory_stays_open` |
+| R3 | Leave standing open or dispute it | Open and Conflict remain distinct | `closed_routes_with_unknown_standing`, `decisive_conflict` |
+| R4 | Alter an input, version or limit | A host error differs from exhausted evaluation | `ambiguous_request_rejected_even_when_pinned`, `unsupported_version`, `bounded_delivery`, `exhaustion_remains_a_judgment` |
+| R5 | Restrict the projection | Reveal only what the observer may see | `occurrence_projection`, `verdict_projection`, `restricted_hides_existence`, `forged_judgment_fails_before_projection` |
+| R6 | Vary bytes and fuel | Reconstruct genuine records and reject altered evidence | `changed_evidence_never_replays`, `arbitrary_record_requires_reconstruction`, `replay_with_variable_fuel` |
 
-_Table 1. Each result has a separate check at the public boundary._
+_Table 1. The [public tests](../../../remit/tests/offline.rs) compare behavior at the Rust API._

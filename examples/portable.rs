@@ -392,11 +392,16 @@ fn emit(line: &str, name: &str, host: &Adapter) -> Result<(), Failure> {
 }
 
 fn measure(payload: &str, registry: &Records<'_>) -> Result<(), Failure> {
+    const WORLDS: u16 = 512;
+    let worlds = || payload.lines().filter(|s| s.starts_with("world-"));
+    if worlds().count() != usize::from(WORLDS) {
+        return Err("measure requires 512 benchmark worlds".into());
+    }
     let mut costs = [[0_u128; 11]; 3];
     for i in 0..11 {
         let start = Instant::now();
         let mut inputs = Vec::new();
-        for line in payload.lines().filter(|s| s.starts_with("world-")) {
+        for line in worlds() {
             let host = reconstruct(line, registry, 2)?.ok_or("invalid")?;
             inputs.push(EvaluationV1::load(&host, line.as_bytes()).map_err(|_| "load")?);
         }
@@ -418,7 +423,7 @@ fn measure(payload: &str, registry: &Records<'_>) -> Result<(), Failure> {
                 .iter_mut()
                 .zip([normalized - start, evaluated - normalized, end - evaluated])
         {
-            *column.get_mut(i).ok_or("batch")? = duration.as_nanos() / 512;
+            *column.get_mut(i).ok_or("batch")? = duration.as_nanos() / u128::from(WORLDS);
         }
     }
     for mut series in costs {

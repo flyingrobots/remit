@@ -30,5 +30,8 @@ The [native tests](../../../remit/tests/native.rs) run the binary in a temporary
 | Discover the projection through the native writer | `discovery_declares_a_generated_projection` |
 | Distinguish an encoded operand from a literal attached option | `attached_output_cannot_alias_an_encoded_operand` |
 | Validate the standalone version response | `version_control_uses_the_generated_message` |
+| Select a wire schema by its published identity and version | Planned. Check all three results |
+| Save to a literal name that resembles a dash-prefixed Linux path | Planned. Check the new file and the original input |
+| Leave an extra JSON Schema beside the generated files | Planned. The generator must identify the stale file |
 
 _Table 2. Runtime checks complement both read-only [regeneration checks](README.md#generate-the-contracts)._

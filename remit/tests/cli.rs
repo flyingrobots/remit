@@ -161,21 +161,29 @@ impl Case {
 
 #[test]
 fn schemas_describe_themselves() {
-    for (id, source) in [
+    for (id, version, source) in [
         (
             "remit.evaluation",
+            "1.0.0",
             include_str!("../../schemas/evaluation.json"),
         ),
         (
             "remit.verification",
+            "2.0.0",
             include_str!("../../schemas/verification.json"),
         ),
         (
             "remit.explanation",
+            "2.0.0",
             include_str!("../../schemas/explanation.json"),
         ),
     ] {
         let doc = schemas().iter().find(|row| row["id"] == id).unwrap();
+        assert_eq!(doc["version"], version, "{id}");
+        assert_eq!(
+            doc["schema"]["$id"],
+            format!("https://flyingrobots.dev/remit/schemas/{id}/{version}")
+        );
         assert_eq!(
             doc["schema"],
             serde_json::from_str::<Value>(source).unwrap()
@@ -581,6 +589,26 @@ fn attached_output_cannot_alias_an_encoded_operand() {
         .unwrap();
     assert_eq!(one(success(&result))["saved"], true);
     assert!(dir.join(output).is_file());
+}
+
+#[test]
+#[cfg(target_os = "linux")]
+fn dashed_marker_is_a_distinct_path() {
+    use std::{ffi::OsStr, os::unix::ffi::OsStrExt};
+    let case = Case::setup();
+    let dir = case.dir.path();
+    let pins = dir.join(OsStr::from_bytes(b"-\xff"));
+    let original = fs::read(dir.join("trust.json")).unwrap();
+    fs::write(&pins, &original).unwrap();
+    let result = isolated(dir)
+        .args(["evaluate", "request.json", "--evidence", "evidence"])
+        .arg(OsStr::from_bytes(b"--trust=-\xff"))
+        .arg("--out=-remit:os:2dff")
+        .output()
+        .unwrap();
+    assert_eq!(one(success(&result))["saved"], true);
+    assert!(dir.join("-remit:os:2dff").is_file());
+    assert_eq!(fs::read(pins).unwrap(), original);
 }
 
 #[test]

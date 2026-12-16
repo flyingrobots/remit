@@ -206,6 +206,19 @@ fn forged_judgment_fails_before_projection() {
 }
 
 #[test]
+fn decision_judgment_requires_a_string() {
+    let mut data: Value = serde_json::from_slice(&receipt()).unwrap();
+    data["judgment"] = json!({"Authorized": null});
+    let record = data.to_string();
+    let host = Pinned::load(TRUST).unwrap();
+    assert_eq!(
+        host.verify(record.as_bytes(), SNAPSHOT).err(),
+        Some(Error::InvalidReceipt)
+    );
+    assert_eq!(host.explain(record.as_bytes(), SNAPSHOT), "WITHHELD");
+}
+
+#[test]
 fn occurrence_projection() {
     assert_eq!(
         pin(REQUEST, SNAPSHOT, "Occurrence").explain(&receipt(), SNAPSHOT),

@@ -113,6 +113,10 @@ class Fixtures(unittest.TestCase):
             self.root / "study/results-v2.tsv", output / "second/results.tsv"
         )
 
+        self.call(
+            *PY, "-m", "rulings.compare_pair", str(output), cwd=self.root / "study"
+        )
+
     def test_invocation(self) -> None:
         out = self.work / "capture"
         out.mkdir()

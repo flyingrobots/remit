@@ -204,7 +204,15 @@ def check(suite: str, mode: str) -> None:
             raise
 
 
-if __name__ == "__main__":
+class Termination(KeyboardInterrupt):
+    """Unwind stage and process cleanup before restoring SIGTERM status."""
+
+
+def terminate(_number: int, _frame: object) -> None:
+    raise Termination
+
+
+def main() -> None:
     os.umask(0o077)
     mode = sys.argv[1]
     if mode == "stage":
@@ -213,3 +221,14 @@ if __name__ == "__main__":
         check(sys.argv[2], mode)
     else:
         raise ValueError("Unknown fixture mode")
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, terminate)
+    try:
+        main()
+    except Termination as failure:
+        for note in getattr(failure, "__notes__", ()):
+            print(note, file=sys.stderr)
+        signal.signal(signal.SIGTERM, signal.SIG_DFL)
+        signal.raise_signal(signal.SIGTERM)

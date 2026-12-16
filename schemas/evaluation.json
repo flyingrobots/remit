@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flyingrobots.dev/remit/schemas/remit.evaluation/1.0.0",
+  "title": "Decision at the supplied cut",
+  "type": "object",
+  "required": [
+    "_schema",
+    "event",
+    "id",
+    "judgment",
+    "saved",
+    "t",
+    "seq",
+    "run"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "_schema": {
+      "const": {
+        "id": "remit.evaluation",
+        "version": "1.0.0"
+      }
+    },
+    "event": {
+      "const": "result"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 64
+    },
+    "judgment": {
+      "enum": [
+        "Authorized",
+        "Denied",
+        "Underdetermined",
+        "Inconsistent"
+      ]
+    },
+    "saved": {
+      "type": "boolean"
+    },
+    "t": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "run": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

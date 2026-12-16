@@ -1,28 +1,32 @@
-# Save and verify a decision offline
+# Check a decision from the terminal
 
-Use `remit` to check a historical decision on your own machine. You need the receipt, the original evidence and an independent basis for trusting the inputs. This guide uses the [example request](../../../remit/examples/offline/request.json) and synthetic evidence shipped with the repository.
+Two records answer two different questions. A Parley-vous receipt records what the program did. A private Remit decision contains the request and canonical bytes an operator can verify against independent evidence. Reading either record grants no authority.
 
 ## Run the example
 
-Start in the repository root with Rust 1.100.1. Cargo downloads the locked dependencies on the first build. The binary itself works offline.
+Use Rust 1.100.1 and Cargo on macOS or Linux. Start at the repository root. The first build fetches locked dependencies. The binary runs locally without a service.
 
 ```sh
 (
     set -eu
     cargo build --locked --release --manifest-path remit/Cargo.toml
     export PATH="$PWD/remit/target/release:$PATH"
-    cd remit/examples/offline
+    inputs="$PWD/remit/examples/offline"
     umask 077
     work="$(mktemp -d)"
-    remit evaluate request.json --evidence evidence --trust trust.json > "${work:?}/receipt.json"
-    printf 'Saved %s/receipt.json\n' "$work" >&2
-    remit verify "${work:?}/receipt.json" --evidence evidence --trust trust.json --human
-    remit explain "${work:?}/receipt.json" --human
-    remit explain "${work:?}/receipt.json" --evidence evidence --trust trust.json --human
+    printf 'Operator directory %s\n' "$work" >&2
+    cd "$work"
+    remit evaluate "$inputs/request.json" --evidence "$inputs/evidence" \
+        --trust "$inputs/trust.json" --out decision.json > run.jsonl
+    remit verify decision.json --evidence "$inputs/evidence" \
+        --trust "$inputs/trust.json" --human
+    remit explain decision.json --human
+    remit explain decision.json --evidence "$inputs/evidence" \
+        --trust "$inputs/trust.json" --human
 )
 ```
 
-_Listing 1. Save an operator’s private record, check it and request two different views. The subshell prints the saved path on standard error and stops on failure. It leaves the example files untouched._
+_Listing 1. Save a decision in a fresh private directory and replay it with the [example trust file](../../../remit/examples/offline/trust.json). The directory also holds a copy of the evaluation stream. Keep it private._
 
 ```text
 Verified receipt 02cea3ef1a5fba70202f36d6489549cc9a820d5ee0e41d631d02ab5e1fd2a46c
@@ -31,53 +35,45 @@ WITHHELD
 Authorized
 ```
 
-_Listing 2. Standard output from the example. Verification reproduces the original [Root identity](../../../tests/root.hex). The first explanation lacks an observer policy. The second uses the example’s Verdict projection._
+_Listing 2. The decision matches the [Root identity](../../../tests/root.hex). The first explanation has no observer policy. The second uses the example’s Verdict projection._
 
-## Choose who sees what
+## Decide what to disclose
 
-`evaluate` and `verify` are privileged local operations. Run them only where the caller may read the original facts. Protect the output of `evaluate` as carefully as the evidence. A recipient who already has the private receipt can inspect its contents directly.
+The operator controls the input paths and supplies the trust file independently. The evidence directory holds a regular file named `snapshot.json`. The [Rust input guide](../offline/README.md#choose-the-trust-boundary) describes the limits and trust assumptions.
 
-`explain` produces a projection for an observer. The host chooses the trust file and controls the paths. Give the observer only the output. Never expose the private files or let a remote caller choose policy. Without the two options, the command withholds even the existence of a receipt. With both options it checks the evidence before returning a permitted view.
-
-| Command | Result on standard output | Meaning of exit 0 |
+| Operation | Result | Meaning |
 | --- | --- | --- |
-| `evaluate REQUEST --evidence DIR --trust FILE` | Private [decision](../../../schemas/decision.json) | The evaluator produced one of the four judgments. |
-| `verify RECEIPT --evidence DIR --trust FILE` | [Verification](../../../schemas/verification.json) | The receipt matches the historical reconstruction. |
-| `explain RECEIPT [--evidence DIR --trust FILE]` | [Explanation](../../../schemas/explanation.json) | The host returned a projection, possibly WITHHELD. |
+| `evaluate REQUEST --evidence DIR --trust FILE [--out FILE]` | [Evaluation](../../../schemas/evaluation.json) | The evaluator reached one of the four judgments. The result includes the decision identity and whether a file was saved. |
+| `verify DECISION --evidence DIR --trust FILE` | [Verification](../../../schemas/verification.json) | The independent replay matched the saved [private decision](../../../schemas/decision.json). A denial can verify successfully. |
+| `explain DECISION [--evidence DIR --trust FILE]` | [Explanation](../../../schemas/explanation.json) | Only the permitted projection is returned. Give the observer that projection alone. |
 
-_Table 1. A matching denial verifies successfully. No exit status grants authority._
+_Table 1. An exit status describes the operation. No operation carries out the proposed action._
 
-## Use your own evidence
+With neither option, `explain` returns `WITHHELD` without opening the decision. Supplying only one option is an error. With both, missing files, rejected inputs and restricted access give the same projection. Use privileged `verify` to investigate a mismatch. The tool does not conceal filesystem access or timings from a local operator.
 
-The directory must contain a regular file named `snapshot.json`. The [Rust input guide](../offline/README.md#choose-the-trust-boundary) describes each field and byte limit. The [example trust file](../../../remit/examples/offline/trust.json) contains SHA-256 digests of the exact request and snapshot files plus the projection. Obtain these values through a channel you trust independently of the producer. Reformatting either input changes its digest.
+`--out` creates a new file with permissions at most `0600`. Choose a private directory. Existing files are refused. A failed write can leave a partial file. Check the exit status and verify the decision before using it. With `--dry-run`, evaluation still checks the inputs and records the run, but skips the private file.
 
-Keep the original snapshot and the trust inputs for the historical cut. The receipt embeds the original request text and identifies the snapshot. A compact receipt can omit the detailed transcript. Supply the original snapshot even if the latest policy happens to give the same answer.
+## Read a run
 
-## Integrate with a shell
+Parley-vous starts the machine stream with `run`. The bootstrap record names the execution receipt in `paths.receipt`. A successful evaluation emits a `result` with schema `remit.evaluation`, then `end`. Read JSON Lines on both streams. Check `_schema.id` and `_schema.version` on each line. Use `--human` or `--humanize` for prose.
 
-Machine output uses one JSON object per line. Check the exit status before consuming a saved record. A failed command may leave an empty or incomplete redirected file. Use a fresh private destination for each evaluation. Avoid redirecting output over any input.
+Protect the execution receipt. It includes the arguments, resolved file paths and result. A filename itself can disclose information. Keep secrets out of arguments. Remit never sends the private request or canonical bytes to the writer. The invocation identity describes the arguments. Use the decision identity and the independently pinned inputs to check a particular history.
 
 ```sh
 remit/target/release/remit --schema
 remit/target/release/remit verify --help
-remit/target/release/remit --help --human
+remit/target/release/remit --version
 ```
 
-_Listing 3. From the repository root, inspect all six schemas through the [schema envelope](../../../schemas/schema.json), the verification command and its applicable schemas, then human help._
+_Listing 3. Inspect the native catalogue, command-specific contracts and standalone [version message](../../../schemas/version.json). Discovery creates an invocation receipt. The version query runs without one._
 
-Use `--human` or `--humanize` for prose. The human summary omits the private receipt. Use machine output when you need a replayable file. The `--schema` command always returns JSON Lines.
+Application errors go to standard error. Exit 1 means an operation failed. Exit 2 covers unpaired explanation options. Exit 3 signals a startup failure, including an invalid command. Exit 4 signals a writer or lifecycle failure. A broken stream can prevent a complete message.
 
-Exit 2 indicates incorrect arguments. Exit 1 signals a read, input, verification, evaluation or output failure. Machine errors use the [error schema](../../../schemas/error.json) on standard error. A broken stream or abrupt termination can prevent a complete message. Do not infer permission from missing output.
+## Generate the contracts
 
-For `explain`, missing files, rejected inputs and restricted access give the same WITHHELD projection. Use privileged `verify` to investigate a mismatch. The tool does not conceal filesystem access or timings from a local operator.
+The [command declaration](../../../remit/cli/remit.graphql) defines the arguments and effects. The [message declaration](../../../remit/cli/messages.graphql) defines the result bodies, version message and private decision. The [generator](../../../tools/messages/src/main.rs) lowers the SDL with Wesley and calls `wesley-parley-vous` for Rust and JSON Schema. It supplies the Remit schema URLs, the writer’s envelope fields and private file constraints. Parley-vous owns the lifecycle, discovery and error schemas.
 
-## Change the command line
-
-Edit [the Wesley declaration](../../../remit/cli/remit.graphql) to change a command, positional argument or file option. The binary uses the [generated Rust parser](../../../remit/cli/generated/cli.rs) and each command’s declared intent for help. Building and running Remit requires no Wesley installation.
-
-The [adapter](../../../remit/src/arguments.rs) keeps native paths intact. It requires separate option values and enforces the pair on `explain`. Supply both options or omit both. Supplying only one is a usage error. Remit owns the global output controls, the [JSON Lines schema envelope](../../../schemas/schema.json) and the decision to disclose a projection.
-
-For regeneration, use [the Wesley CLI revision pinned in CI](https://github.com/flyingrobots/wesley-cli/tree/d64d694da7705982029a820ee00281ed28ab339c) in a sibling checkout named `wesley-cli`. From the Remit repository root, run Listing 4.
+Use the [pinned Wesley CLI revision](https://github.com/flyingrobots/wesley-cli/tree/d64d694da7705982029a820ee00281ed28ab339c) in a sibling checkout named `wesley-cli`. From the Remit repository root run Listing 4.
 
 ```sh
 (
@@ -85,13 +81,15 @@ For regeneration, use [the Wesley CLI revision pinned in CI](https://github.com/
     cargo build --locked --manifest-path ../wesley-cli/Cargo.toml \
         -p wesley-cli-bin --target-dir target/wesley
     target/wesley/debug/wesley-cli generate remit/cli/remit.graphql \
-        --target rust --out-dir remit/cli/generated
+        --target rust --parley-vous --out-dir remit/cli/generated
+    cargo run --locked --manifest-path tools/messages/Cargo.toml -- generate
     target/wesley/debug/wesley-cli check remit/cli/remit.graphql \
-        --target rust --out-dir remit/cli/generated
-    cargo test --locked --manifest-path remit/Cargo.toml --test cli
+        --target rust --parley-vous --out-dir remit/cli/generated
+    cargo run --locked --manifest-path tools/messages/Cargo.toml -- check
+    cargo test --locked --manifest-path remit/Cargo.toml
 )
 ```
 
-_Listing 4. Regenerate the parser and its [provenance](../../../remit/cli/generated/cli.provenance.json) together. To verify an existing checkout, skip the generation step. The [Wesley CI job](../../../.github/workflows/replay.yml) runs the read-only check._
+_Listing 4. To check an existing checkout, skip the two generation commands. The [CI workflow](../../../.github/workflows/replay.yml) checks both sets of outputs._
 
-Commit the declaration, parser and provenance together. Keep the generated bytes intact. Run the [CLI test plan](test-plan.md) to check compatibility with existing callers.
+Commit the SDL with the [parser](../../../remit/cli/generated/cli.rs), its [provenance](../../../remit/cli/generated/cli.provenance.json), the [Rust messages](../../../remit/cli/messages.rs) and the generated schemas. The [test plan](test-plan.md) covers disclosure, replay and the native run lifecycle.

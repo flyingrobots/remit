@@ -17,10 +17,10 @@ A Rust project can depend on the local package at `remit/`. Set the path relativ
 
 ```toml
 [dependencies]
-remit = { path = "../remit/remit" }
+remit = { path = "../remit/remit", default-features = false }
 ```
 
-_Listing 2. An illustrative local dependency for a checkout named `remit`._
+_Listing 2. A local library dependency for a checkout named `remit`. Disabling the CLI feature leaves out the native Parley-vous runtime._
 
 ## Choose the trust boundary
 

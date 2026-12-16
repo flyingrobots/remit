@@ -8,7 +8,7 @@ The [portable fixtures](portable/source/cases.tsv) ask both questions. The first
 
 ## Check a decision from the terminal
 
-[Run the command line example](docs/topics/cli/README.md) to save a receipt, verify it offline and see how an observer’s policy changes the answer you may disclose. Rust 1.100.1 and Cargo are sufficient.
+[Run the command line example](docs/topics/cli/README.md) to save a receipt, verify it offline and see how an observer’s policy changes the answer you may disclose. The native CLI uses Parley-vous on macOS and Linux. Build with Rust 1.100.1 and Cargo.
 
 ## Use the Rust library
 

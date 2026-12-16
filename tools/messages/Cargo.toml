@@ -1,0 +1,13 @@
+[package]
+name = "remit-messages"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[workspace]
+
+[dependencies]
+serde_json = "=1.0.150"
+wesley-core = { version = "=0.3.0-alpha.4", default-features = false }
+wesley-parley-vous = "=0.1.0-alpha.3"

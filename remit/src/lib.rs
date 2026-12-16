@@ -20,6 +20,14 @@
 #![forbid(unsafe_code)]
 #![deny(missing_docs, clippy::arithmetic_side_effects)]
 
+extern crate alloc;
+
+/// Generated transport types. Reconstruct a decision with [`Pinned::verify`] before trusting a claim.
+#[rustfmt::skip]
+#[allow(missing_docs,reason="Generated message bindings carry the SDL documentation")]
+#[path = "../cli/messages.rs"]
+pub mod messages;
+
 mod input;
 mod record;
 mod trust;

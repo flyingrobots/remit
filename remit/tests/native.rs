@@ -1,6 +1,7 @@
 //! Exercise the native writer from an isolated operator directory.
 #![forbid(unsafe_code)]
 use serde_json::Value;
+use std::os::unix::fs::PermissionsExt;
 use std::{
     fs,
     path::Path,
@@ -61,7 +62,37 @@ fn native_run_and_private_decision_are_distinct() {
         serde_json::from_slice(&fs::read(root.join("decision.json")).unwrap()).unwrap();
     assert_eq!(private["_schema"]["id"], "remit.decision");
     assert_eq!(result["id"], private["id"]);
-    let receipt = fs::read(root.join(rows[0]["paths"]["receipt"].as_str().unwrap())).unwrap();
+    let history_file = rows[0]["paths"]["receipt"].as_str().unwrap();
+    let decoded = parley_vous::read::read_receipt_file(
+        &parley_vous::NativeFilesystem::default(),
+        &parley_vous::NativeEnvironment,
+        history_file,
+        &parley_vous::read::ReadOptions::default(),
+    )
+    .unwrap();
+    assert_eq!(decoded.defects.len(), 0);
+    assert!(decoded.records.iter().all(|r| r.violations.is_empty()));
+    let receipt = fs::read(history_file).unwrap();
+    assert_eq!(
+        fs::metadata(root.join("decision.json"))
+            .unwrap()
+            .permissions()
+            .mode()
+            & 0o077,
+        0
+    );
+    let refused = call(
+        root,
+        &[
+            "verify",
+            history_file,
+            "--trust",
+            "trust.json",
+            "--evidence",
+            "evidence",
+        ],
+    );
+    assert_eq!(refused.status.code(), Some(1));
     for records in [&out.stdout, &receipt] {
         for line in lines(records) {
             assert!(line.get("request_json").is_none());

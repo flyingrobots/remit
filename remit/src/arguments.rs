@@ -1,81 +1,64 @@
-//! Adapt native file names and Remit's disclosure rules to the Wesley grammar.
-use crate::{
-    Failure,
-    cli::{self, CliAction, CliArgs},
+//! Preserve native paths through Wesley's string parser and Parley-vous history.
+use std::{
+    collections::BTreeMap,
+    ffi::{OsStr, OsString},
+    fmt::Write,
+    os::unix::ffi::OsStrExt,
+    path::{Path, PathBuf},
 };
-use std::{ffi::OsString, path::PathBuf};
 
-pub(crate) struct Inputs {
-    pub path: PathBuf,
-    pub evidence: PathBuf,
-    pub trust: PathBuf,
+#[derive(Default)]
+pub(crate) struct Invocation {
+    pub tokens: Vec<String>,
+    paths: BTreeMap<String, PathBuf>,
 }
 
-pub(crate) enum Command {
-    Help(Option<&'static str>),
-    Schemas,
-    Withheld,
-    Evaluate(Inputs),
-    Verify(Inputs),
-    Explain(Inputs),
-}
-
-// Wesley parses strings. Pass the index of every path, even a UTF-8 path,
-// so no file name can collide with a placeholder or suffer a lossy conversion.
-// Remit v0.1 accepts separate, nonempty operands without a leading dash.
-fn token(index: usize, arg: &OsString) -> Result<String, Failure> {
-    if arg.is_empty() || arg == "-" || arg == "--" {
-        return Err(Failure::Usage);
-    }
-    if index == 0 || arg.as_encoded_bytes().starts_with(b"-") {
-        let name = arg.to_str().ok_or(Failure::Usage)?;
-        if name.contains('=') {
-            return Err(Failure::Usage);
+impl Invocation {
+    pub(crate) fn new(args: impl Iterator<Item = OsString>) -> Self {
+        let mut invocation = Self::default();
+        let mut options = true;
+        for arg in args {
+            let token = if options && arg.as_bytes().starts_with(b"--") {
+                if arg == "--" {
+                    options = false;
+                }
+                // Escape a joined value exactly as we would a separate operand.
+                if let Some(at) = arg.as_bytes().iter().position(|b| *b == b'=') {
+                    let (flag, value) = arg.as_bytes().split_at(at);
+                    let flag = invocation.encode(OsStr::from_bytes(flag));
+                    let operand = OsStr::from_bytes(value.strip_prefix(b"=").unwrap_or(value));
+                    format!("{flag}={}", invocation.encode(operand))
+                } else {
+                    invocation.encode(&arg)
+                }
+            } else {
+                invocation.encode(&arg)
+            };
+            invocation.tokens.push(token);
         }
-        return Ok(name.to_owned());
+        invocation
     }
-    Ok(index.to_string())
-}
 
-pub(crate) fn parse(raw: &[OsString]) -> Result<Command, Failure> {
-    if matches!(raw, [arg] if arg == "--schema") {
-        return Ok(Command::Schemas);
+    fn encode(&mut self, arg: &OsStr) -> String {
+        const PREFIX: &str = "remit:os:";
+        if let Some(text) = arg.to_str().filter(|s| !s.starts_with(PREFIX)) {
+            return text.to_owned();
+        }
+        // Escape reserved names too. An invalid flag must stay an invalid flag.
+        let mut key = String::from(PREFIX);
+        if arg.as_bytes().starts_with(b"-") {
+            key.insert(0, '-');
+        }
+        for byte in arg.as_bytes() {
+            let _ = write!(key, "{byte:02x}");
+        }
+        self.paths.insert(key.clone(), PathBuf::from(arg));
+        key
     }
-    let tokens = raw
-        .iter()
-        .enumerate()
-        .map(|(i, arg)| token(i, arg))
-        .collect::<Result<Vec<_>, _>>()?;
-    let path = |index: &str| {
-        let i = index.parse::<usize>().map_err(|_| Failure::Usage)?;
-        raw.get(i).map(PathBuf::from).ok_or(Failure::Usage)
-    };
-    let inputs = |file: &str, evidence: &str, trust: &str| -> Result<Inputs, Failure> {
-        Ok(Inputs {
-            path: path(file)?,
-            evidence: path(evidence)?,
-            trust: path(trust)?,
-        })
-    };
-    match cli::parse(&tokens).map_err(|_| Failure::Usage)? {
-        CliAction::Help { command, .. } => Ok(Command::Help(command)),
-        CliAction::Version { .. } => Err(Failure::Usage),
-        CliAction::Command(CliArgs::Evaluate(args)) => Ok(Command::Evaluate(inputs(
-            &args.request,
-            &args.evidence,
-            &args.trust,
-        )?)),
-        CliAction::Command(CliArgs::Verify(args)) => Ok(Command::Verify(inputs(
-            &args.receipt,
-            &args.evidence,
-            &args.trust,
-        )?)),
-        CliAction::Command(CliArgs::Explain(args)) => match (args.evidence, args.trust) {
-            (Some(evidence), Some(trust)) => {
-                Ok(Command::Explain(inputs(&args.receipt, &evidence, &trust)?))
-            }
-            (None, None) => Ok(Command::Withheld),
-            _ => Err(Failure::Usage),
-        },
+
+    pub(crate) fn path<'a>(&'a self, arg: &'a str) -> &'a Path {
+        self.paths
+            .get(arg)
+            .map_or_else(|| Path::new(arg), PathBuf::as_path)
     }
 }

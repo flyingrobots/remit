@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flyingrobots.dev/remit/schemas/remit.version/1.0.0",
+  "title": "Tool version",
+  "description": "Standalone Wesley control. No invocation is started.",
+  "type": "object",
+  "required": [
+    "_schema",
+    "event",
+    "version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "_schema": {
+      "type": "object",
+      "required": [
+        "id",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "const": "remit.version"
+        },
+        "version": {
+          "const": "1.0.0"
+        }
+      }
+    },
+    "event": {
+      "const": "version"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

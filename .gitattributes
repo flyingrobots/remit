@@ -8,3 +8,6 @@ src/**/*.rs text eol=lf
 tests/coverage.rs text eol=lf
 tests/coverage/**/*.rs text eol=lf
 study/**/*.py text eol=lf
+
+# Exact bytes pinned by the offline example.
+remit/examples/offline/**/*.json text eol=lf

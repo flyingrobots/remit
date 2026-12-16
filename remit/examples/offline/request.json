@@ -1,0 +1,20 @@
+{
+  "format": "remit.request.v1",
+  "request": {
+    "actor": 1,
+    "represented": 1,
+    "permission": "Submit",
+    "scope": {
+      "resources": 1,
+      "audience": 4,
+      "purpose": 1,
+      "package": 1,
+      "basis": 1,
+      "parent": null,
+      "target": 7,
+      "budget": 10
+    },
+    "payload": null,
+    "subject": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

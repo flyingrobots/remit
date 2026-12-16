@@ -39,3 +39,22 @@ jobs:
           test ! -e "$CARGO_BUILD_TARGET_DIR"
           test ! -e "$CARGO_BUILD_BUILD_DIR"
       - run: make -C fixtures native SUITE=oracle PYTHON=python3
+
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: remit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cargo fetch --locked
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --offline --locked --all-targets -- -D warnings
+      - run: cargo test --locked --offline
+      - run: cargo test --locked --offline --release
+      - run: cargo doc --locked --offline --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings

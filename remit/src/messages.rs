@@ -1,5 +1,5 @@
 //! This module owns JSON Lines, opt-in prose and published schemas.
-use crate::{Failure, arguments::Action};
+use crate::{Failure, cli};
 use remit::{Decision, Error, Judgment};
 use serde_json::{Value, json};
 
@@ -64,15 +64,7 @@ pub(crate) fn explanation(answer: &str, human: bool) -> Result<Vec<u8>, Failure>
     encode(&json!({"_schema":meta("explanation"),"event":"explanation","projection":answer}))
 }
 
-fn success(action: Action) -> &'static str {
-    match action {
-        Action::Evaluate => "remit.decision",
-        Action::Verify => "remit.verification",
-        Action::Explain => "remit.explanation",
-    }
-}
-
-pub(crate) fn schemas(only: Option<Action>) -> Result<Vec<u8>, Failure> {
+pub(crate) fn schemas(only: Option<&str>) -> Result<Vec<u8>, Failure> {
     let mut lines = Vec::new();
     for source in SCHEMAS {
         let schema: Value = serde_json::from_str(source).map_err(|_| Failure::Encoding)?;
@@ -83,7 +75,7 @@ pub(crate) fn schemas(only: Option<Action>) -> Result<Vec<u8>, Failure> {
             .pointer("/id/const")
             .and_then(Value::as_str)
             .ok_or(Failure::Encoding)?;
-        if only.is_some_and(|a| id != success(a) && id != "remit.error") {
+        if only.is_some_and(|success| id != success && id != "remit.error") {
             continue;
         }
         if !lines.is_empty() {
@@ -95,30 +87,31 @@ pub(crate) fn schemas(only: Option<Action>) -> Result<Vec<u8>, Failure> {
     Ok(lines)
 }
 
-fn topic(action: Option<Action>) -> (&'static str, &'static str) {
-    match action {
-        Some(Action::Evaluate) => (
+pub(crate) fn help(command: Option<&str>, human: bool) -> Result<Vec<u8>, Failure> {
+    let name = command.unwrap_or(cli::TOOL);
+    let description = match command {
+        Some(id) => cli::lookup(id).ok_or(Failure::Encoding)?.intent,
+        None => {
+            "Check an offline authority decision. No command grants authority or executes an action."
+        }
+    };
+    // Document the paired options and the specific output contracts for each operation.
+    let (usage, success) = match command {
+        Some("evaluate") => (
             "remit evaluate REQUEST --evidence DIR --trust FILE",
-            "Evaluate at a pinned cut. Save the private JSON line for replay. Success means the decision was computed.",
+            Some("remit.decision"),
         ),
-        Some(Action::Verify) => (
+        Some("verify") => (
             "remit verify RECEIPT --evidence DIR --trust FILE",
-            "Replay the original request. Success means the receipt matches, even for a denial.",
+            Some("remit.verification"),
         ),
-        Some(Action::Explain) => (
+        Some("explain") => (
             "remit explain RECEIPT [--evidence DIR --trust FILE]",
-            "Return only the approved projection. Missing or unverifiable evidence returns WITHHELD.",
+            Some("remit.explanation"),
         ),
-        None => (
-            "remit <evaluate|verify|explain> --help",
-            "Check an offline authority decision. No command grants authority or executes an action.",
-        ),
-    }
-}
-
-pub(crate) fn help(action: Option<Action>, human: bool) -> Result<Vec<u8>, Failure> {
-    let name = action.map_or("remit", Action::name);
-    let (usage, description) = topic(action);
+        None => ("remit <evaluate|verify|explain> --help", None),
+        _ => return Err(Failure::Encoding),
+    };
     let options = "DIR contains snapshot.json. FILE is independent operator configuration. Use --human or --humanize for prose, --help for usage, and remit --schema for JSON Schemas.";
     if human {
         return Ok(format!("{usage}\n\n{description}\n\n{options}").into_bytes());
@@ -128,7 +121,7 @@ pub(crate) fn help(action: Option<Action>, human: bool) -> Result<Vec<u8>, Failu
         "usage":usage,"description":description,"options":options}),
     )?;
     result.push(b'\n');
-    result.extend(schemas(action)?);
+    result.extend(schemas(success)?);
     Ok(result)
 }
 

@@ -7,18 +7,21 @@ Use `remit` to check a historical decision on your own machine. You need the rec
 Start in the repository root with Rust 1.100.1. Cargo downloads the locked dependencies on the first build. The binary itself works offline.
 
 ```sh
-cargo build --locked --release --manifest-path remit/Cargo.toml
-export PATH="$PWD/remit/target/release:$PATH"
-cd remit/examples/offline
-umask 077
-work="$(mktemp -d)"
-remit evaluate request.json --evidence evidence --trust trust.json > "$work/receipt.json"
-remit verify "$work/receipt.json" --evidence evidence --trust trust.json --human
-remit explain "$work/receipt.json" --human
-remit explain "$work/receipt.json" --evidence evidence --trust trust.json --human
+(
+    set -eu
+    cargo build --locked --release --manifest-path remit/Cargo.toml
+    export PATH="$PWD/remit/target/release:$PATH"
+    cd remit/examples/offline
+    umask 077
+    work="$(mktemp -d)"
+    remit evaluate request.json --evidence evidence --trust trust.json > "${work:?}/receipt.json"
+    remit verify "${work:?}/receipt.json" --evidence evidence --trust trust.json --human
+    remit explain "${work:?}/receipt.json" --human
+    remit explain "${work:?}/receipt.json" --evidence evidence --trust trust.json --human
+)
 ```
 
-_Listing 1. Save an operator’s private record, check it and request two different views. The commands leave the example files untouched._
+_Listing 1. Save an operator’s private record, check it and request two different views. The subshell stops on failure. It leaves the example files untouched._
 
 ```text
 Verified receipt 02cea3ef1a5fba70202f36d6489549cc9a820d5ee0e41d631d02ab5e1fd2a46c
@@ -54,12 +57,12 @@ Keep the original snapshot and the trust inputs for the historical cut. The rece
 Machine output uses one JSON object per line. Check the exit status before consuming a saved record. A failed command may leave an empty or incomplete redirected file. Use a fresh private destination for each evaluation. Avoid redirecting output over any input.
 
 ```sh
-remit --schema
-remit verify --help
-remit --help --human
+remit/target/release/remit --schema
+remit/target/release/remit verify --help
+remit/target/release/remit --help --human
 ```
 
-_Listing 3. Inspect all six schemas through the [schema envelope](../../../schemas/schema.json), the verification command and its applicable schemas, then human help._
+_Listing 3. From the repository root, inspect all six schemas through the [schema envelope](../../../schemas/schema.json), the verification command and its applicable schemas, then human help._
 
 Use `--human` or `--humanize` for prose. The human summary omits the private receipt. Use machine output when you need a replayable file. The `--schema` command always returns JSON Lines.
 

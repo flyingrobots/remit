@@ -9,5 +9,8 @@ From `remit/`, run `cargo test --offline --locked --test cli` after fetching the
 | C3 | Bad input, changed record or invocation | Typed error, nonzero exit and empty standard output | `a_single_changed_receipt_fails_verification`, `a_later_snapshot_cannot_replace_the_original`, `bounded_file_reader`, `duplicate_trust_option_fails` |
 | C4 | Machine output | Published schemas validate each type | `schemas_describe_themselves`, `help_lists_success_and_error_schemas` |
 | C5 | Human output | Both flags select the same prose | `human_switch_and_alias` |
+| C6 | Compare access levels | No projection exceeds its policy | `observer_can_learn_only_occurrence`, `restricted_is_identical_to_missing` |
+| C7 | Vary file bytes and flags with seed 30 | Invalid files cannot disclose a decision and unknown options fail | `arbitrary_short_file_cannot_establish_a_record`, `unknown_options_never_select_an_operation` |
+| C8 | Read every help line | Root schemas match the published set | `root_help_includes_the_published_contracts` |
 
 _Table 1. Successful verification concerns a receipt. An invocation has no power to carry out the requested action._

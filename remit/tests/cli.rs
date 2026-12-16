@@ -285,3 +285,64 @@ fn human_switch_and_alias() {
     assert!(prose.contains("Authorized"));
     assert!(!prose.contains("request_json"));
 }
+
+#[test]
+fn root_help_includes_the_published_contracts() {
+    let out = run(&["--help"]);
+    let docs = schemas();
+    let mut lines = std::str::from_utf8(success(&out)).unwrap().lines();
+    let first = validate(lines.next().unwrap().as_bytes(), &docs);
+    assert_eq!(first["command"], "remit");
+    let rest: Vec<_> = lines.map(|s| validate(s.as_bytes(), &docs)).collect();
+    assert_eq!(rest, docs);
+}
+
+#[test]
+fn observer_can_learn_only_occurrence() {
+    let case = Case::setup();
+    case.save();
+    case.policy("Occurrence");
+    let answer = case.invoke("explain", "saved decision.json");
+    assert_eq!(one(success(&answer))["projection"], "Reported");
+}
+
+#[test]
+fn restricted_is_identical_to_missing() {
+    let case = Case::setup();
+    case.save();
+    case.policy("Restricted");
+    let answer = case.invoke("explain", "saved decision.json");
+    let absent = case.invoke("explain", "absent");
+    assert_eq!(success(&answer), success(&absent));
+    assert_eq!(one(success(&answer))["projection"], "WITHHELD");
+}
+
+impl Case {
+    fn policy(&self, projection: &str) {
+        let path = self.dir.path().join("trust.json");
+        let mut trust: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+        trust["projection"] = Value::from(projection);
+        fs::write(&path, trust.to_string()).unwrap();
+    }
+}
+
+use proptest::prelude::*;
+proptest! {
+    #![proptest_config(ProptestConfig { cases: 16, failure_persistence: None,
+        rng_seed: proptest::test_runner::RngSeed::Fixed(30), ..ProptestConfig::default() })]
+    #[test]
+    fn arbitrary_short_file_cannot_establish_a_record(bytes in proptest::collection::vec(any::<u8>(),0..512)) {
+        let case=Case::setup();
+        fs::write(&case.record,bytes).unwrap();
+        let check=case.invoke("verify","saved decision.json");
+        prop_assert_eq!(check.status.code(),Some(1));
+        let answer=case.invoke("explain","saved decision.json");
+        let data=one(success(&answer));prop_assert_eq!(data["projection"].as_str(), Some("WITHHELD"));
+    }
+
+    #[test]
+    fn unknown_options_never_select_an_operation(flag in "--unknown-[a-z]{0,16}"){
+        let out=run(&["explain","absent",&flag]);
+        failure(&out,2,"usage");
+    }
+}

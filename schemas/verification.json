@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flyingrobots.dev/remit/schemas/remit.verification/1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "_schema",
+    "event",
+    "id",
+    "verified",
+    "judgment"
+  ],
+  "properties": {
+    "_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "const": "remit.verification"
+        },
+        "version": {
+          "const": "1.0.0"
+        }
+      }
+    },
+    "event": {
+      "const": "verification"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "verified": {
+      "const": true
+    },
+    "judgment": {
+      "enum": [
+        "Authorized",
+        "Denied",
+        "Underdetermined",
+        "Inconsistent"
+      ]
+    }
+  }
+}

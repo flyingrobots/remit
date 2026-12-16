@@ -1,0 +1,3 @@
+jim	jim 1 4096 131072	right.6.0.1.4 inventory.1.6 clear.1.0 fresh.1 accepted.1.base
+bad-submission	jim 1 4096 131072	right.6.0.1.4 inventory.1.6 clear.1.0 fresh.1 accepted.1.base rejected.1.base
+wrong-submission	jim 1 4096 131072	right.6.0.1.4 inventory.1.6 clear.1.0 fresh.1 accepted.2.base

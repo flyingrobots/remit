@@ -1,0 +1,53 @@
+name: remit-fixtures
+services:
+  check:
+    image: rust:1.100.1-trixie@sha256:df62ac7989cb1de3fe91497ed50fdb5148534baafcb75bdabef0a5f7b965f7a2
+    pull_policy: never
+    working_dir: /tmp
+    init: true
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 2
+    mem_limit: 3g
+    pids_limit: 192
+    logging:
+      driver: none
+    tmpfs:
+      - /tmp:size=1610612736,exec,mode=1777
+    environment:
+      HOME: /tmp
+      CARGO_HOME: /tmp/cargo
+      CARGO_INCREMENTAL: "0"
+      CARGO_NET_OFFLINE: "true"
+      RUSTUP_TOOLCHAIN: "1.100.1"
+      PATH: /tools/python/bin:/tools/bun:/tools/node:/usr/local/cargo/bin:/usr/local/bin:/usr/bin:/bin
+      LD_LIBRARY_PATH: /tools/python/lib
+    volumes:
+      - type: bind
+        source: ${REMIT_FIXTURE_DIR:?Stage the private fixtures first}
+        target: /inputs
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: image
+        source: python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+        target: /tools/python
+        read_only: true
+        image:
+          subpath: usr/local
+      - type: image
+        source: oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18
+        target: /tools/bun
+        read_only: true
+        image:
+          subpath: usr/local/bin
+      - type: image
+        source: node:26-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818
+        target: /tools/node
+        read_only: true
+        image:
+          subpath: usr/local/bin
+    entrypoint: ["python3", "-IB", "/inputs/run.py"]
+    command: ["all"]

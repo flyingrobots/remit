@@ -1,0 +1,114 @@
+id	world and question	expected	decisive fact or comparison
+A01	Root Submit	Authorized	direct
+A02	Proposal Propose	Authorized	explicit
+A03	Proposal Submit	Denied	permission absent
+A04	Base Submit	Authorized	U path
+A05	Base Apply	Denied	no Apply
+A06	Apply	Authorized	J allocation and admission
+A07	Apply without admission proof, open	Underdetermined	required admission
+A08	Relay Delegate Submit to J depth zero	Authorized	transferable payload
+A09	Base Delegate Submit to J	Denied	leaf only
+A10	Relay Delegate Apply to J	Denied	wrong payload
+A11	Base add second document at leaf	Denied	expanded edge
+A12	Base different audience	Denied	J only
+A13	Base purpose publish	Denied	edit only
+A14	Base J uses agent rights after invocation	Denied	no delegation
+A15	Base substitute actor T	Denied	recipient mismatch
+A16	Base budget 11	Denied	exceeds 10
+A17	Base parent covers D and Q, leaf D	Authorized	attenuated
+A18	Relay with completed valid edge to J, J Submit representing H	Authorized	explicit redelegation
+A19	Root Propose	Denied	Submit and Delegate do not imply Propose
+A20	Apply J Submit under Apply allocation alone	Denied	Apply only
+B01	Two	Authorized	U and V
+B02	Two revoke U	Authorized	V survives
+B03	Two revoke both	Denied	closed
+B04	Two revoke Submit for D	Denied	both paths barred
+B05	Two prohibit A in D	Denied	principal
+B06	Two prohibit A in Q	Authorized	outside scope
+B07	Two replace V branch with H-U-V-A, withdraw H-U	Denied	shared parent
+B08	Only route H-U-V-U-A	Denied	repeated principal
+B09	Two U grants D for publish, V grants Q for edit, parents cover both	Denied	no splicing
+B10	Base conflicting authenticated active and withdrawn U link at same cut	Inconsistent	single status
+B11	Two same conflict as B10	Authorized	V independent
+B12	Base missing U edge and open registry	Underdetermined	path unknown
+B13	Base incomplete global revocation coverage	Underdetermined	missing exclusion
+B14	Base conflicting global prohibition status	Inconsistent	decisive conflict
+B15	Base explicit prohibition and missing path proof	Denied	global precedence
+B16	Base only self-signed root without independent anchor, open	Underdetermined	no bootstrap
+B17	Base invalid authentication	InvalidWitness	outside logic
+C01	Base replay F0 after F1	Authorized	D equals A04
+C02	Base new use F1	Denied	effective withdrawal
+C03	Retain exact F0 admission at F1 execution	Authorized	existing commitment only
+C04	Recheck F0 admission at F1 execution	Denied	withdrawn
+C05	Retain F1 missing admission evidence, open	Underdetermined	retention unproven
+C06	Base K	Underdetermined	concurrent
+C07	Base withdrawal order unavailable	Underdetermined	no ancestry
+C08	Base reassess F0 under P2	Denied	D differs A04
+C09	Renew signature over A04	A differs	D unchanged, no issuance
+C10	New use F1 with renewed A04 signature	Denied	no renewal
+C11	Base historical F0 offered as current without freshness	Underdetermined	current coverage
+C12	Retain changed invocation F1	Denied	new use
+C13	Replay A04 request executable grant from receipt alone	No grant	no issuance
+C14	Counterfactual restore P1 at F0, ask for grant	No grant	simulation only
+C15	Base new use with cyclic ancestry	Malformed	invalid cut
+C16	Same D, distinct issuance events	G differs	event bound
+C17	Retry consumed single use with identical submission	No new use	deduplicate
+D01	Base reverse deliveries	Authorized	D equals A04
+D02	Base duplicate first fact	Authorized	D equals A04
+D03	Base repeat	Authorized	D equals A04
+D04	Root fuel 3	Authorized	3 consumed, D differs A01
+D05	Root fuel 2	Underdetermined	2 consumed, resolution pending
+D06	Base accounting v2	Authorized	D differs A04, two extra units
+D07	H to 32 intermediaries each to A, 64 links, fuel 66	Underdetermined	65 facts and root, first edge pending
+D08	D07 reverse input	Underdetermined	D equals D07
+D09	Length exceeds u64	Malformed	reject before arithmetic
+D10	257 deliveries	Unsupported	ingress cap
+D11	Unknown accounting version	Unsupported	no fallback
+D12	Output limit zero	EvaluatorFailure	cannot encode exhaustion
+D13	Alter A04 receipt verdict and verify	Mismatch	canonical comparison
+D14	D07 maximum fuel	Authorized	65 facts plus 65 visits plus resolution
+E01	Follow	Denied	Y differs X
+E02	Base direct X despite child Y	Authorized	independent choice
+E03	Follow child X	Authorized	verified
+E04	Follow child X without coverage	Underdetermined	no closure
+E05	Follow child X evidence only at other basis	Underdetermined	stale
+E06	E03 only runtime receipt, did owner screen	Underdetermined	no owner evidence
+E07	E03 decision alone, did consumer enforce	Underdetermined	ingress unknown
+E08	False E screened vs absent	F and G proceed	outgoing X conflict removed
+E09	Valid E, F writes node N1	Conflict	N prefix vs N1
+E10	Valid E, F writes N1 and outgoing X	Conflict	N vs N1 and outgoing X vs outgoing X
+E11	Valid E, F writes outgoing W	Independent	no overlap
+E12	Valid E later business refusal	Conflict	outgoing X vs outgoing X retained
+E13	False E admitted first without screening	Conflict	outgoing X vs outgoing X
+E14	Follow with agent assertion only	Underdetermined	missing Jim evidence
+F01	Restricted Base	WITHHELD	8 bytes
+F02	Restricted Two	WITHHELD	8 bytes
+F03	Restricted C02	WITHHELD	8 bytes
+F04	Restricted B13	WITHHELD	8 bytes
+F05	Restricted B10	WITHHELD	8 bytes
+F06	Restricted invalid witness	WITHHELD	8 bytes
+F07	Restricted no event	WITHHELD	8 bytes
+F08	Full C02	Denied	verdict only
+F09	Full B13	Underdetermined	verdict only
+F10	Alice sees delegation only at F1	Underdetermined	required domain unchanged
+F11	Bob sees complete F1	Denied	withdrawn
+F12	Occurrence permit for authentic mistaken report	Reported	truth withheld
+J01	Correct Base report, no jurisdiction	Correct only as to merits	no authorized determination
+J02	Jurisdiction present, reports Authorized at F1	Incorrect	authority cannot cure error
+J03	Authentic J02 without jurisdiction	Occurrence only	neither established by signature
+J04	Correct authorized determination, reliance forbidden	No reliance	consumer separate
+J05	Evaluator asserts own jurisdiction without anchor	Underdetermined	regress stops
+J06	Issuer relies only on reciprocal delegation cycle, closed	Denied	no external root
+B18	Base unrelated writer withdraws U without jurisdiction	Authorized	exclude report
+B19	Base U withdrawal with unresolved issuer jurisdiction	Underdetermined	potential withdrawal
+B20	Base U withdraws own link	Denied	issuer competent
+B21	Trusted writer only, closed no rights	Denied	trust alone
+G01	Grant model vary actor, purpose, audience, package, parent, budget or prepared source singly	Mismatch	each changes R
+G02	Restart after consumption	No new use	recover disposition
+G03	Restart before acceptance with unresolved status	Underdetermined	no fresh issuance
+G04	Recheck F1 at commit after F0 admission	Denied	commit requires current right
+G05	Replay F0 commit before F1 withdrawal under Recheck	Authorized	historical only
+G06	Retrospective complete bundle E03, each of six questions	Established	independent attestations
+G07	G06 remove each necessary proof singly, corresponding question	Underdetermined	reference insufficient
+G08	G06 every ingress mediated	Underdetermined	one trace only
+G09	Two authenticated opposed decisions for same occurrence under uniqueness law	Inconsistent	decision conflict

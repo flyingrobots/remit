@@ -1,0 +1,10 @@
+# Checkout must reproduce the bytes named by the fixture and study manifests.
+*.tsv text eol=lf
+*.sha256 text eol=lf
+portable/**/*.txt text eol=lf
+portable/**/*.mktctx -text
+tests/*.hex text eol=lf
+src/**/*.rs text eol=lf
+tests/coverage.rs text eol=lf
+tests/coverage/**/*.rs text eol=lf
+study/**/*.py text eol=lf

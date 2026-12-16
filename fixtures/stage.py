@@ -23,20 +23,16 @@ def checked(args: tuple[str, ...] | list[str], folder: Path, deadline: int) -> N
     with subprocess.Popen(args, cwd=folder, start_new_session=True) as child:
         try:
             result = child.wait(timeout=deadline)
-            if result:
-                raise subprocess.CalledProcessError(result, args)
-        except (
-            KeyboardInterrupt,
-            subprocess.TimeoutExpired,
-            subprocess.CalledProcessError,
-        ):
-            # Descendants can outlive the leader of this private session.
+        finally:
+            # Each fixture command owns a private session. Descendants can
+            # outlive its leader even on successful exit.
             try:
                 os.killpg(child.pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
             child.wait()
-            raise
+        if result:
+            raise subprocess.CalledProcessError(result, args)
 
 
 def export(repo: Path, commit: str, target: Path, *paths: str) -> None:
@@ -194,14 +190,17 @@ def check(suite: str, mode: str) -> None:
             ]
         try:
             checked(command, ROOT, 900)
-        except (KeyboardInterrupt, subprocess.TimeoutExpired):
+        except (KeyboardInterrupt, subprocess.TimeoutExpired) as failure:
             if mode == "docker":
-                subprocess.run(
-                    ["docker", "rm", "-f", Path(scratch).name],
-                    cwd=ROOT,
-                    timeout=30,
-                    check=True,
-                )
+                try:
+                    subprocess.run(
+                        ["docker", "rm", "-f", Path(scratch).name],
+                        cwd=ROOT,
+                        timeout=30,
+                        check=True,
+                    )
+                except (OSError, subprocess.SubprocessError) as cleanup:
+                    failure.add_note(f"Container cleanup failed: {cleanup}")
             raise
 
 

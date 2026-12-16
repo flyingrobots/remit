@@ -1,26 +1,7 @@
 //! This module owns the private JSON envelope around the existing canonical bytes.
+pub(super) use crate::messages::Envelope;
+use crate::messages::{EnvelopeJudgment, SchemaRef};
 use crate::{DecisionReceipt, Error, Judgment};
-use serde::{Deserialize, Serialize};
-
-#[derive(Deserialize, Serialize, PartialEq, Eq)]
-#[serde(deny_unknown_fields)]
-struct Schema {
-    id: String,
-    version: String,
-}
-
-#[derive(Deserialize, Serialize, PartialEq, Eq)]
-#[serde(deny_unknown_fields)]
-pub(super) struct Envelope {
-    #[serde(rename = "_schema")]
-    schema: Schema,
-    event: String,
-    pub request_json: String,
-    snapshot_sha256: String,
-    judgment: String,
-    id: String,
-    canonical: String,
-}
 
 /// A privileged in-memory result. It can only be obtained by running the
 /// evaluator. Its serialized form may contain private inputs and trace data.
@@ -67,20 +48,20 @@ impl Decision {
 
     fn envelope(&self) -> Envelope {
         let judgment = match self.receipt.judgment() {
-            Judgment::Authorized => "Authorized",
-            Judgment::Denied => "Denied",
-            Judgment::Underdetermined => "Underdetermined",
-            Judgment::Inconsistent => "Inconsistent",
+            Judgment::Authorized => EnvelopeJudgment::Authorized,
+            Judgment::Denied => EnvelopeJudgment::Denied,
+            Judgment::Underdetermined => EnvelopeJudgment::Underdetermined,
+            Judgment::Inconsistent => EnvelopeJudgment::Inconsistent,
         };
         Envelope {
-            schema: Schema {
-                id: "remit.decision".to_owned(),
-                version: "1.0.0".to_owned(),
+            schema: SchemaRef {
+                id: Envelope::SCHEMA_ID.to_owned(),
+                version: Envelope::SCHEMA_VERSION.to_owned(),
             },
             event: "decision".to_owned(),
             request_json: self.request.clone(),
             snapshot_sha256: hex(&self.snapshot_digest),
-            judgment: judgment.to_owned(),
+            judgment,
             id: hex(&self.receipt.identity()),
             canonical: hex(self.receipt.canonical()),
         }

@@ -7,6 +7,23 @@ rust-version = "1.100.1"
 license = "Apache-2.0"
 publish = false
 
+[features]
+default = ["cli"]
+cli = ["dep:parley-vous"]
+
+[[bin]]
+name = "remit"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[[test]]
+name = "cli"
+required-features = ["cli"]
+
+[[test]]
+name = "native"
+required-features = ["cli"]
+
 [dependencies]
 reference = { path = ".." }
 serde = { version = "=1.0.228", default-features = false, features = ["std", "derive"] }
@@ -43,3 +60,6 @@ indexing_slicing = "deny"
 string_slice = "deny"
 as_conversions = "deny"
 mem_forget = "deny"
+
+[target.'cfg(unix)'.dependencies]
+parley-vous = { optional = true, git = "https://github.com/flyingrobots/parley-vous.git", rev = "e540b3217ae5bfba3bd0b7ad5826879e1b471ee4" }

@@ -1,32 +1,26 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://flyingrobots.dev/remit/schemas/remit.explanation/1.0.0",
+  "$id": "https://flyingrobots.dev/remit/schemas/remit.explanation/2.0.0",
+  "title": "Permitted projection",
   "type": "object",
-  "additionalProperties": false,
   "required": [
     "_schema",
     "event",
-    "projection"
+    "projection",
+    "t",
+    "seq",
+    "run"
   ],
+  "additionalProperties": false,
   "properties": {
     "_schema": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "version"
-      ],
-      "properties": {
-        "id": {
-          "const": "remit.explanation"
-        },
-        "version": {
-          "const": "1.0.0"
-        }
+      "const": {
+        "id": "remit.explanation",
+        "version": "2.0.0"
       }
     },
     "event": {
-      "const": "explanation"
+      "const": "result"
     },
     "projection": {
       "enum": [
@@ -37,6 +31,18 @@
         "Reported",
         "WITHHELD"
       ]
+    },
+    "t": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "run": {
+      "type": "string",
+      "minLength": 1
     }
   }
 }

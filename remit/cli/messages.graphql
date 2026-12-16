@@ -1,0 +1,53 @@
+# Remit owns the decision file and three result bodies. Parley-vous supplies
+# run, t and seq on emission and owns discovery, errors and lifecycle messages.
+directive @parley_vous_message(id: String!, version: String!, title: String!) on OBJECT
+directive @parley_vous_closed on OBJECT
+directive @parley_vous_message_ref on FIELD_DEFINITION
+directive @parley_vous_const(string: String, bool: Boolean) on FIELD_DEFINITION
+directive @parley_vous_enum(values: [String!]!) on FIELD_DEFINITION
+directive @parley_vous_minLength(value: Int!) on FIELD_DEFINITION
+
+type SchemaRef @parley_vous_closed {
+  id: String!
+  version: String!
+}
+
+"Private replay input. Never emit this as an invocation result."
+type Envelope @parley_vous_message(id: "remit.decision", version: "1.0.0", title: "Private decision") @parley_vous_closed {
+  _schema: SchemaRef! @parley_vous_message_ref
+  event: String! @parley_vous_const(string: "decision")
+  request_json: String! @parley_vous_minLength(value: 1)
+  snapshot_sha256: String! @parley_vous_minLength(value: 64)
+  judgment: String! @parley_vous_enum(values: ["Authorized", "Denied", "Underdetermined", "Inconsistent"])
+  id: String! @parley_vous_minLength(value: 64)
+  canonical: String! @parley_vous_minLength(value: 2)
+}
+
+type Evaluation @parley_vous_message(id: "remit.evaluation", version: "1.0.0", title: "Decision at the supplied cut") @parley_vous_closed {
+  _schema: SchemaRef! @parley_vous_message_ref
+  event: String! @parley_vous_const(string: "result")
+  id: String! @parley_vous_minLength(value: 64)
+  judgment: String! @parley_vous_enum(values: ["Authorized", "Denied", "Underdetermined", "Inconsistent"])
+  saved: Boolean!
+}
+
+type Verification @parley_vous_message(id: "remit.verification", version: "2.0.0", title: "Verified decision") @parley_vous_closed {
+  _schema: SchemaRef! @parley_vous_message_ref
+  event: String! @parley_vous_const(string: "result")
+  id: String! @parley_vous_minLength(value: 64)
+  judgment: String! @parley_vous_enum(values: ["Authorized", "Denied", "Underdetermined", "Inconsistent"])
+  verified: Boolean! @parley_vous_const(bool: true)
+}
+
+type Explanation @parley_vous_message(id: "remit.explanation", version: "2.0.0", title: "Permitted projection") @parley_vous_closed {
+  _schema: SchemaRef! @parley_vous_message_ref
+  event: String! @parley_vous_const(string: "result")
+  projection: String! @parley_vous_enum(values: ["Authorized", "Denied", "Underdetermined", "Inconsistent", "Reported", "WITHHELD"])
+}
+
+"Standalone Wesley control. No invocation is started."
+type Version @parley_vous_message(id: "remit.version", version: "1.0.0", title: "Tool version") @parley_vous_closed {
+  _schema: SchemaRef! @parley_vous_message_ref
+  event: String! @parley_vous_const(string: "version")
+  version: String! @parley_vous_minLength(value: 1)
+}

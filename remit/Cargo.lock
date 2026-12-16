@@ -92,6 +92,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
+name = "cfg_aliases"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -370,6 +376,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a86d3146ed3995b5913c414f6664344b9617457320782e64f0bb44afd49d74"
 
 [[package]]
+name = "nix"
+version = "0.31.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2bc81ce8148d3b4f3274da811f11cdd824ae661ee4ef732cdb229825cf5be7f7"
+dependencies = [
+ "bitflags",
+ "cfg-if",
+ "cfg_aliases",
+ "libc",
+]
+
+[[package]]
 name = "num-bigint"
 version = "0.4.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -436,6 +454,29 @@ dependencies = [
  "redox_syscall",
  "smallvec",
  "windows-link",
+]
+
+[[package]]
+name = "parley-vous"
+version = "0.0.0"
+source = "git+https://github.com/flyingrobots/parley-vous.git?rev=e540b3217ae5bfba3bd0b7ad5826879e1b471ee4#e540b3217ae5bfba3bd0b7ad5826879e1b471ee4"
+dependencies = [
+ "getrandom 0.4.4",
+ "nix",
+ "parley-vous-core",
+ "rustix",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "parley-vous-core"
+version = "0.0.0"
+source = "git+https://github.com/flyingrobots/parley-vous.git?rev=e540b3217ae5bfba3bd0b7ad5826879e1b471ee4#e540b3217ae5bfba3bd0b7ad5826879e1b471ee4"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
 ]
 
 [[package]]
@@ -602,6 +643,7 @@ name = "remit"
 version = "0.1.0"
 dependencies = [
  "jsonschema",
+ "parley-vous",
  "proptest",
  "reference",
  "serde",

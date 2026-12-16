@@ -10,8 +10,27 @@ use tempfile::TempDir;
 
 const CLI: &str = env!("CARGO_BIN_EXE_remit");
 
+fn isolated(dir: &Path) -> Command {
+    let mut cmd = Command::new(CLI);
+    cmd.current_dir(dir)
+        .env_clear()
+        .env("HOME", dir)
+        .env("XDG_STATE_HOME", dir.join("state"));
+    cmd
+}
+
 fn run(args: &[&str]) -> Output {
-    Command::new(CLI).args(args).output().unwrap()
+    let dir = tempfile::tempdir().unwrap();
+    let root = Path::new("examples/offline").canonicalize().unwrap();
+    let mut cmd = isolated(dir.path());
+    for arg in args {
+        if let Some(file) = arg.strip_prefix("examples/offline/") {
+            cmd.arg(root.join(file));
+        } else {
+            cmd.arg(arg);
+        }
+    }
+    cmd.output().unwrap()
 }
 
 fn success(out: &Output) -> &[u8] {
@@ -24,35 +43,65 @@ fn success(out: &Output) -> &[u8] {
     &out.stdout
 }
 
-fn schemas() -> Vec<Value> {
-    let result = run(&["--schema"]);
-    let lines = std::str::from_utf8(success(&result)).unwrap();
-    let docs: Vec<Value> = lines
-        .lines()
-        .map(|line| serde_json::from_str(line).unwrap())
-        .collect();
-    assert_eq!(docs.len(), 6, "all machine message types");
-    docs
+fn schemas() -> &'static [Value] {
+    static DOCS: std::sync::OnceLock<Vec<Value>> = std::sync::OnceLock::new();
+    DOCS.get_or_init(|| {
+        let result = run(&["--schema"]);
+        let rows: Vec<Value> = std::str::from_utf8(success(&result))
+            .unwrap()
+            .lines()
+            .map(|l| serde_json::from_str(l).unwrap())
+            .collect();
+        let docs: Vec<_> = rows
+            .iter()
+            .filter(|v| v["event"] == "schema")
+            .cloned()
+            .collect();
+        for row in &rows {
+            validate(row, &docs);
+        }
+        docs
+    })
 }
 
-fn validate(line: &[u8], docs: &[Value]) -> Value {
-    let value: Value = serde_json::from_slice(line).unwrap();
+fn validate(value: &Value, docs: &[Value]) {
     let meta = &value["_schema"];
     let doc = docs
         .iter()
         .find(|s| s["id"] == meta["id"] && s["version"] == meta["version"])
         .expect("published schema");
-    let schema = &doc["schema"];
-    let validator = jsonschema::validator_for(schema).unwrap();
-    validator.validate(&value).unwrap();
-    value
+    jsonschema::validator_for(&doc["schema"])
+        .unwrap()
+        .validate(value)
+        .unwrap();
 }
 
+fn events(bytes: &[u8]) -> Vec<Value> {
+    let text = std::str::from_utf8(bytes).unwrap();
+    assert!(text.ends_with('\n'));
+    text.lines()
+        .map(|line| {
+            let row = serde_json::from_str(line).unwrap();
+            validate(&row, schemas());
+            row
+        })
+        .collect()
+}
+
+// Only compare the application payload. Native runs have distinct IDs and timestamps.
 fn one(bytes: &[u8]) -> Value {
-    let line = std::str::from_utf8(bytes).unwrap();
-    assert!(line.ends_with('\n'));
-    assert_eq!(line.lines().count(), 1);
-    validate(bytes, &schemas())
+    let mut rows = events(bytes);
+    assert_eq!(rows.len(), 3, "{rows:?}");
+    assert_eq!(rows[0]["event"], "run");
+    assert_eq!(rows[1]["event"], "result");
+    assert_eq!(rows[2]["event"], "end");
+    assert_eq!(rows[0]["run"], rows[1]["run"]);
+    assert_eq!(rows[2]["run"], rows[1]["run"]);
+    let mut result = rows.remove(1);
+    for key in ["t", "run", "seq"] {
+        result.as_object_mut().unwrap().remove(key).unwrap();
+    }
+    result
 }
 
 struct Case {
@@ -75,8 +124,7 @@ impl Case {
         Self { dir, record }
     }
     fn invoke(&self, command: &str, input: &str) -> Output {
-        Command::new(CLI)
-            .current_dir(self.dir.path())
+        isolated(self.dir.path())
             .args([
                 command,
                 input,
@@ -89,8 +137,20 @@ impl Case {
             .unwrap()
     }
     fn save(&self) {
-        let decision = self.invoke("evaluate", "request.json");
-        fs::write(&self.record, success(&decision)).unwrap();
+        let decision = isolated(self.dir.path())
+            .args([
+                "evaluate",
+                "request.json",
+                "--evidence",
+                "evidence",
+                "--trust",
+                "trust.json",
+                "--out",
+                "saved decision.json",
+            ])
+            .output()
+            .unwrap();
+        assert_eq!(one(success(&decision))["saved"], true);
     }
     fn update(&self, field: &str, substitute: &str) {
         let mut record: Value = serde_json::from_slice(&fs::read(&self.record).unwrap()).unwrap();
@@ -101,54 +161,78 @@ impl Case {
 
 #[test]
 fn schemas_describe_themselves() {
-    let docs = schemas();
-    for doc in &docs {
-        let valid = validate(&serde_json::to_vec(doc).unwrap(), &docs);
-        assert_eq!(valid["event"], "schema");
-        let schema = &doc["schema"];
-        let validator = jsonschema::validator_for(schema).unwrap();
+    for (id, version, source) in [
+        (
+            "remit.evaluation",
+            "1.0.0",
+            include_str!("../../schemas/evaluation.json"),
+        ),
+        (
+            "remit.verification",
+            "2.0.0",
+            include_str!("../../schemas/verification.json"),
+        ),
+        (
+            "remit.explanation",
+            "2.0.0",
+            include_str!("../../schemas/explanation.json"),
+        ),
+    ] {
+        let doc = schemas().iter().find(|row| row["id"] == id).unwrap();
+        assert_eq!(doc["version"], version, "{id}");
+        assert_eq!(
+            doc["schema"]["$id"],
+            format!("https://flyingrobots.dev/remit/schemas/{id}/{version}")
+        );
+        assert_eq!(
+            doc["schema"],
+            serde_json::from_str::<Value>(source).unwrap()
+        );
+        let validator = jsonschema::validator_for(&doc["schema"]).unwrap();
         assert!(!validator.is_valid(&serde_json::json!({})));
     }
 }
 
 #[test]
 fn help_lists_success_and_error_schemas() {
-    let docs = schemas();
     for (name, id) in [
-        ("evaluate", "remit.decision"),
+        ("evaluate", "remit.evaluation"),
         ("verify", "remit.verification"),
         ("explain", "remit.explanation"),
     ] {
         let out = run(&[name, "--help"]);
-        let rows: Vec<Value> = std::str::from_utf8(success(&out))
-            .unwrap()
-            .lines()
-            .map(|line| validate(line.as_bytes(), &docs))
-            .collect();
-        let header = rows.first().unwrap();
-        assert_eq!(header["event"], "help");
-        assert_eq!(header["command"], name);
-        assert!(rows.iter().any(|d| d["id"] == id));
-        assert!(rows.iter().any(|d| d["id"] == "remit.error"));
+        let rows = events(success(&out));
+        assert!(
+            rows.iter()
+                .any(|d| d["event"] == "command" && d["name"] == name)
+        );
+        for expected in [id, "parley-vous.error", "parley-vous.startup.failed"] {
+            assert!(rows.iter().any(|d| d["id"] == expected), "{expected}");
+        }
     }
 }
 
 #[test]
-fn help_has_no_side_effects() {
-    let out = run(&["--help"]);
-    let first = std::str::from_utf8(success(&out))
-        .unwrap()
-        .lines()
-        .next()
+fn help_never_runs_the_command() {
+    let case = Case::setup();
+    let out = isolated(case.dir.path())
+        .args(["evaluate", "--help"])
+        .output()
         .unwrap();
-    assert_eq!(validate(first.as_bytes(), &schemas())["command"], "remit");
+    assert!(!events(success(&out)).iter().any(|d| d["event"] == "result"));
+    assert!(!case.record.exists());
 }
 
 #[test]
 fn trusted_operator_can_save_verified_bytes() {
     let case = Case::setup();
     case.save();
-    let original = one(&fs::read(&case.record).unwrap());
+    let original: Value = serde_json::from_slice(&fs::read(&case.record).unwrap()).unwrap();
+    let schema: Value = serde_json::from_str(include_str!("../../schemas/decision.json")).unwrap();
+    jsonschema::validator_for(&schema)
+        .unwrap()
+        .validate(&original)
+        .unwrap();
     assert_eq!(original["judgment"], "Authorized");
     assert_eq!(
         original["id"],
@@ -156,7 +240,7 @@ fn trusted_operator_can_save_verified_bytes() {
     );
     let check = case.invoke("verify", "saved decision.json");
     let verified = one(success(&check));
-    assert_eq!(verified["event"], "verification");
+    assert_eq!(verified["_schema"]["id"], "remit.verification");
     assert_eq!(verified["id"], original["id"]);
     assert_eq!(verified["verified"], true);
     assert_eq!(verified["judgment"], "Authorized");
@@ -177,7 +261,7 @@ fn explain_uses_only_permitted_projection() {
 fn no_trust_no_existence_oracle() {
     let first = run(&["explain", "absent"]);
     let other = run(&["explain", "examples/offline/request.json"]);
-    assert_eq!(success(&first), success(&other));
+    assert_eq!(one(success(&first)), one(success(&other)));
     assert_eq!(one(&first.stdout)["projection"], "WITHHELD");
 }
 
@@ -188,16 +272,27 @@ fn claimed_judgment_is_never_disclosed() {
     case.update("judgment", "Denied");
     let out = case.invoke("explain", "saved decision.json");
     let absent = case.invoke("explain", "no-such-file");
-    assert_eq!(success(&out), success(&absent));
+    assert_eq!(one(success(&out)), one(success(&absent)));
     assert_eq!(one(&out.stdout)["projection"], "WITHHELD");
 }
 
 fn failure(output: &Output, status: i32, code: &str) {
     assert_eq!(output.status.code(), Some(status));
-    assert_eq!(output.stdout, b"");
-    let err = one(&output.stderr);
-    assert_eq!(err["event"], "error");
-    assert_eq!(err["code"], code);
+    let err = events(&output.stderr);
+    assert_eq!(err.len(), 1);
+    if status == 3 {
+        assert_eq!(output.stdout, b"");
+        assert_eq!(err[0]["_schema"]["id"], "parley-vous.startup.failed");
+        assert_eq!(err[0]["event"], "startup.failed");
+    } else {
+        let rows = events(&output.stdout);
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[0]["event"], "run");
+        assert_eq!(rows[1]["event"], "end");
+        assert_eq!(err[0]["event"], "error");
+        assert_eq!(err[0]["code"], format!("remit.{code}"));
+        assert_eq!(err[0]["run"], rows[0]["run"]);
+    }
     assert!(!String::from_utf8_lossy(&output.stderr).contains("PRIVATE"));
 }
 
@@ -250,7 +345,7 @@ fn no_implicit_local_trust() {
         "--evidence",
         "examples/offline/evidence",
     ]);
-    failure(&out, 2, "usage");
+    failure(&out, 3, "usage");
 }
 
 #[test]
@@ -265,7 +360,7 @@ fn duplicate_trust_option_fails() {
         "--evidence",
         "evidence",
     ]);
-    failure(&out, 2, "usage");
+    failure(&out, 3, "usage");
 }
 
 #[test]
@@ -288,13 +383,16 @@ fn human_switch_and_alias() {
 
 #[test]
 fn root_help_includes_the_published_contracts() {
-    let out = run(&["--help"]);
-    let docs = schemas();
-    let mut lines = std::str::from_utf8(success(&out)).unwrap().lines();
-    let first = validate(lines.next().unwrap().as_bytes(), &docs);
-    assert_eq!(first["command"], "remit");
-    let rest: Vec<_> = lines.map(|s| validate(s.as_bytes(), &docs)).collect();
-    assert_eq!(rest, docs);
+    let rows = events(success(&run(&["--help"])));
+    for doc in schemas()
+        .iter()
+        .filter(|doc| doc["id"].as_str().unwrap().starts_with("remit."))
+    {
+        assert!(
+            rows.iter()
+                .any(|row| row["id"] == doc["id"] && row["schema"] == doc["schema"])
+        );
+    }
 }
 
 #[test]
@@ -313,7 +411,7 @@ fn restricted_is_identical_to_missing() {
     case.policy("Restricted");
     let answer = case.invoke("explain", "saved decision.json");
     let absent = case.invoke("explain", "absent");
-    assert_eq!(success(&answer), success(&absent));
+    assert_eq!(one(success(&answer)), one(success(&absent)));
     assert_eq!(one(success(&answer))["projection"], "WITHHELD");
 }
 
@@ -343,7 +441,7 @@ proptest! {
     #[test]
     fn unknown_options_never_select_an_operation(flag in "--unknown-[a-z]{0,16}"){
         let out=run(&["explain","absent",&flag]);
-        failure(&out,2,"usage");
+        failure(&out,3,"usage");
     }
 }
 
@@ -381,9 +479,10 @@ fn wesley_provenance_matches_the_declaration_and_parser() {
     let manifest: Value =
         serde_json::from_slice(&fs::read("cli/generated/cli.provenance.json").unwrap()).unwrap();
     assert_eq!(manifest["sourceDigest"], source);
+    assert_eq!(manifest["modes"]["parleyVous"], true);
     let outputs = manifest["outputs"].as_array().unwrap();
     let [parser] = outputs.as_slice() else {
-        panic!("Expected one standalone parser");
+        panic!("Expected one native parser");
     };
     assert_eq!(parser["path"], "cli.rs");
     assert_eq!(parser["sha256"], digest("cli/generated/cli.rs"));
@@ -394,8 +493,7 @@ fn paths_can_follow_options_and_contain_equals() {
     let case = Case::setup();
     let dir = case.dir.path();
     fs::copy(dir.join("request.json"), dir.join("a=b")).unwrap();
-    let result = Command::new(CLI)
-        .current_dir(dir)
+    let result = isolated(dir)
         .args([
             "evaluate",
             "--trust",
@@ -407,8 +505,8 @@ fn paths_can_follow_options_and_contain_equals() {
         .output()
         .unwrap();
     assert_eq!(
-        success(&result),
-        success(&case.invoke("evaluate", "request.json"))
+        one(success(&result)),
+        one(success(&case.invoke("evaluate", "request.json")))
     );
 }
 
@@ -429,8 +527,7 @@ fn native_paths_survive_argument_parsing() {
     ] {
         fs::rename(dir.join(src), dir.join(dest)).unwrap();
     }
-    let result = Command::new(CLI)
-        .current_dir(dir)
+    let result = isolated(dir)
         .arg("evaluate")
         .arg(request)
         .arg("--trust")
@@ -439,7 +536,7 @@ fn native_paths_survive_argument_parsing() {
         .arg(snapshot)
         .output()
         .unwrap();
-    assert_eq!(success(&result), success(&expected));
+    assert_eq!(one(success(&result)), one(success(&expected)));
 }
 
 #[test]
@@ -447,17 +544,81 @@ fn reject_partial_pins_and_unsupported_syntax() {
     for args in [
         &["explain", "r", "--trust", "PRIVATE"][..],
         &["explain", "r", "--evidence", "PRIVATE"],
-        &["explain", "r", "--trust=PRIVATE", "--evidence", "e"],
-        &["explain", "r", "--trust", "t", "--evidence", "-"],
-        &["explain", "r", "--trust", "", "--evidence", "e"],
-        &["explain", "--", "r"],
-        &["explain", "-"],
-        &["explain", ""],
-        &["explain", "r", "--help"],
-        &["explain", "--schema"],
-        &["--version"],
-        &["--dry-run", "explain", "r"],
     ] {
         failure(&run(args), 2, "usage");
     }
+    failure(&run(&["explain", "r", "--help"]), 3, "usage");
+    for args in [
+        &["explain", "--", "r"][..],
+        &["--dry-run", "explain", "r"],
+        &["explain", "r", "--trust=PRIVATE", "--evidence", "e"],
+        &["explain", "r", "--trust", "t", "--evidence", "-"],
+        &["explain", "r", "--trust", "", "--evidence", "e"],
+        &["explain", "-"],
+        &["explain", ""],
+    ] {
+        assert_eq!(one(success(&run(args)))["projection"], "WITHHELD");
+    }
+    let discovery = run(&["explain", "--schema"]);
+    assert!(
+        events(success(&discovery))
+            .iter()
+            .any(|d| d["id"] == "remit.explanation")
+    );
+}
+
+#[test]
+fn attached_output_cannot_alias_an_encoded_operand() {
+    let case = Case::setup();
+    let dir = case.dir.path();
+    // A literal input starts with the native encoding marker. The output is
+    // spelled like the internal encoding of that input.
+    fs::rename(dir.join("request.json"), dir.join("remit:os:a")).unwrap();
+    let output = "remit:os:72656d69743a6f733a61";
+    let result = isolated(dir)
+        .args([
+            "evaluate",
+            "remit:os:a",
+            "--trust",
+            "trust.json",
+            "--evidence",
+            "evidence",
+            &format!("--out={output}"),
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(one(success(&result))["saved"], true);
+    assert!(dir.join(output).is_file());
+}
+
+#[test]
+#[cfg(target_os = "linux")]
+fn dashed_marker_is_a_distinct_path() {
+    use std::{ffi::OsStr, os::unix::ffi::OsStrExt};
+    let case = Case::setup();
+    let dir = case.dir.path();
+    let pins = dir.join(OsStr::from_bytes(b"-\xff"));
+    let original = fs::read(dir.join("trust.json")).unwrap();
+    fs::write(&pins, &original).unwrap();
+    let result = isolated(dir)
+        .args(["evaluate", "request.json", "--evidence", "evidence"])
+        .arg(OsStr::from_bytes(b"--trust=-\xff"))
+        .arg("--out=-remit:os:2dff")
+        .output()
+        .unwrap();
+    assert_eq!(one(success(&result))["saved"], true);
+    assert!(dir.join("-remit:os:2dff").is_file());
+    assert_eq!(fs::read(pins).unwrap(), original);
+}
+
+#[test]
+fn version_control_uses_the_generated_message() {
+    let out = run(&["--version"]);
+    let result: Value = serde_json::from_slice(success(&out)).unwrap();
+    let doc: Value = serde_json::from_str(include_str!("../../schemas/version.json")).unwrap();
+    jsonschema::validator_for(&doc)
+        .unwrap()
+        .validate(&result)
+        .unwrap();
+    assert_eq!(result["version"], env!("CARGO_PKG_VERSION"));
 }

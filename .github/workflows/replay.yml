@@ -55,6 +55,7 @@ jobs:
       - run: cargo clippy --offline --locked --all-targets -- -D warnings
       - run: cargo test --locked --offline
       - run: cargo test --locked --offline --release
+      - run: cargo test --locked --offline --no-default-features
       - run: cargo doc --locked --offline --no-deps
         env:
           RUSTDOCFLAGS: -D warnings
@@ -75,4 +76,11 @@ jobs:
       - name: Verify the committed Rust parser and provenance
         run: |
           cargo run --locked --manifest-path .wesley-cli/Cargo.toml -p wesley-cli-bin -- \
-            check remit/cli/remit.graphql --target rust --out-dir remit/cli/generated
+            check remit/cli/remit.graphql --target rust --parley-vous --out-dir remit/cli/generated
+      - name: Check the generated messages and JSON Schemas
+        working-directory: tools/messages
+        run: |
+          cargo fetch --locked
+          cargo fmt --all -- --check
+          cargo clippy --offline --locked --all-targets -- -D warnings
+          cargo run --offline --locked -- check

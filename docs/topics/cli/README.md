@@ -15,13 +15,14 @@ Start in the repository root with Rust 1.100.1. Cargo downloads the locked depen
     umask 077
     work="$(mktemp -d)"
     remit evaluate request.json --evidence evidence --trust trust.json > "${work:?}/receipt.json"
+    printf 'Saved %s/receipt.json\n' "$work" >&2
     remit verify "${work:?}/receipt.json" --evidence evidence --trust trust.json --human
     remit explain "${work:?}/receipt.json" --human
     remit explain "${work:?}/receipt.json" --evidence evidence --trust trust.json --human
 )
 ```
 
-_Listing 1. Save an operator’s private record, check it and request two different views. The subshell stops on failure. It leaves the example files untouched._
+_Listing 1. Save an operator’s private record, check it and request two different views. The subshell prints the saved path on standard error and stops on failure. It leaves the example files untouched._
 
 ```text
 Verified receipt 02cea3ef1a5fba70202f36d6489549cc9a820d5ee0e41d631d02ab5e1fd2a46c
@@ -30,7 +31,7 @@ WITHHELD
 Authorized
 ```
 
-_Listing 2. Verification reproduces the original [Root identity](../../../tests/root.hex). The first explanation lacks an observer policy. The second uses the example’s Verdict projection._
+_Listing 2. Standard output from the example. Verification reproduces the original [Root identity](../../../tests/root.hex). The first explanation lacks an observer policy. The second uses the example’s Verdict projection._
 
 ## Choose who sees what
 

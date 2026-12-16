@@ -12,5 +12,6 @@ From `remit/`, run `cargo test --offline --locked --test cli` after fetching the
 | C6 | Compare access levels | No projection exceeds its policy | `observer_can_learn_only_occurrence`, `restricted_is_identical_to_missing` |
 | C7 | Vary file bytes and flags with seed 30 | Invalid files cannot disclose a decision and unknown options fail | `arbitrary_short_file_cannot_establish_a_record`, `unknown_options_never_select_an_operation` |
 | C8 | Read every help line | Root schemas match the published set | `root_help_includes_the_published_contracts` |
+| C9 | Pad a valid receipt to its exact byte limit and one byte over | Accept the boundary and withhold above it | `exact_byte_limit_accepts_a_valid_document_only_through_the_cap` |
 
 _Table 1. Successful verification concerns a receipt. An invocation has no power to carry out the requested action._

@@ -346,3 +346,24 @@ proptest! {
         failure(&out,2,"usage");
     }
 }
+
+#[test]
+fn exact_byte_limit_accepts_a_valid_document_only_through_the_cap() {
+    let case = Case::setup();
+    case.save();
+    let mut data = fs::read(&case.record).unwrap();
+    data.resize(remit::limits::RECEIPT, b' ');
+    fs::write(&case.record, &data).unwrap();
+    let at_limit = case.invoke("verify", "saved decision.json");
+    assert_eq!(one(success(&at_limit))["verified"], true);
+
+    data.push(b' ');
+    fs::write(&case.record, &data).unwrap();
+    failure(
+        &case.invoke("verify", "saved decision.json"),
+        1,
+        "oversized",
+    );
+    let projection = case.invoke("explain", "saved decision.json");
+    assert_eq!(one(success(&projection))["projection"], "WITHHELD");
+}

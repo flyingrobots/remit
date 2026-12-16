@@ -39,7 +39,10 @@ class Checkout(unittest.TestCase):
                     self.assertEqual(
                         sha256((staged / name).read_bytes()).hexdigest(), digest, name
                     )
-                packet = tree / "portable/jim/historical.mktctx"
+                packet = tree / "research/portable/jim/historical.mktctx"
+                self.assertEqual(
+                    packet.read_bytes(), (staged / "portable/jim/historical.mktctx").read_bytes()
+                )
                 data = packet.read_bytes()
                 packet.write_bytes(bytes([data[0] ^ 1]) + data[1:])
                 with self.assertRaisesRegex(

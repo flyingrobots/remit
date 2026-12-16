@@ -1,5 +1,6 @@
 """Exercise the real message generator without touching the checkout."""
 
+import os
 import shutil
 import subprocess
 import unittest
@@ -14,6 +15,8 @@ REGENERATE = "cargo run --locked --manifest-path tools/messages/Cargo.toml -- ge
 
 
 class Diagnostics(unittest.TestCase):
+    root: Path
+
     @classmethod
     def setUpClass(cls) -> None:
         # The executable locates the repository using its build-time manifest.
@@ -50,6 +53,13 @@ class Diagnostics(unittest.TestCase):
         result = subprocess.run(
             ["cargo", "run", "--quiet", "--offline", "--locked", "--", mode],
             cwd=self.root / "tools/messages",
+            # A shared binary can retain a different checkout's manifest path.
+            env={
+                **os.environ,
+                "CARGO_TARGET_DIR": str(self.root / "target"),
+                "CARGO_BUILD_TARGET_DIR": str(self.root / "target"),
+                "CARGO_BUILD_BUILD_DIR": str(self.root / "build"),
+            },
             capture_output=True,
             encoding="utf-8",
             timeout=180,

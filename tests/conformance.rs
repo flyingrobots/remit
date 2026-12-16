@@ -243,11 +243,18 @@ fn later() -> World {
 }
 #[test]
 fn joint_frontier() {
+    let earlier = World::base();
+    let saved = earlier.input().unwrap();
+    let original = check("A04", &earlier);
     let mut w = later();
-    check("C02", &w);
+    let denied = check("C02", &w);
     check("C10", &w);
-    let original = World::base().run();
-    assert_eq!(check("C01", &World::base()).identity(), original.identity());
+    assert!(verify(&saved, original.canonical()).unwrap());
+    assert!(!verify(&saved, denied.canonical()).unwrap());
+    let replay = evaluate(&saved).unwrap();
+    assert!(verify(&saved, replay.canonical()).unwrap());
+    assert_eq!(format!("{:?}", replay.judgment()), answer("C01"));
+    assert_eq!(replay.identity(), original.identity());
     w.ctx.cut = reference::Cut {
         authority: 1,
         application: 2,
@@ -311,7 +318,9 @@ fn deliveries_and_accounting() {
     let mut w = World::root();
     let before = w.run();
     w.ctx.fuel = 3;
-    assert_ne!(check("D04", &w).identity(), before.identity());
+    let exact = check("D04", &w);
+    assert_ne!(exact.identity(), before.identity());
+    assert_eq!(exact.spent(), 3);
     w.ctx.fuel = 2;
     let short = check("D05", &w);
     assert_eq!(short.spent(), 2);

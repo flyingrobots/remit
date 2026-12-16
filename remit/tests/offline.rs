@@ -286,3 +286,42 @@ fn projection_requires_a_literal_name() {
         Some(Error::InvalidTrust)
     );
 }
+
+#[test]
+fn permission_requires_a_name() {
+    let mut data: Value = serde_json::from_slice(REQUEST).unwrap();
+    data["request"]["permission"] = json!({"Submit":null});
+    let bytes = serde_json::to_vec(&data).unwrap();
+    assert_eq!(
+        pin(&bytes, SNAPSHOT, "Verdict")
+            .evaluate(&bytes, SNAPSHOT)
+            .err(),
+        Some(Error::InvalidRequest)
+    );
+}
+
+#[test]
+fn evidence_requires_a_truth_name() {
+    let mut data = snapshot();
+    data["fresh"] = json!({"Yes":null});
+    let bytes = serde_json::to_vec(&data).unwrap();
+    assert_eq!(
+        pin(REQUEST, &bytes, "Verdict")
+            .evaluate(REQUEST, &bytes)
+            .err(),
+        Some(Error::InvalidSnapshot)
+    );
+}
+
+#[test]
+fn checkpoint_requires_a_boundary_name() {
+    let mut data = snapshot();
+    data["boundary"] = json!({"Admission":null});
+    let bytes = serde_json::to_vec(&data).unwrap();
+    assert_eq!(
+        pin(REQUEST, &bytes, "Verdict")
+            .evaluate(REQUEST, &bytes)
+            .err(),
+        Some(Error::InvalidSnapshot)
+    );
+}

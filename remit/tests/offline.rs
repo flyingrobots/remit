@@ -257,3 +257,32 @@ proptest! {
         prop_assert_eq!(verified.receipt().canonical(),original.receipt().canonical());
     }
 }
+
+#[test]
+fn repinned_fuel_cannot_relabel_an_existing_delivery() {
+    let mut data = snapshot();
+    data["fuel"] = json!(4097);
+    let bytes = serde_json::to_vec(&data).unwrap();
+    let other = pin(REQUEST, &bytes, "Verdict");
+    // Both requests are capped at 4096. The canonical decision stays identical.
+    let replay = other.evaluate(REQUEST, &bytes).unwrap();
+    let first = Pinned::load(TRUST)
+        .unwrap()
+        .evaluate(REQUEST, SNAPSHOT)
+        .unwrap();
+    assert_eq!(first.receipt().canonical(), replay.receipt().canonical());
+    assert_eq!(
+        other.verify(&first.to_json().unwrap(), &bytes).err(),
+        Some(Error::ReceiptMismatch)
+    );
+}
+
+#[test]
+fn projection_requires_a_literal_name() {
+    let mut trust: Value = serde_json::from_slice(TRUST).unwrap();
+    trust["projection"] = json!({"Verdict":null});
+    assert_eq!(
+        Pinned::load(&serde_json::to_vec(&trust).unwrap()).err(),
+        Some(Error::InvalidTrust)
+    );
+}

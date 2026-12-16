@@ -26,6 +26,15 @@ enum Access {
 /// A digest establishes byte equality. The operator must decide beforehand
 /// whether the sources, their jurisdiction and their coverage are sufficient.
 /// Never accept configuration supplied by the party submitting a request.
+///
+/// The projection belongs to this exact delivery. A pinned configuration
+/// cannot authorize a projection for an unrelated receipt.
+///
+/// ```compile_fail,E0277
+/// fn mixed(host: &remit::Pinned, elsewhere: &remit::DecisionReceipt) {
+///     let _ = remit::host::explain(Some(elsewhere), host);
+/// }
+/// ```
 pub struct Pinned(Trust);
 
 impl Pinned {

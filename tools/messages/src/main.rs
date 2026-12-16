@@ -2,7 +2,7 @@
 #![forbid(unsafe_code)]
 
 use serde_json::{Value, json};
-use std::{error::Error, fs, path::Path};
+use std::{collections::BTreeSet, error::Error, fs, path::Path};
 use wesley_parley_vous::{catalog, json_schema, rust};
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -72,14 +72,25 @@ fn main() -> Result<()> {
     let model = catalog(&ir)?;
     let bindings = rust::render(&model)?;
     output(&root.join("remit/cli/messages.rs"), &bindings, check)?;
+    let directory = root.join("schemas");
+    let mut expected = BTreeSet::new();
     for mut doc in json_schema::documents(&model) {
         wire(&mut doc)?;
         let name = doc
             .id
             .strip_prefix("remit.")
             .ok_or("Expected remit namespace")?;
-        let file = root.join("schemas").join(format!("{name}.json"));
+        let file = directory.join(format!("{name}.json"));
         output(&file, &json_schema::print(&doc), check)?;
+        expected.insert(file);
+    }
+    // A removed declaration leaves no document to compare. Report any
+    // leftover schemas so the maintainer can review them before deletion.
+    for entry in fs::read_dir(directory)? {
+        let path = entry?.path();
+        if path.extension().is_some_and(|ext| ext == "json") && !expected.contains(&path) {
+            return Err(format!("Unexpected schema {}", path.display()).into());
+        }
     }
     Ok(())
 }

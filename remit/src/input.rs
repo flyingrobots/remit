@@ -265,8 +265,20 @@ fn named(value: &serde_json::Value) -> bool {
 }
 
 pub(super) fn object<T: de::DeserializeOwned>(bytes: &[u8]) -> Option<T> {
+    shaped_object(bytes, |_| true)
+}
+
+pub(super) fn envelope(bytes: &[u8]) -> Option<crate::record::Envelope> {
+    // The generated unit enum also accepts a map. The file requires a string.
+    shaped_object(bytes, |v| v["judgment"].is_string())
+}
+
+fn shaped_object<T: de::DeserializeOwned>(
+    bytes: &[u8],
+    accepts: impl FnOnce(&serde_json::Value) -> bool,
+) -> Option<T> {
     let value: serde_json::Value = serde_json::from_slice(bytes).ok()?;
-    if !value.is_object() || !named(&value) {
+    if !value.is_object() || !named(&value) || !accepts(&value) {
         return None;
     }
     serde_json::from_slice(bytes).ok()

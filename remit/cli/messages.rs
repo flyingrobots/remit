@@ -115,7 +115,7 @@ pub struct Evaluation {
 #[derive(Debug, Clone, PartialEq, ::serde::Serialize, ::serde::Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Explanation {
-    /// Always `{"id": "remit.explanation", "version": "1.0.0"}`.
+    /// Always `{"id": "remit.explanation", "version": "2.0.0"}`.
     #[serde(rename = "_schema")]
     pub schema: SchemaRef,
     /// Always `"result"`.
@@ -131,7 +131,7 @@ pub struct SchemaRef {
 #[derive(Debug, Clone, PartialEq, ::serde::Serialize, ::serde::Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Verification {
-    /// Always `{"id": "remit.verification", "version": "1.0.0"}`.
+    /// Always `{"id": "remit.verification", "version": "2.0.0"}`.
     #[serde(rename = "_schema")]
     pub schema: SchemaRef,
     /// Always `"result"`.
@@ -168,13 +168,13 @@ impl Explanation {
     /// The message id this type carries in `_schema.id`.
     pub const SCHEMA_ID: &'static str = "remit.explanation";
     /// The schema version this type carries in `_schema.version`.
-    pub const SCHEMA_VERSION: &'static str = "1.0.0";
+    pub const SCHEMA_VERSION: &'static str = "2.0.0";
 }
 impl Verification {
     /// The message id this type carries in `_schema.id`.
     pub const SCHEMA_ID: &'static str = "remit.verification";
     /// The schema version this type carries in `_schema.version`.
-    pub const SCHEMA_VERSION: &'static str = "1.0.0";
+    pub const SCHEMA_VERSION: &'static str = "2.0.0";
 }
 impl Version {
     /// The message id this type carries in `_schema.id`.

@@ -31,7 +31,7 @@ type Evaluation @parley_vous_message(id: "remit.evaluation", version: "1.0.0", t
   saved: Boolean!
 }
 
-type Verification @parley_vous_message(id: "remit.verification", version: "1.0.0", title: "Verified decision") @parley_vous_closed {
+type Verification @parley_vous_message(id: "remit.verification", version: "2.0.0", title: "Verified decision") @parley_vous_closed {
   _schema: SchemaRef! @parley_vous_message_ref
   event: String! @parley_vous_const(string: "result")
   id: String! @parley_vous_minLength(value: 64)
@@ -39,7 +39,7 @@ type Verification @parley_vous_message(id: "remit.verification", version: "1.0.0
   verified: Boolean! @parley_vous_const(bool: true)
 }
 
-type Explanation @parley_vous_message(id: "remit.explanation", version: "1.0.0", title: "Permitted projection") @parley_vous_closed {
+type Explanation @parley_vous_message(id: "remit.explanation", version: "2.0.0", title: "Permitted projection") @parley_vous_closed {
   _schema: SchemaRef! @parley_vous_message_ref
   event: String! @parley_vous_const(string: "result")
   projection: String! @parley_vous_enum(values: ["Authorized", "Denied", "Underdetermined", "Inconsistent", "Reported", "WITHHELD"])

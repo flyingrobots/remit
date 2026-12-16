@@ -89,7 +89,7 @@ impl Pinned {
     /// or a claim that differs from the replay, including the receipt bytes.
     pub fn verify(&self, record: &[u8], snapshot: &[u8]) -> Result<Decision, Error> {
         bound(record, limits::RECEIPT)?;
-        let claim: crate::record::Envelope = input::object(record).ok_or(Error::InvalidReceipt)?;
+        let claim = input::envelope(record).ok_or(Error::InvalidReceipt)?;
         let actual = self.evaluate(claim.request_json.as_bytes(), snapshot)?;
         actual.check(&claim)?;
         Ok(actual)

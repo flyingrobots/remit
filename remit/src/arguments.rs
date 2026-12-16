@@ -41,7 +41,10 @@ impl Invocation {
 
     fn encode(&mut self, arg: &OsStr) -> String {
         const PREFIX: &str = "remit:os:";
-        if let Some(text) = arg.to_str().filter(|s| !s.starts_with(PREFIX)) {
+        if let Some(text) = arg.to_str()
+            && !text.starts_with(PREFIX)
+            && !text.starts_with("-remit:os:")
+        {
             return text.to_owned();
         }
         // Escape reserved names too. An invalid flag must stay an invalid flag.

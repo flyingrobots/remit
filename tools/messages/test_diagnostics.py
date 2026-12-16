@@ -1,13 +1,13 @@
 """Exercise the real message generator without touching the checkout."""
 
-import os
 import shutil
 import subprocess
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-ROOT = Path(__file__).resolve().parents[2]
+from fixtures.stage import ROOT, checked
+
 BINDING = "remit/cli/messages.rs"
 DECLARATION = "remit/cli/messages.graphql"
 SCHEMA = "schemas/explanation.json"
@@ -21,10 +21,29 @@ class Diagnostics(unittest.TestCase):
     def setUpClass(cls) -> None:
         # The executable locates the repository using its build-time manifest.
         cls.root = Path(cls.enterClassContext(TemporaryDirectory())).resolve()
+        pin = "rust-toolchain.toml"
+        shutil.copyfile(ROOT / pin, cls.root / pin)
         tool = cls.root / "tools/messages"
         shutil.copytree(ROOT / "tools/messages/src", tool / "src")
         for name in ("Cargo.toml", "Cargo.lock"):
             shutil.copyfile(ROOT / "tools/messages" / name, tool / name)
+        # Build once in an owned process group. A shared executable can
+        # retain another checkout's manifest path.
+        checked(
+            [
+                "env",
+                f"CARGO_TARGET_DIR={cls.root / 'target'}",
+                f"CARGO_BUILD_TARGET_DIR={cls.root / 'target'}",
+                f"CARGO_BUILD_BUILD_DIR={cls.root / 'build'}",
+                "cargo",
+                "build",
+                "--quiet",
+                "--offline",
+                "--locked",
+            ],
+            tool,
+            deadline=180,
+        )
 
     def setUp(self) -> None:
         shutil.copytree(ROOT / "schemas", self.root / "schemas")
@@ -51,18 +70,11 @@ class Diagnostics(unittest.TestCase):
     def invoke(self, mode: str, *, error: str | None = None) -> str:
         before = self.files() if mode == "check" else None
         result = subprocess.run(
-            ["cargo", "run", "--quiet", "--offline", "--locked", "--", mode],
+            [self.root / "target/debug/remit-messages", mode],
             cwd=self.root / "tools/messages",
-            # A shared binary can retain a different checkout's manifest path.
-            env={
-                **os.environ,
-                "CARGO_TARGET_DIR": str(self.root / "target"),
-                "CARGO_BUILD_TARGET_DIR": str(self.root / "target"),
-                "CARGO_BUILD_BUILD_DIR": str(self.root / "build"),
-            },
             capture_output=True,
             encoding="utf-8",
-            timeout=180,
+            timeout=30,
             check=False,
         )
         if before is not None:

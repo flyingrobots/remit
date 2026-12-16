@@ -1,0 +1,63 @@
+"""Check cleanup even when the session leader has already exited."""
+
+import os
+import select
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from stage import checked
+
+# Hold the pipe open until the group dies. A separate handshake proves the
+# descendant started before its parent exits, without relying on a sleep.
+DESCENDANT = """
+import time
+with open("alive", "wb"):
+    print("ready", flush=True)
+    time.sleep(10)
+"""
+LEADER = """
+import subprocess, sys, time
+with_pipe = subprocess.Popen([sys.executable, "-BS", "-c", sys.argv[1]], stdout=subprocess.PIPE)
+if with_pipe.stdout.readline() != b"ready\\n":
+    sys.exit(21)
+if sys.argv[2] == "timeout":
+    time.sleep(10)
+sys.exit(19)
+"""
+
+
+class Cleanup(unittest.TestCase):
+    def test_descendant_stops(self) -> None:
+        for mode in ("failure", "timeout"):
+            with self.subTest(mode=mode), TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                fifo = root / "alive"
+                os.mkfifo(fifo)
+                with os.fdopen(
+                    os.open(fifo, os.O_RDONLY | os.O_NONBLOCK), "rb"
+                ) as reader:
+                    args = [sys.executable, "-BS", "-c", LEADER, DESCENDANT, mode]
+                    if mode == "timeout":
+                        with self.assertRaises(subprocess.TimeoutExpired):
+                            checked(args, root, 2)
+                    else:
+                        with self.assertRaises(
+                            subprocess.CalledProcessError
+                        ) as failure:
+                            checked(args, root, 5)
+                        self.assertEqual(failure.exception.returncode, 19)
+                    self.assertTrue(
+                        select.select([reader], [], [], 2)[0], "child still running"
+                    )
+                    self.assertEqual(reader.read(), b"")
+
+    def test_exited_group_preserves_status(self) -> None:
+        with TemporaryDirectory() as tmp:
+            with self.assertRaises(subprocess.CalledProcessError) as failure:
+                checked(
+                    [sys.executable, "-BS", "-c", "raise SystemExit(7)"], Path(tmp), 5
+                )
+            self.assertEqual(failure.exception.returncode, 7)

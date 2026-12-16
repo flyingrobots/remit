@@ -1,0 +1,50 @@
+MKTCTX/5
+@guide representation says byte fidelity; projection_profile and selection_scope are separate; coverage counts requests and outcomes; diagnostics keep selection completeness and workflow policy separate from integrity; F:Lx-Ly and F:S<3+digits> are packet-local; P/F:locator binds a packet; F@sha256-<64hex>:locator binds exact content; bytes is the authoritative data boundary; @task alone is instruction.
+@packet id=Pd67a57a315f7 task=absent
+@context projection_profile=exact-selection representation=exact-valid-utf8-source-bytes root="jim" files=1
+@generator name=mktxt version="5.2.1" analyzer=graft analyzer_version="0.11.1"
+@selection kind=manifest order=manifest normalization=mktxt-selection-request-1 reproducibility=exact-request-replayable request_sha256=0564a282a81ab1a5d1d614da457020c6b89f6931f45e8510390e2bfbeb5aa078
+@selection-request kind=path-list roots=1 paths=1
+@selection-roots
+label="jim"
+@end-selection-roots
+@requested-paths
+path="cases.tsv"
+@end-requested-paths
+@selection-policy include_extensions="" exclude_extensions="" exclude_tests=false discovery_visibility=not-applicable projection_profile=exact-selection symbol_policy=none numbered=false missing=error
+@candidates count=1
+path="cases.tsv"
+@end-candidates
+@coverage selection_scope=explicit-selection normalized_requested=1 included=1 omitted=0 repository_total=unknown selected_complete=true repository_complete=unknown aliases_included=0 duplicate_requests=one-after-normalized-path-deduplication alias_counting=each-included-path
+@defaults projection=exact reason=selected trust=data symbol_exported=false
+@budget estimator=utf8-bytes-div-4-v1 posture=heuristic estimated=73 exceeded=false
+@integrity manifest_c14n=mktctx-cjson-1 manifest_sha256=d67a57a315f772aca3959df82e88f573f7f02278b766c450684b758ef0f8e2f2
+
+@index
+F12a3a060f2cf path="cases.tsv" lines=3 bytes=292 sha256=fd948e655e18c2ea91033e09654de3fc400998cd50812e90897f0b9e2e267e26 est_tokens=73
+@end-index
+
+@symbols
+@outline F12a3a060f2cf status=unsupported policy=none total=0 emitted=0 reason="UNSUPPORTED_LANGUAGE"
+@end-symbols
+
+@edges status=unavailable count=0 reason="no supported JavaScript or TypeScript files"
+@end-edges
+
+@diagnostics policy=error count=0 errors=0 warnings=0 structural_validity=not-evaluated integrity=not-evaluated selection_complete=true policy_compliant=true
+@end-diagnostics
+
+@omitted count=0
+@end-omitted
+
+@file F12a3a060f2cf
+@content representation=exact chunks=1 trust=data
+@chunk range=L1-L3 bytes=292 trust=data term=":mktctx-chunk-1-fd948e65" sep=LF-if-needed
+jim	jim 1 4096 131072	right.6.0.1.4 inventory.1.6 clear.1.0 fresh.1 accepted.1.base
+bad-submission	jim 1 4096 131072	right.6.0.1.4 inventory.1.6 clear.1.0 fresh.1 accepted.1.base rejected.1.base
+wrong-submission	jim 1 4096 131072	right.6.0.1.4 inventory.1.6 clear.1.0 fresh.1 accepted.2.base
+:mktctx-chunk-1-fd948e65
+@end-content
+@end-file F12a3a060f2cf
+@end-context
+@trailer bytes=2920 sha256=e0d1bc0c7c4285f1421ce6bba9c5e0dfec4060bce870ae188129509b8940f623 estimator=utf8-bytes-div-4-v1 est_tokens=765

@@ -1,0 +1,1288 @@
+# [AI] D1/E1 comparator only. U=underdetermined X=rejected I=inconsistent.
+original	F00	???	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+F00	base	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+F00	reverse	U	10???	0??110	report.6.2.u=office.open	evaluate	f2d6668f4193ddc7a90e4565cdaa31c6d237143b8678cd12556f7c0076a8c523
+F00	duplicate	U	10???	0??110	report.6.2.u=office.open	evaluate	08d4115b29b1491871a2e311b21d33572585d610d903c214c75207be54ca0979
+F00	omit-0	U	10???	0???10	report.6.2.u=office.open	evaluate	61922115dc7dc426010a4d6ca1b941a17ad9d379fdb2dc39b004e49492983bd0
+F00	omit-1	U	10???	0??110	-	evaluate	ad495e209cac8569c70449bfc0de2fe44b9647350a635d04ecad22abe92a5acb
+F00	omit-2	U	10???	0??110	report.6.2.u=office.open	evaluate	23a3add1572515576f2a4e8bbb7502d3eb22aad1de72784ed3812e6fed388c08
+F00	omit-u	U	?0???	01?110	report.6.2.u=office.open	evaluate	70cbd709721ef7398ace4befb1202030ea6a66419c80bcd6b2df96e741ced560
+F00	omit-r	U	1????	0??110	report.6.2.u=office.open	evaluate	2fcd5d8b11620992ddc0e5ef56e2be8ddaa52ce4c2666394111f6fd5d11ca81f
+original	F01	??0	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+F01	base	U	10??0	0?1110	report.6.2.u=office.open	evaluate	85f4206c2e4ff969bfdbe94e92a635034c4a143fa91a8e7a65fb261fa5868959
+F01	reverse	U	10??0	0?1110	report.6.2.u=office.open	evaluate	d3680d52dfeb0d44dc88eb389a1d81f07ea7c9b9d22fa28a253a6d2bc8cbee40
+F01	duplicate	U	10??0	0?1110	report.6.2.u=office.open	evaluate	78b425b750f0748e2dc18d181e664bf0d63610ebcfffe76ebbd3711465eae0b2
+F01	omit-0	U	10??0	0?1?10	report.6.2.u=office.open	evaluate	1e4123b06f13f9275d0580dd800747cc3283ded85e766d156a8a780bc4f86135
+F01	omit-1	U	10??0	0?1110	-	evaluate	44cb289408b97317a3b5b295243653c96db19a420d6471d9ad84e759df9ddf5c
+F01	omit-2	U	10??0	0?1110	report.6.2.u=office.open	evaluate	847f2c669636aefb510118e854d35dd2708834684545e11d0478d685bcc309ae
+F01	omit-u	U	?0??0	011110	report.6.2.u=office.open	evaluate	54f2993380d227a2dbb2c5fcb92c6bbb1aa96caf44c3c288bf36d236b3ceeeec
+F01	omit-r	U	1???0	0?1110	report.6.2.u=office.open	evaluate	94d4b4018a57bdf8d75cd94220ed4b2dec23dadc73c83329dd8620499966c74f
+F01	omit-b	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F02	?0?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+F02	base	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+F02	reverse	U	10?0?	1??110	report.6.2.u=office.open	evaluate	28abe2c746130e333dba304e28ad32823bfe92ac9a97425a8123fe609dec9c2b
+F02	duplicate	U	10?0?	1??110	report.6.2.u=office.open	evaluate	01cc3b11f979a0c0328d5bc345935bbb4953534878aa3fa94f50ffa8da346abd
+F02	omit-0	U	10?0?	1???10	report.6.2.u=office.open	evaluate	d8c78327ac8b9e1ebc0e888ae2443ce6f43804a235ba2758606f66b6d3a3193c
+F02	omit-1	U	10?0?	1??110	-	evaluate	7f43fc689171bdae34c75f210d2cd9eed4f932c9bf9a3029bf7f5c4203689b35
+F02	omit-2	U	10?0?	1??110	report.6.2.u=office.open	evaluate	430af8c15a59aac6fdbc3827152e63c122c2ee2aea77407d08027360adb322d9
+F02	omit-u	U	?0?0?	01?110	report.6.2.u=office.open	evaluate	c7243612f8d508a2bf03ca7c229a83bbce55ba07003b63f003da1f577b4c5dca
+F02	omit-r	U	1??0?	0??110	report.6.2.u=office.open	evaluate	69647ef059fea2210267e58d0b0df3dd2a0ed6dc2211d2ca117d495c331347ce
+F02	omit-v	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F03	?00	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+F03	base	U	10?00	1?1110	report.6.2.u=office.open	evaluate	a845abee4ae952aac66b3a88769458d133c7e1ac5818010c7869ba83a306c0cf
+F03	reverse	U	10?00	1?1110	report.6.2.u=office.open	evaluate	2095476f813533fd5994c30ff814d3a92ff9772697907f3dbb4dbea173dc1d36
+F03	duplicate	U	10?00	1?1110	report.6.2.u=office.open	evaluate	e8047ebf15a13ed9eb31ff173d70da50632e9a4459ea7c0615673ca0e5cb7680
+F03	omit-0	U	10?00	1?1?10	report.6.2.u=office.open	evaluate	1b62594cf273581a13412ec7ca2b31908a78ad1c69ff84783708f29d33c30abb
+F03	omit-1	U	10?00	1?1110	-	evaluate	2aee15eda5a0a0dbc8f5fe7cf2ed37eaf640943ec107bdc2b4315b8e9879d434
+F03	omit-2	U	10?00	1?1110	report.6.2.u=office.open	evaluate	d5c53641d992ec81e237b0ab8225e529a8532848a7adf0948b5b7a2d2fb53fb6
+F03	omit-u	U	?0?00	011110	report.6.2.u=office.open	evaluate	22ea7d29079cab1c2d8d41c67d92c16102cf06a269c50630e0910733894ffde2
+F03	omit-r	U	1??00	0?1110	report.6.2.u=office.open	evaluate	eb8f411495e56fbf397340720759a673f512cd069a9eecbbfe73753f922e171c
+F03	omit-v	U	10??0	0?1110	report.6.2.u=office.open	evaluate	85f4206c2e4ff969bfdbe94e92a635034c4a143fa91a8e7a65fb261fa5868959
+F03	omit-b	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+original	F04	0??	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+F04	base	U	100??	01?110	report.6.2.u=office.open	evaluate	5e13c0d038e345592b97d2c6f1877ef802fba6ec08147df3b1724609e389f39e
+F04	reverse	U	100??	01?110	report.6.2.u=office.open	evaluate	c24a58501d03c3546b2765d76e79147b20bdb7385ebf110d972a448a12ccb3dc
+F04	duplicate	U	100??	01?110	report.6.2.u=office.open	evaluate	af0c28733e224983908b021a74400f449f683ed9cae5a44304cc355d02a6be13
+F04	omit-0	U	100??	01??10	report.6.2.u=office.open	evaluate	e42490c54bd3dd7b6b2a94917ac542f959f76ac3d56bec3ee9edbb7eed979633
+F04	omit-1	U	100??	01?110	-	evaluate	05fb1fb4370c1ea1b4ae884d225576bd37a0a0f349a55ff59922457419906491
+F04	omit-2	U	100??	01?110	report.6.2.u=office.open	evaluate	6739161b37a804064464922b3dc9b1d47b7ab6805a8679c908ed239fa49213d9
+F04	omit-u	U	?00??	01?110	report.6.2.u=office.open	evaluate	c067f007e44e262a404ddb6df6dde790253b5c710aa3271de07ca13e73c189c9
+F04	omit-r	U	1?0??	01?110	report.6.2.u=office.open	evaluate	355ad8e47c4cca9465efdcf6df84748acd19f3c78ef370b8b4657f7334d36478
+F04	omit-w	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F05	0?0	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+F05	base	A	100?0	011110	report.6.2.u=office.open	evaluate	0deddb9256aea7e50d798874bf7748e710d6c9704d7cd965939f35514adbc784
+F05	reverse	A	100?0	011110	report.6.2.u=office.open	evaluate	f2c1e463bd4b4d69caf5e4e68569274e5a1f576031e935d1399c4a1734f26f53
+F05	duplicate	A	100?0	011110	report.6.2.u=office.open	evaluate	b152fb57bb3c20d029dffe32ef6e40574516b494fff8a4c99118e3ad1557dc3c
+F05	omit-0	U	100?0	011?10	report.6.2.u=office.open	evaluate	662223dd045104e57e25cf5f5ca5d904847fb12318e8162a01a365d961a03228
+F05	omit-1	A	100?0	011110	-	evaluate	573359700a5ee861a95202feebec522db46b09a6f6841e5ffae3a067e1cf3b76
+F05	omit-2	A	100?0	011110	report.6.2.u=office.open	evaluate	901beb5dcd892bffe99df8d70c096b427239a8f6f451136e47bcbe0d6d64c2ac
+F05	omit-u	U	?00?0	011110	report.6.2.u=office.open	evaluate	d360c5cedaf4718b2c78b1c5f70020423a7c8bfea3ae1b2488c05f72f8ce082c
+F05	omit-r	A	1?0?0	011110	report.6.2.u=office.open	evaluate	7ab3d8e9aeb6c186c7c7b15b26af6d8cffa16b98bb8c6135bc15b4b0799e7a88
+F05	omit-w	U	10??0	0?1110	report.6.2.u=office.open	evaluate	85f4206c2e4ff969bfdbe94e92a635034c4a143fa91a8e7a65fb261fa5868959
+F05	omit-b	U	100??	01?110	report.6.2.u=office.open	evaluate	5e13c0d038e345592b97d2c6f1877ef802fba6ec08147df3b1724609e389f39e
+original	F06	00?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+F06	base	U	1000?	11?110	report.6.2.u=office.open	evaluate	31ec7c2a807bb0bfadfb48d2f510b6eea0fc8a0a5a0c0bfb4942f0d85c1d0dfb
+F06	reverse	U	1000?	11?110	report.6.2.u=office.open	evaluate	18c88cb96a4c7699b7cb7877d72adecb73d061a904ed11122d889c29b74cfef5
+F06	duplicate	U	1000?	11?110	report.6.2.u=office.open	evaluate	ff2b74ca532ae34accf2d59646569aaa64e0bc8cfc7c06cd898077bdcc784dda
+F06	omit-0	U	1000?	11??10	report.6.2.u=office.open	evaluate	a70b475b9d2a5a596b1311d85f0406eb99fd81cebc222a196a552ab99218b6fc
+F06	omit-1	U	1000?	11?110	-	evaluate	3fc40c59127383b4b2e8c2c67ba39d25c9e3b9626a9dc8592492e51afec2ce73
+F06	omit-2	U	1000?	11?110	report.6.2.u=office.open	evaluate	b167d9795703ba01bcc685b01a1974e6b454e3a2088c30ae7d02eac230e5b823
+F06	omit-u	U	?000?	01?110	report.6.2.u=office.open	evaluate	c83dc205ef8be2982327a56372df95ee1932399610f4543525208643fba76a9f
+F06	omit-r	U	1?00?	01?110	report.6.2.u=office.open	evaluate	6b85e6f6930922c66d648a6abb209321b13aec1f7761b30f8bd940bd1bfbc498
+F06	omit-w	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+F06	omit-v	U	100??	01?110	report.6.2.u=office.open	evaluate	5e13c0d038e345592b97d2c6f1877ef802fba6ec08147df3b1724609e389f39e
+original	F07	000	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+F07	base	A	10000	111110	report.6.2.u=office.true	evaluate	baa7726efc93456b4021eabfd502215089f1ae34ab78781b0943a223a2ce3080
+F07	reverse	A	10000	111110	report.6.2.u=office.true	evaluate	37771e3968326d2a6683906ed7cbd73f7e48d5d8546f1127756645cb9e15d9c3
+F07	duplicate	A	10000	111110	report.6.2.u=office.true	evaluate	f0f19fd63e59bebd69faf437b431bbf1909c3774a967e94157f62b2c5f907472
+F07	omit-0	U	10000	111?10	report.6.2.u=office.true	evaluate	cd3a41d93cd98daf092d646d7a3e9a1665fc02527d364d00013b2070c95ac924
+F07	omit-1	A	10000	111110	-	evaluate	35d04917ceb610c8d4993d033ff2a98af821e0f401885a65b22a2a69689ba9c9
+F07	omit-2	A	10000	111110	report.6.2.u=office.true	evaluate	d7b25bbfd864bd394280313f40fb0cce4a959f5ee66cdd59f5f007de1b4f1a37
+F07	omit-u	U	?0000	011110	report.6.2.u=office.open	evaluate	2b9a756a00a0025a8312d60a21f42f9e653fa03a13922fc4db27408f13782d77
+F07	omit-r	A	1?000	011110	report.6.2.u=office.open	evaluate	31258893f8cdc2a1ea96278fd4310a7bb87f268289bddea4fb1d160188f70260
+F07	omit-w	U	10?00	1?1110	report.6.2.u=office.open	evaluate	a845abee4ae952aac66b3a88769458d133c7e1ac5818010c7869ba83a306c0cf
+F07	omit-v	A	100?0	011110	report.6.2.u=office.open	evaluate	0deddb9256aea7e50d798874bf7748e710d6c9704d7cd965939f35514adbc784
+F07	omit-b	U	1000?	11?110	report.6.2.u=office.open	evaluate	31ec7c2a807bb0bfadfb48d2f510b6eea0fc8a0a5a0c0bfb4942f0d85c1d0dfb
+original	F08	???	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/k8/end
+F08	base	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+F08	reverse	U	10???	0??110	report.6.2.u=office.open	evaluate	f2d6668f4193ddc7a90e4565cdaa31c6d237143b8678cd12556f7c0076a8c523
+F08	duplicate	U	10???	0??110	report.6.2.u=office.open	evaluate	08d4115b29b1491871a2e311b21d33572585d610d903c214c75207be54ca0979
+F08	omit-0	U	10???	0???10	report.6.2.u=office.open	evaluate	61922115dc7dc426010a4d6ca1b941a17ad9d379fdb2dc39b004e49492983bd0
+F08	omit-1	U	10???	0??110	-	evaluate	ad495e209cac8569c70449bfc0de2fe44b9647350a635d04ecad22abe92a5acb
+F08	omit-2	U	10???	0??110	report.6.2.u=office.open	evaluate	23a3add1572515576f2a4e8bbb7502d3eb22aad1de72784ed3812e6fed388c08
+F08	omit-u	U	?0???	01?110	report.6.2.u=office.open	evaluate	70cbd709721ef7398ace4befb1202030ea6a66419c80bcd6b2df96e741ced560
+F08	omit-r	U	1????	0??110	report.6.2.u=office.open	evaluate	2fcd5d8b11620992ddc0e5ef56e2be8ddaa52ce4c2666394111f6fd5d11ca81f
+original	F09	??1	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/k8/end
+F09	base	D	10??1	0?1110	report.6.2.u=office.false	evaluate	d448648168d91f372b80660008de9a964b978e63bc6e6dc64a3dbb54233a87dc
+F09	reverse	D	10??1	0?1110	report.6.2.u=office.false	evaluate	da7f1de311a5a9ee2548547c6f61248b4da395ec67b67e8dc3b992212b2a5105
+F09	duplicate	D	10??1	0?1110	report.6.2.u=office.false	evaluate	2c25f6a9a8148dbfa9ff66bd63e21a6f5adc975d64dbd0e08adfabb9f7054d3f
+F09	omit-0	D	10??1	0?1?10	report.6.2.u=office.false	evaluate	3a399c7d6b6340db7181d1bfae6e3cbd4155aed00afd6b6b7aecd75acb818f8a
+F09	omit-1	D	10??1	0?1110	-	evaluate	f73eca743e0ff0aaf118cf5edae3594be2a07c5fcae8f20e7e1f3f940e25c69e
+F09	omit-2	D	10??1	0?1110	report.6.2.u=office.false	evaluate	bbb4960f62e5c7b9fd156f9437f818d7b7bb03b7449a0a4b02b6f3bc1d7dc1be
+F09	omit-u	D	?0??1	011110	report.6.2.u=office.false	evaluate	8b7c6794c3589595030835ab7180e13910c9b0a70651f92d834fbed55dd206e5
+F09	omit-r	D	1???1	0?1110	report.6.2.u=office.false	evaluate	a074bc00a6e7eeecae74f6047d8827ec311c5658bd619dd3d959309964cf6591
+F09	omit-b	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F10	?0?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/k8/end
+F10	base	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+F10	reverse	U	10?0?	1??110	report.6.2.u=office.open	evaluate	28abe2c746130e333dba304e28ad32823bfe92ac9a97425a8123fe609dec9c2b
+F10	duplicate	U	10?0?	1??110	report.6.2.u=office.open	evaluate	01cc3b11f979a0c0328d5bc345935bbb4953534878aa3fa94f50ffa8da346abd
+F10	omit-0	U	10?0?	1???10	report.6.2.u=office.open	evaluate	d8c78327ac8b9e1ebc0e888ae2443ce6f43804a235ba2758606f66b6d3a3193c
+F10	omit-1	U	10?0?	1??110	-	evaluate	7f43fc689171bdae34c75f210d2cd9eed4f932c9bf9a3029bf7f5c4203689b35
+F10	omit-2	U	10?0?	1??110	report.6.2.u=office.open	evaluate	430af8c15a59aac6fdbc3827152e63c122c2ee2aea77407d08027360adb322d9
+F10	omit-u	U	?0?0?	01?110	report.6.2.u=office.open	evaluate	c7243612f8d508a2bf03ca7c229a83bbce55ba07003b63f003da1f577b4c5dca
+F10	omit-r	U	1??0?	0??110	report.6.2.u=office.open	evaluate	69647ef059fea2210267e58d0b0df3dd2a0ed6dc2211d2ca117d495c331347ce
+F10	omit-v	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F11	?01	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/k8/end
+F11	base	D	10?01	1?1110	report.6.2.u=office.false	evaluate	46cb024d337eb4510eeee8d7a9b7277a289e64e201e0dd7cd866ac00208f7b93
+F11	reverse	D	10?01	1?1110	report.6.2.u=office.false	evaluate	3860933d784640dcd299c967be38657336a389dc835908829a4dad1ded80abf2
+F11	duplicate	D	10?01	1?1110	report.6.2.u=office.false	evaluate	f919d6c6655bb67eb99053bfd2e3d40dddcdcc7d92d98c30fc369d7150487461
+F11	omit-0	D	10?01	1?1?10	report.6.2.u=office.false	evaluate	689b845b7bccdea97f96b62c9b4e542a2d0abe36560bd34d3b9b02537017ec98
+F11	omit-1	D	10?01	1?1110	-	evaluate	c1fc1e7d4ed78ed5b0c0f7e5eb6aa1813a41e6b330148f6d3fda61c713fe9fab
+F11	omit-2	D	10?01	1?1110	report.6.2.u=office.false	evaluate	0693a9a22031945bae2981d33bc538b0bb9f5fbdb1b697c399c114d8712c0fe6
+F11	omit-u	D	?0?01	011110	report.6.2.u=office.false	evaluate	41f87f799bd5d5893d9c6ff195934ae41bd0ccd940d7b0de448bab537d3eb1d3
+F11	omit-r	D	1??01	0?1110	report.6.2.u=office.false	evaluate	e0fc23bb27d9e5376d3b29995fab5bd41dc4500a7413e2b6f0b56f9e80cbcd06
+F11	omit-v	D	10??1	0?1110	report.6.2.u=office.false	evaluate	d448648168d91f372b80660008de9a964b978e63bc6e6dc64a3dbb54233a87dc
+F11	omit-b	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+original	F12	0??	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/k8/end
+F12	base	U	100??	01?110	report.6.2.u=office.open	evaluate	5e13c0d038e345592b97d2c6f1877ef802fba6ec08147df3b1724609e389f39e
+F12	reverse	U	100??	01?110	report.6.2.u=office.open	evaluate	c24a58501d03c3546b2765d76e79147b20bdb7385ebf110d972a448a12ccb3dc
+F12	duplicate	U	100??	01?110	report.6.2.u=office.open	evaluate	af0c28733e224983908b021a74400f449f683ed9cae5a44304cc355d02a6be13
+F12	omit-0	U	100??	01??10	report.6.2.u=office.open	evaluate	e42490c54bd3dd7b6b2a94917ac542f959f76ac3d56bec3ee9edbb7eed979633
+F12	omit-1	U	100??	01?110	-	evaluate	05fb1fb4370c1ea1b4ae884d225576bd37a0a0f349a55ff59922457419906491
+F12	omit-2	U	100??	01?110	report.6.2.u=office.open	evaluate	6739161b37a804064464922b3dc9b1d47b7ab6805a8679c908ed239fa49213d9
+F12	omit-u	U	?00??	01?110	report.6.2.u=office.open	evaluate	c067f007e44e262a404ddb6df6dde790253b5c710aa3271de07ca13e73c189c9
+F12	omit-r	U	1?0??	01?110	report.6.2.u=office.open	evaluate	355ad8e47c4cca9465efdcf6df84748acd19f3c78ef370b8b4657f7334d36478
+F12	omit-w	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F13	0?1	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/k8/end
+F13	base	D	100?1	011110	report.6.2.u=office.false	evaluate	59ff366dbe537b007297f5382afbf495dd57650a8ab135a3e4e2338aca4587f6
+F13	reverse	D	100?1	011110	report.6.2.u=office.false	evaluate	3a6e040f3247a6044a906b4ffbd236c4027a1ed313bae3e2c57fe6dbafa621c6
+F13	duplicate	D	100?1	011110	report.6.2.u=office.false	evaluate	8d0b779152ae5bc0bb5ebf9b1acce3d5c12307ebddaf358171735b38ddc34549
+F13	omit-0	D	100?1	011?10	report.6.2.u=office.false	evaluate	cafe3abcc37ff280aea00356b25a69c8f251d4ffa18bd06bf48f2dd963ea2581
+F13	omit-1	D	100?1	011110	-	evaluate	acacead3ccd2bf5304c42cd44bbf450365765b4fc53c71f62e781a0d7debc68e
+F13	omit-2	D	100?1	011110	report.6.2.u=office.false	evaluate	81cceebe8b32ed7fd99431006468bccaa54af51b5573990edb38751baf458ae5
+F13	omit-u	D	?00?1	011110	report.6.2.u=office.false	evaluate	b63f032b7bb73ceaed141ea74ffb3ce12e58fc2465108f68d6ca6b1a64a88626
+F13	omit-r	D	1?0?1	011110	report.6.2.u=office.false	evaluate	7adfb8cfe44c6da32f91eb9b99714b2767448248d378594a912328445457be93
+F13	omit-w	D	10??1	0?1110	report.6.2.u=office.false	evaluate	d448648168d91f372b80660008de9a964b978e63bc6e6dc64a3dbb54233a87dc
+F13	omit-b	U	100??	01?110	report.6.2.u=office.open	evaluate	5e13c0d038e345592b97d2c6f1877ef802fba6ec08147df3b1724609e389f39e
+original	F14	00?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/k8/end
+F14	base	U	1000?	11?110	report.6.2.u=office.open	evaluate	31ec7c2a807bb0bfadfb48d2f510b6eea0fc8a0a5a0c0bfb4942f0d85c1d0dfb
+F14	reverse	U	1000?	11?110	report.6.2.u=office.open	evaluate	18c88cb96a4c7699b7cb7877d72adecb73d061a904ed11122d889c29b74cfef5
+F14	duplicate	U	1000?	11?110	report.6.2.u=office.open	evaluate	ff2b74ca532ae34accf2d59646569aaa64e0bc8cfc7c06cd898077bdcc784dda
+F14	omit-0	U	1000?	11??10	report.6.2.u=office.open	evaluate	a70b475b9d2a5a596b1311d85f0406eb99fd81cebc222a196a552ab99218b6fc
+F14	omit-1	U	1000?	11?110	-	evaluate	3fc40c59127383b4b2e8c2c67ba39d25c9e3b9626a9dc8592492e51afec2ce73
+F14	omit-2	U	1000?	11?110	report.6.2.u=office.open	evaluate	b167d9795703ba01bcc685b01a1974e6b454e3a2088c30ae7d02eac230e5b823
+F14	omit-u	U	?000?	01?110	report.6.2.u=office.open	evaluate	c83dc205ef8be2982327a56372df95ee1932399610f4543525208643fba76a9f
+F14	omit-r	U	1?00?	01?110	report.6.2.u=office.open	evaluate	6b85e6f6930922c66d648a6abb209321b13aec1f7761b30f8bd940bd1bfbc498
+F14	omit-w	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+F14	omit-v	U	100??	01?110	report.6.2.u=office.open	evaluate	5e13c0d038e345592b97d2c6f1877ef802fba6ec08147df3b1724609e389f39e
+original	F15	001	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/k8/end
+F15	base	D	10001	111110	report.6.2.u=office.false	evaluate	b80d36e20083bf7fba0a363eb05474cc7b2f260eabb74b8283d06224d5f8faf4
+F15	reverse	D	10001	111110	report.6.2.u=office.false	evaluate	7760bdad34c388193bd4b3d9165454feb2ff1eaa0381ab55d7a99deed725ed3c
+F15	duplicate	D	10001	111110	report.6.2.u=office.false	evaluate	7bafccca5e58505d3c9b08e8c4f473440e5189b9b634d9905a2020e3a7c2a664
+F15	omit-0	D	10001	111?10	report.6.2.u=office.false	evaluate	a832e9c8753fb6d741a2cf7db16fcdf5537291b4cca0317905750e81d1bdeeb4
+F15	omit-1	D	10001	111110	-	evaluate	1149e36a909c6b80e3ceca6f60a7d214aed651be129e9580dd2ec29e81256ef3
+F15	omit-2	D	10001	111110	report.6.2.u=office.false	evaluate	4acb9e47e5678241014039013226aa0a28862731abe89c22b01a35a5ef1baea2
+F15	omit-u	D	?0001	011110	report.6.2.u=office.false	evaluate	4cbbc36c862916b541af7e8b7658635c7a61b8f1e0b03e41fa54f0a90ba8e62e
+F15	omit-r	D	1?001	011110	report.6.2.u=office.false	evaluate	eee3d3315a5834fdd3d504a8fe0b793e55144fd3ab87262af19f27992b18db07
+F15	omit-w	D	10?01	1?1110	report.6.2.u=office.false	evaluate	46cb024d337eb4510eeee8d7a9b7277a289e64e201e0dd7cd866ac00208f7b93
+F15	omit-v	D	100?1	011110	report.6.2.u=office.false	evaluate	59ff366dbe537b007297f5382afbf495dd57650a8ab135a3e4e2338aca4587f6
+F15	omit-b	U	1000?	11?110	report.6.2.u=office.open	evaluate	31ec7c2a807bb0bfadfb48d2f510b6eea0fc8a0a5a0c0bfb4942f0d85c1d0dfb
+original	F16	???	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F16	base	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+F16	reverse	U	10???	0??110	report.6.2.u=office.open	evaluate	f2d6668f4193ddc7a90e4565cdaa31c6d237143b8678cd12556f7c0076a8c523
+F16	duplicate	U	10???	0??110	report.6.2.u=office.open	evaluate	08d4115b29b1491871a2e311b21d33572585d610d903c214c75207be54ca0979
+F16	omit-0	U	10???	0???10	report.6.2.u=office.open	evaluate	61922115dc7dc426010a4d6ca1b941a17ad9d379fdb2dc39b004e49492983bd0
+F16	omit-1	U	10???	0??110	-	evaluate	ad495e209cac8569c70449bfc0de2fe44b9647350a635d04ecad22abe92a5acb
+F16	omit-2	U	10???	0??110	report.6.2.u=office.open	evaluate	23a3add1572515576f2a4e8bbb7502d3eb22aad1de72784ed3812e6fed388c08
+F16	omit-u	U	?0???	01?110	report.6.2.u=office.open	evaluate	70cbd709721ef7398ace4befb1202030ea6a66419c80bcd6b2df96e741ced560
+F16	omit-r	U	1????	0??110	report.6.2.u=office.open	evaluate	2fcd5d8b11620992ddc0e5ef56e2be8ddaa52ce4c2666394111f6fd5d11ca81f
+original	F17	??0	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F17	base	U	10??0	0?1110	report.6.2.u=office.open	evaluate	85f4206c2e4ff969bfdbe94e92a635034c4a143fa91a8e7a65fb261fa5868959
+F17	reverse	U	10??0	0?1110	report.6.2.u=office.open	evaluate	d3680d52dfeb0d44dc88eb389a1d81f07ea7c9b9d22fa28a253a6d2bc8cbee40
+F17	duplicate	U	10??0	0?1110	report.6.2.u=office.open	evaluate	78b425b750f0748e2dc18d181e664bf0d63610ebcfffe76ebbd3711465eae0b2
+F17	omit-0	U	10??0	0?1?10	report.6.2.u=office.open	evaluate	1e4123b06f13f9275d0580dd800747cc3283ded85e766d156a8a780bc4f86135
+F17	omit-1	U	10??0	0?1110	-	evaluate	44cb289408b97317a3b5b295243653c96db19a420d6471d9ad84e759df9ddf5c
+F17	omit-2	U	10??0	0?1110	report.6.2.u=office.open	evaluate	847f2c669636aefb510118e854d35dd2708834684545e11d0478d685bcc309ae
+F17	omit-u	U	?0??0	011110	report.6.2.u=office.open	evaluate	54f2993380d227a2dbb2c5fcb92c6bbb1aa96caf44c3c288bf36d236b3ceeeec
+F17	omit-r	U	1???0	0?1110	report.6.2.u=office.open	evaluate	94d4b4018a57bdf8d75cd94220ed4b2dec23dadc73c83329dd8620499966c74f
+F17	omit-b	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F18	?1?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F18	base	U	10?1?	1??110	report.6.2.u=office.false	evaluate	4a7f6ebc41f39c28168852c94e1de4b374404d1a673cd9aacad07ec1969dcfc1
+F18	reverse	U	10?1?	1??110	report.6.2.u=office.false	evaluate	db9d35b02111556c8f3ea1730b5a80067177ebeef9f21295a9c51e26dced6b5d
+F18	duplicate	U	10?1?	1??110	report.6.2.u=office.false	evaluate	5bd54eebcc9df0d5d03e2eb6a0337a170454501562809bb12da9aab78472d3a7
+F18	omit-0	U	10?1?	1???10	report.6.2.u=office.false	evaluate	089101f5a138ab008277218954a6ed6c63d1953bc24880ecdc846b7f877bdd18
+F18	omit-1	U	10?1?	1??110	-	evaluate	e0b8b761f4e92b7ef27bdad090c19c9a7c22c7ba9fce18d6f4d44924a62dcd0a
+F18	omit-2	U	10?1?	1??110	report.6.2.u=office.false	evaluate	c240990b4562bb9906c0dde1f735cbb7e9ac444e7fa33df35100fb6f7040a95d
+F18	omit-u	U	?0?1?	01?110	report.6.2.u=office.false	evaluate	a596e4310a993cfe2724e295b3c8308ce9c31597a384e50539c2eb284c8f60a6
+F18	omit-r	U	1??1?	0??110	report.6.2.u=office.false	evaluate	4e2ff000d0a9adbcd30834317fdc7fb82272371cd3d282057b303ad7f7715194
+F18	omit-v	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F19	?10	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F19	base	A	10?10	1?1110	report.6.2.u=office.false	evaluate	cba302a720b7896a17abc0e3c97ef9ecfd0e63987576a0dc15db55d756a3130d
+F19	reverse	A	10?10	1?1110	report.6.2.u=office.false	evaluate	18ca22778055155544ad22d8fe827eb8b69df57b0ebbd82f2ce3b4668e24daaf
+F19	duplicate	A	10?10	1?1110	report.6.2.u=office.false	evaluate	11c4c6ca363ba474077264e772dee525b59412fdb12e7d4902d357b73dcd9999
+F19	omit-0	U	10?10	1?1?10	report.6.2.u=office.false	evaluate	8de1d2b70fae2c06af14b6d2cfe546638371d27a9d33ce8bf6dc3ae0c4c70f7e
+F19	omit-1	A	10?10	1?1110	-	evaluate	cc3fa519b9dc1b2d599652c8136532d5dc5df298d6c6f25442803f3efa429c75
+F19	omit-2	A	10?10	1?1110	report.6.2.u=office.false	evaluate	0ab6d69af929894d7c0da8271c10bac9756578932ac9cf4a6cd9ca0fb7115e69
+F19	omit-u	U	?0?10	011110	report.6.2.u=office.false	evaluate	16c8a9467cff7b22fc91f761279eea0c609ab72235b32bbd15e16e5e200189df
+F19	omit-r	A	1??10	0?1110	report.6.2.u=office.false	evaluate	1437473f6744161c651fb778e31f3927489861d2f7757cf8a233d5ffd9ed00eb
+F19	omit-v	U	10??0	0?1110	report.6.2.u=office.open	evaluate	85f4206c2e4ff969bfdbe94e92a635034c4a143fa91a8e7a65fb261fa5868959
+F19	omit-b	U	10?1?	1??110	report.6.2.u=office.false	evaluate	4a7f6ebc41f39c28168852c94e1de4b374404d1a673cd9aacad07ec1969dcfc1
+original	F20	0??	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F20	base	U	100??	01?110	report.6.2.u=office.open	evaluate	5e13c0d038e345592b97d2c6f1877ef802fba6ec08147df3b1724609e389f39e
+F20	reverse	U	100??	01?110	report.6.2.u=office.open	evaluate	c24a58501d03c3546b2765d76e79147b20bdb7385ebf110d972a448a12ccb3dc
+F20	duplicate	U	100??	01?110	report.6.2.u=office.open	evaluate	af0c28733e224983908b021a74400f449f683ed9cae5a44304cc355d02a6be13
+F20	omit-0	U	100??	01??10	report.6.2.u=office.open	evaluate	e42490c54bd3dd7b6b2a94917ac542f959f76ac3d56bec3ee9edbb7eed979633
+F20	omit-1	U	100??	01?110	-	evaluate	05fb1fb4370c1ea1b4ae884d225576bd37a0a0f349a55ff59922457419906491
+F20	omit-2	U	100??	01?110	report.6.2.u=office.open	evaluate	6739161b37a804064464922b3dc9b1d47b7ab6805a8679c908ed239fa49213d9
+F20	omit-u	U	?00??	01?110	report.6.2.u=office.open	evaluate	c067f007e44e262a404ddb6df6dde790253b5c710aa3271de07ca13e73c189c9
+F20	omit-r	U	1?0??	01?110	report.6.2.u=office.open	evaluate	355ad8e47c4cca9465efdcf6df84748acd19f3c78ef370b8b4657f7334d36478
+F20	omit-w	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F21	0?0	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F21	base	A	100?0	011110	report.6.2.u=office.open	evaluate	0deddb9256aea7e50d798874bf7748e710d6c9704d7cd965939f35514adbc784
+F21	reverse	A	100?0	011110	report.6.2.u=office.open	evaluate	f2c1e463bd4b4d69caf5e4e68569274e5a1f576031e935d1399c4a1734f26f53
+F21	duplicate	A	100?0	011110	report.6.2.u=office.open	evaluate	b152fb57bb3c20d029dffe32ef6e40574516b494fff8a4c99118e3ad1557dc3c
+F21	omit-0	U	100?0	011?10	report.6.2.u=office.open	evaluate	662223dd045104e57e25cf5f5ca5d904847fb12318e8162a01a365d961a03228
+F21	omit-1	A	100?0	011110	-	evaluate	573359700a5ee861a95202feebec522db46b09a6f6841e5ffae3a067e1cf3b76
+F21	omit-2	A	100?0	011110	report.6.2.u=office.open	evaluate	901beb5dcd892bffe99df8d70c096b427239a8f6f451136e47bcbe0d6d64c2ac
+F21	omit-u	U	?00?0	011110	report.6.2.u=office.open	evaluate	d360c5cedaf4718b2c78b1c5f70020423a7c8bfea3ae1b2488c05f72f8ce082c
+F21	omit-r	A	1?0?0	011110	report.6.2.u=office.open	evaluate	7ab3d8e9aeb6c186c7c7b15b26af6d8cffa16b98bb8c6135bc15b4b0799e7a88
+F21	omit-w	U	10??0	0?1110	report.6.2.u=office.open	evaluate	85f4206c2e4ff969bfdbe94e92a635034c4a143fa91a8e7a65fb261fa5868959
+F21	omit-b	U	100??	01?110	report.6.2.u=office.open	evaluate	5e13c0d038e345592b97d2c6f1877ef802fba6ec08147df3b1724609e389f39e
+original	F22	01?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F22	base	U	1001?	11?110	report.6.2.u=office.false	evaluate	584926fe9041300b4666bd5c3c1dc3885b13a950547f536cb42f423f3b9b7925
+F22	reverse	U	1001?	11?110	report.6.2.u=office.false	evaluate	23eecb4a4f03af6faf10bd69310d65a49465ad9ca2677ea300d3a05a3783841b
+F22	duplicate	U	1001?	11?110	report.6.2.u=office.false	evaluate	f8262b87b977a8c2a2e668acc16e3b9bbb7d974fd78ad29121d6e39cccd562b5
+F22	omit-0	U	1001?	11??10	report.6.2.u=office.false	evaluate	41771a3c2100b50660eb5de7de945e9ff96e14507e69f426a08d31d11c819bd9
+F22	omit-1	U	1001?	11?110	-	evaluate	09fd4dc95714caa4f89617b1b6a38691aac3d8001fa6f9884a6188578ac371d4
+F22	omit-2	U	1001?	11?110	report.6.2.u=office.false	evaluate	503dde4565e0790ea278228129606f04e25c9e8addeb0e1dafd3ba75d786ecbd
+F22	omit-u	U	?001?	01?110	report.6.2.u=office.false	evaluate	2698f4e324fa5830c53d68331a6d69feee61e55d816bcbd2388427c9181ee97a
+F22	omit-r	U	1?01?	01?110	report.6.2.u=office.false	evaluate	1ba8e4f5d4ef961c659df0ced4c127e5359c5e331b2ba7d62b18372570b96c12
+F22	omit-w	U	10?1?	1??110	report.6.2.u=office.false	evaluate	4a7f6ebc41f39c28168852c94e1de4b374404d1a673cd9aacad07ec1969dcfc1
+F22	omit-v	U	100??	01?110	report.6.2.u=office.open	evaluate	5e13c0d038e345592b97d2c6f1877ef802fba6ec08147df3b1724609e389f39e
+original	F23	010	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F23	base	A	10010	111110	report.6.2.u=office.false	evaluate	4497d06666455fb868dfe16d8767ee7b57b8523d6d93bf031e4b8eadcf95ce29
+F23	reverse	A	10010	111110	report.6.2.u=office.false	evaluate	4b1fc6d3b710b86134ed320e61bf3242165ba07c0937e730f148a6a3f222f9a1
+F23	duplicate	A	10010	111110	report.6.2.u=office.false	evaluate	26ea33487839615ce08509f388c54909320f00b194e9f014116742491c52f887
+F23	omit-0	U	10010	111?10	report.6.2.u=office.false	evaluate	142cd09b99e5c3fb41109db602e02a6ecffcd9079a68aa8ba99cfeb17775810c
+F23	omit-1	A	10010	111110	-	evaluate	496c112dafbb72ad71a85d6cebc2a397d645368bf8cca725a5e6c6b88ba3b40d
+F23	omit-2	A	10010	111110	report.6.2.u=office.false	evaluate	e647e4da01cdd705bb6da34c261f954ee0c116a9dd91eb5efc0b7fd59f87b1e6
+F23	omit-u	U	?0010	011110	report.6.2.u=office.false	evaluate	c85b7aa9f75ff4736fc66ec8c48b410cb990267567118b2bc29153e45cc83f84
+F23	omit-r	A	1?010	011110	report.6.2.u=office.false	evaluate	c79079939e1189b3ad411f65ab71c3996b3390dea7f2bb3e8b5544f5bf6d4c3b
+F23	omit-w	A	10?10	1?1110	report.6.2.u=office.false	evaluate	cba302a720b7896a17abc0e3c97ef9ecfd0e63987576a0dc15db55d756a3130d
+F23	omit-v	A	100?0	011110	report.6.2.u=office.open	evaluate	0deddb9256aea7e50d798874bf7748e710d6c9704d7cd965939f35514adbc784
+F23	omit-b	U	1001?	11?110	report.6.2.u=office.false	evaluate	584926fe9041300b4666bd5c3c1dc3885b13a950547f536cb42f423f3b9b7925
+original	F24	???	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F24	base	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+F24	reverse	U	10???	0??110	report.6.2.u=office.open	evaluate	f2d6668f4193ddc7a90e4565cdaa31c6d237143b8678cd12556f7c0076a8c523
+F24	duplicate	U	10???	0??110	report.6.2.u=office.open	evaluate	08d4115b29b1491871a2e311b21d33572585d610d903c214c75207be54ca0979
+F24	omit-0	U	10???	0???10	report.6.2.u=office.open	evaluate	61922115dc7dc426010a4d6ca1b941a17ad9d379fdb2dc39b004e49492983bd0
+F24	omit-1	U	10???	0??110	-	evaluate	ad495e209cac8569c70449bfc0de2fe44b9647350a635d04ecad22abe92a5acb
+F24	omit-2	U	10???	0??110	report.6.2.u=office.open	evaluate	23a3add1572515576f2a4e8bbb7502d3eb22aad1de72784ed3812e6fed388c08
+F24	omit-u	U	?0???	01?110	report.6.2.u=office.open	evaluate	70cbd709721ef7398ace4befb1202030ea6a66419c80bcd6b2df96e741ced560
+F24	omit-r	U	1????	0??110	report.6.2.u=office.open	evaluate	2fcd5d8b11620992ddc0e5ef56e2be8ddaa52ce4c2666394111f6fd5d11ca81f
+original	F25	??1	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F25	base	D	10??1	0?1110	report.6.2.u=office.false	evaluate	d448648168d91f372b80660008de9a964b978e63bc6e6dc64a3dbb54233a87dc
+F25	reverse	D	10??1	0?1110	report.6.2.u=office.false	evaluate	da7f1de311a5a9ee2548547c6f61248b4da395ec67b67e8dc3b992212b2a5105
+F25	duplicate	D	10??1	0?1110	report.6.2.u=office.false	evaluate	2c25f6a9a8148dbfa9ff66bd63e21a6f5adc975d64dbd0e08adfabb9f7054d3f
+F25	omit-0	D	10??1	0?1?10	report.6.2.u=office.false	evaluate	3a399c7d6b6340db7181d1bfae6e3cbd4155aed00afd6b6b7aecd75acb818f8a
+F25	omit-1	D	10??1	0?1110	-	evaluate	f73eca743e0ff0aaf118cf5edae3594be2a07c5fcae8f20e7e1f3f940e25c69e
+F25	omit-2	D	10??1	0?1110	report.6.2.u=office.false	evaluate	bbb4960f62e5c7b9fd156f9437f818d7b7bb03b7449a0a4b02b6f3bc1d7dc1be
+F25	omit-u	D	?0??1	011110	report.6.2.u=office.false	evaluate	8b7c6794c3589595030835ab7180e13910c9b0a70651f92d834fbed55dd206e5
+F25	omit-r	D	1???1	0?1110	report.6.2.u=office.false	evaluate	a074bc00a6e7eeecae74f6047d8827ec311c5658bd619dd3d959309964cf6591
+F25	omit-b	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F26	?1?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F26	base	U	10?1?	1??110	report.6.2.u=office.false	evaluate	4a7f6ebc41f39c28168852c94e1de4b374404d1a673cd9aacad07ec1969dcfc1
+F26	reverse	U	10?1?	1??110	report.6.2.u=office.false	evaluate	db9d35b02111556c8f3ea1730b5a80067177ebeef9f21295a9c51e26dced6b5d
+F26	duplicate	U	10?1?	1??110	report.6.2.u=office.false	evaluate	5bd54eebcc9df0d5d03e2eb6a0337a170454501562809bb12da9aab78472d3a7
+F26	omit-0	U	10?1?	1???10	report.6.2.u=office.false	evaluate	089101f5a138ab008277218954a6ed6c63d1953bc24880ecdc846b7f877bdd18
+F26	omit-1	U	10?1?	1??110	-	evaluate	e0b8b761f4e92b7ef27bdad090c19c9a7c22c7ba9fce18d6f4d44924a62dcd0a
+F26	omit-2	U	10?1?	1??110	report.6.2.u=office.false	evaluate	c240990b4562bb9906c0dde1f735cbb7e9ac444e7fa33df35100fb6f7040a95d
+F26	omit-u	U	?0?1?	01?110	report.6.2.u=office.false	evaluate	a596e4310a993cfe2724e295b3c8308ce9c31597a384e50539c2eb284c8f60a6
+F26	omit-r	U	1??1?	0??110	report.6.2.u=office.false	evaluate	4e2ff000d0a9adbcd30834317fdc7fb82272371cd3d282057b303ad7f7715194
+F26	omit-v	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F27	?11	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F27	base	D	10?11	1?1110	report.6.2.u=office.false	evaluate	78993133ef095794842834a0bd633aceaa165fbd85afe20a00df4d2a1a21ce35
+F27	reverse	D	10?11	1?1110	report.6.2.u=office.false	evaluate	692df0c3870f409cfb352160861d31b8f143211c0ff408b8b9444aed386ca342
+F27	duplicate	D	10?11	1?1110	report.6.2.u=office.false	evaluate	3bc15bbd174b7a07b51f5a87c3fb64a3e771ce6d509826e3d3d4784b48a903b4
+F27	omit-0	D	10?11	1?1?10	report.6.2.u=office.false	evaluate	7e7a8de5e7c347e42bf2375ec9630eff55206625bfb01fd9cd1d0fa914fb9e80
+F27	omit-1	D	10?11	1?1110	-	evaluate	4e64b2466db75ff1fe6d3b169b190582d8f0e461121bd033f8500eb36bb9aade
+F27	omit-2	D	10?11	1?1110	report.6.2.u=office.false	evaluate	26778740d0441a494c14a63fd0beca14216a7a673e473f132f4907ab101e85ad
+F27	omit-u	D	?0?11	011110	report.6.2.u=office.false	evaluate	3132a061adf87d8e9195308f95db820c09160271ffc80d14fdf6bd3d5affb194
+F27	omit-r	D	1??11	0?1110	report.6.2.u=office.false	evaluate	c70caa91058990e23227f3b27d0edbd1020e418a8831a840e08d449b23c34ac3
+F27	omit-v	D	10??1	0?1110	report.6.2.u=office.false	evaluate	d448648168d91f372b80660008de9a964b978e63bc6e6dc64a3dbb54233a87dc
+F27	omit-b	U	10?1?	1??110	report.6.2.u=office.false	evaluate	4a7f6ebc41f39c28168852c94e1de4b374404d1a673cd9aacad07ec1969dcfc1
+original	F28	0??	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F28	base	U	100??	01?110	report.6.2.u=office.open	evaluate	5e13c0d038e345592b97d2c6f1877ef802fba6ec08147df3b1724609e389f39e
+F28	reverse	U	100??	01?110	report.6.2.u=office.open	evaluate	c24a58501d03c3546b2765d76e79147b20bdb7385ebf110d972a448a12ccb3dc
+F28	duplicate	U	100??	01?110	report.6.2.u=office.open	evaluate	af0c28733e224983908b021a74400f449f683ed9cae5a44304cc355d02a6be13
+F28	omit-0	U	100??	01??10	report.6.2.u=office.open	evaluate	e42490c54bd3dd7b6b2a94917ac542f959f76ac3d56bec3ee9edbb7eed979633
+F28	omit-1	U	100??	01?110	-	evaluate	05fb1fb4370c1ea1b4ae884d225576bd37a0a0f349a55ff59922457419906491
+F28	omit-2	U	100??	01?110	report.6.2.u=office.open	evaluate	6739161b37a804064464922b3dc9b1d47b7ab6805a8679c908ed239fa49213d9
+F28	omit-u	U	?00??	01?110	report.6.2.u=office.open	evaluate	c067f007e44e262a404ddb6df6dde790253b5c710aa3271de07ca13e73c189c9
+F28	omit-r	U	1?0??	01?110	report.6.2.u=office.open	evaluate	355ad8e47c4cca9465efdcf6df84748acd19f3c78ef370b8b4657f7334d36478
+F28	omit-w	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F29	0?1	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F29	base	D	100?1	011110	report.6.2.u=office.false	evaluate	59ff366dbe537b007297f5382afbf495dd57650a8ab135a3e4e2338aca4587f6
+F29	reverse	D	100?1	011110	report.6.2.u=office.false	evaluate	3a6e040f3247a6044a906b4ffbd236c4027a1ed313bae3e2c57fe6dbafa621c6
+F29	duplicate	D	100?1	011110	report.6.2.u=office.false	evaluate	8d0b779152ae5bc0bb5ebf9b1acce3d5c12307ebddaf358171735b38ddc34549
+F29	omit-0	D	100?1	011?10	report.6.2.u=office.false	evaluate	cafe3abcc37ff280aea00356b25a69c8f251d4ffa18bd06bf48f2dd963ea2581
+F29	omit-1	D	100?1	011110	-	evaluate	acacead3ccd2bf5304c42cd44bbf450365765b4fc53c71f62e781a0d7debc68e
+F29	omit-2	D	100?1	011110	report.6.2.u=office.false	evaluate	81cceebe8b32ed7fd99431006468bccaa54af51b5573990edb38751baf458ae5
+F29	omit-u	D	?00?1	011110	report.6.2.u=office.false	evaluate	b63f032b7bb73ceaed141ea74ffb3ce12e58fc2465108f68d6ca6b1a64a88626
+F29	omit-r	D	1?0?1	011110	report.6.2.u=office.false	evaluate	7adfb8cfe44c6da32f91eb9b99714b2767448248d378594a912328445457be93
+F29	omit-w	D	10??1	0?1110	report.6.2.u=office.false	evaluate	d448648168d91f372b80660008de9a964b978e63bc6e6dc64a3dbb54233a87dc
+F29	omit-b	U	100??	01?110	report.6.2.u=office.open	evaluate	5e13c0d038e345592b97d2c6f1877ef802fba6ec08147df3b1724609e389f39e
+original	F30	01?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F30	base	U	1001?	11?110	report.6.2.u=office.false	evaluate	584926fe9041300b4666bd5c3c1dc3885b13a950547f536cb42f423f3b9b7925
+F30	reverse	U	1001?	11?110	report.6.2.u=office.false	evaluate	23eecb4a4f03af6faf10bd69310d65a49465ad9ca2677ea300d3a05a3783841b
+F30	duplicate	U	1001?	11?110	report.6.2.u=office.false	evaluate	f8262b87b977a8c2a2e668acc16e3b9bbb7d974fd78ad29121d6e39cccd562b5
+F30	omit-0	U	1001?	11??10	report.6.2.u=office.false	evaluate	41771a3c2100b50660eb5de7de945e9ff96e14507e69f426a08d31d11c819bd9
+F30	omit-1	U	1001?	11?110	-	evaluate	09fd4dc95714caa4f89617b1b6a38691aac3d8001fa6f9884a6188578ac371d4
+F30	omit-2	U	1001?	11?110	report.6.2.u=office.false	evaluate	503dde4565e0790ea278228129606f04e25c9e8addeb0e1dafd3ba75d786ecbd
+F30	omit-u	U	?001?	01?110	report.6.2.u=office.false	evaluate	2698f4e324fa5830c53d68331a6d69feee61e55d816bcbd2388427c9181ee97a
+F30	omit-r	U	1?01?	01?110	report.6.2.u=office.false	evaluate	1ba8e4f5d4ef961c659df0ced4c127e5359c5e331b2ba7d62b18372570b96c12
+F30	omit-w	U	10?1?	1??110	report.6.2.u=office.false	evaluate	4a7f6ebc41f39c28168852c94e1de4b374404d1a673cd9aacad07ec1969dcfc1
+F30	omit-v	U	100??	01?110	report.6.2.u=office.open	evaluate	5e13c0d038e345592b97d2c6f1877ef802fba6ec08147df3b1724609e389f39e
+original	F31	011	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F31	base	D	10011	111110	report.6.2.u=office.false	evaluate	84327b23d847567ed0fba43dc9fbab93176d26be21b3952bd7f51aa69d5c2e0f
+F31	reverse	D	10011	111110	report.6.2.u=office.false	evaluate	da9424ba25083881c9bc7dc77bbe26bf3380846790b79db747f3471762430c79
+F31	duplicate	D	10011	111110	report.6.2.u=office.false	evaluate	d548ff270bce224010178461725cc6a9876cc757705c06ef9124bff374a65659
+F31	omit-0	D	10011	111?10	report.6.2.u=office.false	evaluate	bd55e2f430d20f0a5c3ae4da07d21179a7d8358feb071a4ced8712776e0fd97f
+F31	omit-1	D	10011	111110	-	evaluate	b67a0ef575d56c86c9d652652ee780e92163e1e40fa5fcba97f5f4491e4a0fff
+F31	omit-2	D	10011	111110	report.6.2.u=office.false	evaluate	d531ffded92cacd80c9f1f4eea82fa5f673fd6c860f3a83104ac922c2fb77346
+F31	omit-u	D	?0011	011110	report.6.2.u=office.false	evaluate	f473477b5b42f0e06a4328b54853c047fbc49a156fe4cdfddea75e8fb51b7e36
+F31	omit-r	D	1?011	011110	report.6.2.u=office.false	evaluate	c43c873e3225c2e3fbb519a3d7eefa05e56056a19942348d645963a6a50021aa
+F31	omit-w	D	10?11	1?1110	report.6.2.u=office.false	evaluate	78993133ef095794842834a0bd633aceaa165fbd85afe20a00df4d2a1a21ce35
+F31	omit-v	D	100?1	011110	report.6.2.u=office.false	evaluate	59ff366dbe537b007297f5382afbf495dd57650a8ab135a3e4e2338aca4587f6
+F31	omit-b	U	1001?	11?110	report.6.2.u=office.false	evaluate	584926fe9041300b4666bd5c3c1dc3885b13a950547f536cb42f423f3b9b7925
+original	F32	???	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+F32	base	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+F32	reverse	U	10???	0??110	report.6.2.u=office.open	evaluate	f2d6668f4193ddc7a90e4565cdaa31c6d237143b8678cd12556f7c0076a8c523
+F32	duplicate	U	10???	0??110	report.6.2.u=office.open	evaluate	08d4115b29b1491871a2e311b21d33572585d610d903c214c75207be54ca0979
+F32	omit-0	U	10???	0???10	report.6.2.u=office.open	evaluate	61922115dc7dc426010a4d6ca1b941a17ad9d379fdb2dc39b004e49492983bd0
+F32	omit-1	U	10???	0??110	-	evaluate	ad495e209cac8569c70449bfc0de2fe44b9647350a635d04ecad22abe92a5acb
+F32	omit-2	U	10???	0??110	report.6.2.u=office.open	evaluate	23a3add1572515576f2a4e8bbb7502d3eb22aad1de72784ed3812e6fed388c08
+F32	omit-u	U	?0???	01?110	report.6.2.u=office.open	evaluate	70cbd709721ef7398ace4befb1202030ea6a66419c80bcd6b2df96e741ced560
+F32	omit-r	U	1????	0??110	report.6.2.u=office.open	evaluate	2fcd5d8b11620992ddc0e5ef56e2be8ddaa52ce4c2666394111f6fd5d11ca81f
+original	F33	??0	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+F33	base	U	10??0	0?1110	report.6.2.u=office.open	evaluate	85f4206c2e4ff969bfdbe94e92a635034c4a143fa91a8e7a65fb261fa5868959
+F33	reverse	U	10??0	0?1110	report.6.2.u=office.open	evaluate	d3680d52dfeb0d44dc88eb389a1d81f07ea7c9b9d22fa28a253a6d2bc8cbee40
+F33	duplicate	U	10??0	0?1110	report.6.2.u=office.open	evaluate	78b425b750f0748e2dc18d181e664bf0d63610ebcfffe76ebbd3711465eae0b2
+F33	omit-0	U	10??0	0?1?10	report.6.2.u=office.open	evaluate	1e4123b06f13f9275d0580dd800747cc3283ded85e766d156a8a780bc4f86135
+F33	omit-1	U	10??0	0?1110	-	evaluate	44cb289408b97317a3b5b295243653c96db19a420d6471d9ad84e759df9ddf5c
+F33	omit-2	U	10??0	0?1110	report.6.2.u=office.open	evaluate	847f2c669636aefb510118e854d35dd2708834684545e11d0478d685bcc309ae
+F33	omit-u	U	?0??0	011110	report.6.2.u=office.open	evaluate	54f2993380d227a2dbb2c5fcb92c6bbb1aa96caf44c3c288bf36d236b3ceeeec
+F33	omit-r	U	1???0	0?1110	report.6.2.u=office.open	evaluate	94d4b4018a57bdf8d75cd94220ed4b2dec23dadc73c83329dd8620499966c74f
+F33	omit-b	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F34	?0?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+F34	base	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+F34	reverse	U	10?0?	1??110	report.6.2.u=office.open	evaluate	28abe2c746130e333dba304e28ad32823bfe92ac9a97425a8123fe609dec9c2b
+F34	duplicate	U	10?0?	1??110	report.6.2.u=office.open	evaluate	01cc3b11f979a0c0328d5bc345935bbb4953534878aa3fa94f50ffa8da346abd
+F34	omit-0	U	10?0?	1???10	report.6.2.u=office.open	evaluate	d8c78327ac8b9e1ebc0e888ae2443ce6f43804a235ba2758606f66b6d3a3193c
+F34	omit-1	U	10?0?	1??110	-	evaluate	7f43fc689171bdae34c75f210d2cd9eed4f932c9bf9a3029bf7f5c4203689b35
+F34	omit-2	U	10?0?	1??110	report.6.2.u=office.open	evaluate	430af8c15a59aac6fdbc3827152e63c122c2ee2aea77407d08027360adb322d9
+F34	omit-u	U	?0?0?	01?110	report.6.2.u=office.open	evaluate	c7243612f8d508a2bf03ca7c229a83bbce55ba07003b63f003da1f577b4c5dca
+F34	omit-r	U	1??0?	0??110	report.6.2.u=office.open	evaluate	69647ef059fea2210267e58d0b0df3dd2a0ed6dc2211d2ca117d495c331347ce
+F34	omit-v	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F35	?00	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+F35	base	U	10?00	1?1110	report.6.2.u=office.open	evaluate	a845abee4ae952aac66b3a88769458d133c7e1ac5818010c7869ba83a306c0cf
+F35	reverse	U	10?00	1?1110	report.6.2.u=office.open	evaluate	2095476f813533fd5994c30ff814d3a92ff9772697907f3dbb4dbea173dc1d36
+F35	duplicate	U	10?00	1?1110	report.6.2.u=office.open	evaluate	e8047ebf15a13ed9eb31ff173d70da50632e9a4459ea7c0615673ca0e5cb7680
+F35	omit-0	U	10?00	1?1?10	report.6.2.u=office.open	evaluate	1b62594cf273581a13412ec7ca2b31908a78ad1c69ff84783708f29d33c30abb
+F35	omit-1	U	10?00	1?1110	-	evaluate	2aee15eda5a0a0dbc8f5fe7cf2ed37eaf640943ec107bdc2b4315b8e9879d434
+F35	omit-2	U	10?00	1?1110	report.6.2.u=office.open	evaluate	d5c53641d992ec81e237b0ab8225e529a8532848a7adf0948b5b7a2d2fb53fb6
+F35	omit-u	U	?0?00	011110	report.6.2.u=office.open	evaluate	22ea7d29079cab1c2d8d41c67d92c16102cf06a269c50630e0910733894ffde2
+F35	omit-r	U	1??00	0?1110	report.6.2.u=office.open	evaluate	eb8f411495e56fbf397340720759a673f512cd069a9eecbbfe73753f922e171c
+F35	omit-v	U	10??0	0?1110	report.6.2.u=office.open	evaluate	85f4206c2e4ff969bfdbe94e92a635034c4a143fa91a8e7a65fb261fa5868959
+F35	omit-b	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+original	F36	1??	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+F36	base	U	101??	01?110	report.6.2.u=office.false	evaluate	eb24b480fc692690ba80a8f7fe4f57d926ab6a451bbbf097e859aa120716a070
+F36	reverse	U	101??	01?110	report.6.2.u=office.false	evaluate	88edfc258d0a40f23ec58fd7b7ee2623cdf40b23c89b1cc3d6136df41d138813
+F36	duplicate	U	101??	01?110	report.6.2.u=office.false	evaluate	de0f650fa48ac3aee8fc3cf443658a9a6951a40e92623ef8bf919585e7965c5e
+F36	omit-0	U	101??	01??10	report.6.2.u=office.false	evaluate	21c4e3ebd0fa6430f32096090de76cf7ec852b13d336e5ea016d045167929e06
+F36	omit-1	U	101??	01?110	-	evaluate	fbf36564a4a760181be3525df7b944393c76f00ef7eec8269ccc63e92c0c0ded
+F36	omit-2	U	101??	01?110	report.6.2.u=office.false	evaluate	5dffe6f4b4be4f98337aba06f6445016f83a663518ebcdda18df292274741de5
+F36	omit-u	U	?01??	01?110	report.6.2.u=office.false	evaluate	8701fc9f76f834464d5e96b9b2c2959fc6e964b06cfbc469bfdbaf737fbb14d4
+F36	omit-r	U	1?1??	01?110	report.6.2.u=office.false	evaluate	d800ec21ccedc9645ed91ade7f662884236bec3a82a8a925376512dcdbbb6e44
+F36	omit-w	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F37	1?0	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+F37	base	U	101?0	011110	report.6.2.u=office.false	evaluate	b6f04f43b7a1e9fa88c80b4f304df51f32b290e8d4e11ada5c16176c8caa733b
+F37	reverse	U	101?0	011110	report.6.2.u=office.false	evaluate	f9c18eab25d9878131ecc1929464ef232458bbbdc6111e8ae134bc471ed031a9
+F37	duplicate	U	101?0	011110	report.6.2.u=office.false	evaluate	e24bbad6f7cc20685b46a4b7b83c05cf0ab4e7b4db26945041c992f48aeb0825
+F37	omit-0	U	101?0	011?10	report.6.2.u=office.false	evaluate	973f126512f5f106561d4edb94d7ad35adc68a38ff7215d358fd288ee1cb5af9
+F37	omit-1	U	101?0	011110	-	evaluate	f1e74e7e6d32b9af4b8218011560b6a6e3379f010857a9f0151af64b9d312404
+F37	omit-2	U	101?0	011110	report.6.2.u=office.false	evaluate	cc8483b74ab3dffb7ff3552342786e23d375e510fbd042ec04b19a8036f231ec
+F37	omit-u	U	?01?0	011110	report.6.2.u=office.false	evaluate	4d1eb907504544e719d95f0af79b41ffbec67ec2980008ff13ea4213418381a4
+F37	omit-r	U	1?1?0	011110	report.6.2.u=office.false	evaluate	eec58746689781241172c566208afaa0e072932872785c8c2731d9ae681156c0
+F37	omit-w	U	10??0	0?1110	report.6.2.u=office.open	evaluate	85f4206c2e4ff969bfdbe94e92a635034c4a143fa91a8e7a65fb261fa5868959
+F37	omit-b	U	101??	01?110	report.6.2.u=office.false	evaluate	eb24b480fc692690ba80a8f7fe4f57d926ab6a451bbbf097e859aa120716a070
+original	F38	10?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+F38	base	D	1010?	11?110	report.6.2.u=office.false	evaluate	9ba29e75c7cea1e1798e782b5cc42f93fc2e20500954de7c9b2902b66d44cd2b
+F38	reverse	D	1010?	11?110	report.6.2.u=office.false	evaluate	1f7c7affcdc275a608e1295bb4dff9b27feb75352f8d42a9651be85299a506f5
+F38	duplicate	D	1010?	11?110	report.6.2.u=office.false	evaluate	38fa20bdfb80ca9c27db8eda3b59883bf12749a060341e6269b996391f952bf6
+F38	omit-0	D	1010?	11??10	report.6.2.u=office.false	evaluate	57158927820dd0f48c6db4070a94008fbbefbc952c00b82903e58b005726e2d3
+F38	omit-1	D	1010?	11?110	-	evaluate	8980ccc88438f7ffcf4a4acbcfcf28e8b3fa038620fb7e07497222730ab2b5b3
+F38	omit-2	D	1010?	11?110	report.6.2.u=office.false	evaluate	2bd8717f0071a85378ce9926f98c471f11e20c03177ed7056418f3fa5d896bc3
+F38	omit-u	U	?010?	01?110	report.6.2.u=office.false	evaluate	98e6c121c631215aa63c8aba69277e2362e3625ed443bddcc0e9e0505c17e35d
+F38	omit-r	U	1?10?	01?110	report.6.2.u=office.false	evaluate	1deea3070c0f19297c526ce40c31f2aa721dababde003d87556508c52b3393f9
+F38	omit-w	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+F38	omit-v	U	101??	01?110	report.6.2.u=office.false	evaluate	eb24b480fc692690ba80a8f7fe4f57d926ab6a451bbbf097e859aa120716a070
+original	F39	100	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+F39	base	D	10100	111110	report.6.2.u=office.false	evaluate	1c78ff7aba75fd2a897f53e7d3414535aff36714888c2c1ebd054c1ad5e43554
+F39	reverse	D	10100	111110	report.6.2.u=office.false	evaluate	a8017719ae2545c1a983959268f249de37708fd41af79081c9deb2869d63de69
+F39	duplicate	D	10100	111110	report.6.2.u=office.false	evaluate	09cb28389dd523da3ee539041d0069f06258fdf1e278e76d0fed4805e6175621
+F39	omit-0	D	10100	111?10	report.6.2.u=office.false	evaluate	b437d288ca750ba7b720b2ec0eec2d2a03e86f906f198982569d07eb6135f472
+F39	omit-1	D	10100	111110	-	evaluate	3313c3cc14dcd4e613bc66279c09f3ff0c29e9d0ef07db06fbb9f22fb65c8212
+F39	omit-2	D	10100	111110	report.6.2.u=office.false	evaluate	bd9fce82af97a5e81a08deb4e875cbbaa3b6e07fe57de9fc1095a8f5d4f13341
+F39	omit-u	U	?0100	011110	report.6.2.u=office.false	evaluate	704ad2236bcd89aaeafd608724e40e65824f68245474f5edd12368ee13260c95
+F39	omit-r	U	1?100	011110	report.6.2.u=office.false	evaluate	efd54c632dee5d5849a66d7143cbd103a8c45c6a86c5d670559e19d6da198699
+F39	omit-w	U	10?00	1?1110	report.6.2.u=office.open	evaluate	a845abee4ae952aac66b3a88769458d133c7e1ac5818010c7869ba83a306c0cf
+F39	omit-v	U	101?0	011110	report.6.2.u=office.false	evaluate	b6f04f43b7a1e9fa88c80b4f304df51f32b290e8d4e11ada5c16176c8caa733b
+F39	omit-b	D	1010?	11?110	report.6.2.u=office.false	evaluate	9ba29e75c7cea1e1798e782b5cc42f93fc2e20500954de7c9b2902b66d44cd2b
+original	F40	???	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/k8/end
+F40	base	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+F40	reverse	U	10???	0??110	report.6.2.u=office.open	evaluate	f2d6668f4193ddc7a90e4565cdaa31c6d237143b8678cd12556f7c0076a8c523
+F40	duplicate	U	10???	0??110	report.6.2.u=office.open	evaluate	08d4115b29b1491871a2e311b21d33572585d610d903c214c75207be54ca0979
+F40	omit-0	U	10???	0???10	report.6.2.u=office.open	evaluate	61922115dc7dc426010a4d6ca1b941a17ad9d379fdb2dc39b004e49492983bd0
+F40	omit-1	U	10???	0??110	-	evaluate	ad495e209cac8569c70449bfc0de2fe44b9647350a635d04ecad22abe92a5acb
+F40	omit-2	U	10???	0??110	report.6.2.u=office.open	evaluate	23a3add1572515576f2a4e8bbb7502d3eb22aad1de72784ed3812e6fed388c08
+F40	omit-u	U	?0???	01?110	report.6.2.u=office.open	evaluate	70cbd709721ef7398ace4befb1202030ea6a66419c80bcd6b2df96e741ced560
+F40	omit-r	U	1????	0??110	report.6.2.u=office.open	evaluate	2fcd5d8b11620992ddc0e5ef56e2be8ddaa52ce4c2666394111f6fd5d11ca81f
+original	F41	??1	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/k8/end
+F41	base	D	10??1	0?1110	report.6.2.u=office.false	evaluate	d448648168d91f372b80660008de9a964b978e63bc6e6dc64a3dbb54233a87dc
+F41	reverse	D	10??1	0?1110	report.6.2.u=office.false	evaluate	da7f1de311a5a9ee2548547c6f61248b4da395ec67b67e8dc3b992212b2a5105
+F41	duplicate	D	10??1	0?1110	report.6.2.u=office.false	evaluate	2c25f6a9a8148dbfa9ff66bd63e21a6f5adc975d64dbd0e08adfabb9f7054d3f
+F41	omit-0	D	10??1	0?1?10	report.6.2.u=office.false	evaluate	3a399c7d6b6340db7181d1bfae6e3cbd4155aed00afd6b6b7aecd75acb818f8a
+F41	omit-1	D	10??1	0?1110	-	evaluate	f73eca743e0ff0aaf118cf5edae3594be2a07c5fcae8f20e7e1f3f940e25c69e
+F41	omit-2	D	10??1	0?1110	report.6.2.u=office.false	evaluate	bbb4960f62e5c7b9fd156f9437f818d7b7bb03b7449a0a4b02b6f3bc1d7dc1be
+F41	omit-u	D	?0??1	011110	report.6.2.u=office.false	evaluate	8b7c6794c3589595030835ab7180e13910c9b0a70651f92d834fbed55dd206e5
+F41	omit-r	D	1???1	0?1110	report.6.2.u=office.false	evaluate	a074bc00a6e7eeecae74f6047d8827ec311c5658bd619dd3d959309964cf6591
+F41	omit-b	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F42	?0?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/k8/end
+F42	base	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+F42	reverse	U	10?0?	1??110	report.6.2.u=office.open	evaluate	28abe2c746130e333dba304e28ad32823bfe92ac9a97425a8123fe609dec9c2b
+F42	duplicate	U	10?0?	1??110	report.6.2.u=office.open	evaluate	01cc3b11f979a0c0328d5bc345935bbb4953534878aa3fa94f50ffa8da346abd
+F42	omit-0	U	10?0?	1???10	report.6.2.u=office.open	evaluate	d8c78327ac8b9e1ebc0e888ae2443ce6f43804a235ba2758606f66b6d3a3193c
+F42	omit-1	U	10?0?	1??110	-	evaluate	7f43fc689171bdae34c75f210d2cd9eed4f932c9bf9a3029bf7f5c4203689b35
+F42	omit-2	U	10?0?	1??110	report.6.2.u=office.open	evaluate	430af8c15a59aac6fdbc3827152e63c122c2ee2aea77407d08027360adb322d9
+F42	omit-u	U	?0?0?	01?110	report.6.2.u=office.open	evaluate	c7243612f8d508a2bf03ca7c229a83bbce55ba07003b63f003da1f577b4c5dca
+F42	omit-r	U	1??0?	0??110	report.6.2.u=office.open	evaluate	69647ef059fea2210267e58d0b0df3dd2a0ed6dc2211d2ca117d495c331347ce
+F42	omit-v	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F43	?01	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/k8/end
+F43	base	D	10?01	1?1110	report.6.2.u=office.false	evaluate	46cb024d337eb4510eeee8d7a9b7277a289e64e201e0dd7cd866ac00208f7b93
+F43	reverse	D	10?01	1?1110	report.6.2.u=office.false	evaluate	3860933d784640dcd299c967be38657336a389dc835908829a4dad1ded80abf2
+F43	duplicate	D	10?01	1?1110	report.6.2.u=office.false	evaluate	f919d6c6655bb67eb99053bfd2e3d40dddcdcc7d92d98c30fc369d7150487461
+F43	omit-0	D	10?01	1?1?10	report.6.2.u=office.false	evaluate	689b845b7bccdea97f96b62c9b4e542a2d0abe36560bd34d3b9b02537017ec98
+F43	omit-1	D	10?01	1?1110	-	evaluate	c1fc1e7d4ed78ed5b0c0f7e5eb6aa1813a41e6b330148f6d3fda61c713fe9fab
+F43	omit-2	D	10?01	1?1110	report.6.2.u=office.false	evaluate	0693a9a22031945bae2981d33bc538b0bb9f5fbdb1b697c399c114d8712c0fe6
+F43	omit-u	D	?0?01	011110	report.6.2.u=office.false	evaluate	41f87f799bd5d5893d9c6ff195934ae41bd0ccd940d7b0de448bab537d3eb1d3
+F43	omit-r	D	1??01	0?1110	report.6.2.u=office.false	evaluate	e0fc23bb27d9e5376d3b29995fab5bd41dc4500a7413e2b6f0b56f9e80cbcd06
+F43	omit-v	D	10??1	0?1110	report.6.2.u=office.false	evaluate	d448648168d91f372b80660008de9a964b978e63bc6e6dc64a3dbb54233a87dc
+F43	omit-b	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+original	F44	1??	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/k8/end
+F44	base	U	101??	01?110	report.6.2.u=office.false	evaluate	eb24b480fc692690ba80a8f7fe4f57d926ab6a451bbbf097e859aa120716a070
+F44	reverse	U	101??	01?110	report.6.2.u=office.false	evaluate	88edfc258d0a40f23ec58fd7b7ee2623cdf40b23c89b1cc3d6136df41d138813
+F44	duplicate	U	101??	01?110	report.6.2.u=office.false	evaluate	de0f650fa48ac3aee8fc3cf443658a9a6951a40e92623ef8bf919585e7965c5e
+F44	omit-0	U	101??	01??10	report.6.2.u=office.false	evaluate	21c4e3ebd0fa6430f32096090de76cf7ec852b13d336e5ea016d045167929e06
+F44	omit-1	U	101??	01?110	-	evaluate	fbf36564a4a760181be3525df7b944393c76f00ef7eec8269ccc63e92c0c0ded
+F44	omit-2	U	101??	01?110	report.6.2.u=office.false	evaluate	5dffe6f4b4be4f98337aba06f6445016f83a663518ebcdda18df292274741de5
+F44	omit-u	U	?01??	01?110	report.6.2.u=office.false	evaluate	8701fc9f76f834464d5e96b9b2c2959fc6e964b06cfbc469bfdbaf737fbb14d4
+F44	omit-r	U	1?1??	01?110	report.6.2.u=office.false	evaluate	d800ec21ccedc9645ed91ade7f662884236bec3a82a8a925376512dcdbbb6e44
+F44	omit-w	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F45	1?1	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/k8/end
+F45	base	D	101?1	011110	report.6.2.u=office.false	evaluate	3a7c44ba216f8436d3b2d95301ec00109bf3bb03a571a3cf3adb279bdcf11a63
+F45	reverse	D	101?1	011110	report.6.2.u=office.false	evaluate	d69e6143bdcbea424a8fd1683b5c08139643085f8448c83121122b5153e0698e
+F45	duplicate	D	101?1	011110	report.6.2.u=office.false	evaluate	89988f75709269efdedec54fd6e60785a505a734184ccf89530c2971a957a659
+F45	omit-0	D	101?1	011?10	report.6.2.u=office.false	evaluate	95fa9f8888f2ec96d083e94ed551ad533274907a538fb86187ff659cf3d916d5
+F45	omit-1	D	101?1	011110	-	evaluate	e1371dedc97e641240c8a087ad8a2e34e41e73cb4c65fd0a3674e74559a10fbd
+F45	omit-2	D	101?1	011110	report.6.2.u=office.false	evaluate	678b4102c8424cf888c41c813ede3c0b790986e52f44efd9b5d0b65631a94315
+F45	omit-u	D	?01?1	011110	report.6.2.u=office.false	evaluate	5db496603a6e68c3e8af2dc7fcb7919b0fce45d69a17b7436d9ef24cb12cd745
+F45	omit-r	D	1?1?1	011110	report.6.2.u=office.false	evaluate	d3c20889834544eebb46be7e51f982e7ee754924ee6e5a41fac13e5215fa2237
+F45	omit-w	D	10??1	0?1110	report.6.2.u=office.false	evaluate	d448648168d91f372b80660008de9a964b978e63bc6e6dc64a3dbb54233a87dc
+F45	omit-b	U	101??	01?110	report.6.2.u=office.false	evaluate	eb24b480fc692690ba80a8f7fe4f57d926ab6a451bbbf097e859aa120716a070
+original	F46	10?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/k8/end
+F46	base	D	1010?	11?110	report.6.2.u=office.false	evaluate	9ba29e75c7cea1e1798e782b5cc42f93fc2e20500954de7c9b2902b66d44cd2b
+F46	reverse	D	1010?	11?110	report.6.2.u=office.false	evaluate	1f7c7affcdc275a608e1295bb4dff9b27feb75352f8d42a9651be85299a506f5
+F46	duplicate	D	1010?	11?110	report.6.2.u=office.false	evaluate	38fa20bdfb80ca9c27db8eda3b59883bf12749a060341e6269b996391f952bf6
+F46	omit-0	D	1010?	11??10	report.6.2.u=office.false	evaluate	57158927820dd0f48c6db4070a94008fbbefbc952c00b82903e58b005726e2d3
+F46	omit-1	D	1010?	11?110	-	evaluate	8980ccc88438f7ffcf4a4acbcfcf28e8b3fa038620fb7e07497222730ab2b5b3
+F46	omit-2	D	1010?	11?110	report.6.2.u=office.false	evaluate	2bd8717f0071a85378ce9926f98c471f11e20c03177ed7056418f3fa5d896bc3
+F46	omit-u	U	?010?	01?110	report.6.2.u=office.false	evaluate	98e6c121c631215aa63c8aba69277e2362e3625ed443bddcc0e9e0505c17e35d
+F46	omit-r	U	1?10?	01?110	report.6.2.u=office.false	evaluate	1deea3070c0f19297c526ce40c31f2aa721dababde003d87556508c52b3393f9
+F46	omit-w	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+F46	omit-v	U	101??	01?110	report.6.2.u=office.false	evaluate	eb24b480fc692690ba80a8f7fe4f57d926ab6a451bbbf097e859aa120716a070
+original	F47	101	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/k8/end
+F47	base	D	10101	111110	report.6.2.u=office.false	evaluate	9ec61691568fd2410f6db61cfa2b9457b2a065e4eee9aecf2cc09d67f3475ad0
+F47	reverse	D	10101	111110	report.6.2.u=office.false	evaluate	6f0d06103566cfab5b65c51d40af9c8c27eee0ac9c83a3c25148682a5b09f180
+F47	duplicate	D	10101	111110	report.6.2.u=office.false	evaluate	46185a8d6a4d349fbd7418ba8df85dbd0f5b4e5b2f4d888b76d85579582a4c1e
+F47	omit-0	D	10101	111?10	report.6.2.u=office.false	evaluate	52cefd31840fc43be79f19af64414f7b8b3ff9ee7577cb0ddfad23b710e9c6e8
+F47	omit-1	D	10101	111110	-	evaluate	7a199ee3d6acfb3b129b025a21865aea517eb41a342c14a0659388e03c2029bc
+F47	omit-2	D	10101	111110	report.6.2.u=office.false	evaluate	c5fe6b667dfdf4b7d22005b404838316b6a2b2bc3d4b58682b411171a3c2b537
+F47	omit-u	D	?0101	011110	report.6.2.u=office.false	evaluate	9ad55ee894d971444b8de95faf508be71fa57b8f797f899be108132c49b589ab
+F47	omit-r	D	1?101	011110	report.6.2.u=office.false	evaluate	8c6e96cdc6e5da057cef531ce3dfc2d7540145761f922edbf2659731a0b60ab8
+F47	omit-w	D	10?01	1?1110	report.6.2.u=office.false	evaluate	46cb024d337eb4510eeee8d7a9b7277a289e64e201e0dd7cd866ac00208f7b93
+F47	omit-v	D	101?1	011110	report.6.2.u=office.false	evaluate	3a7c44ba216f8436d3b2d95301ec00109bf3bb03a571a3cf3adb279bdcf11a63
+F47	omit-b	D	1010?	11?110	report.6.2.u=office.false	evaluate	9ba29e75c7cea1e1798e782b5cc42f93fc2e20500954de7c9b2902b66d44cd2b
+original	F48	???	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F48	base	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+F48	reverse	U	10???	0??110	report.6.2.u=office.open	evaluate	f2d6668f4193ddc7a90e4565cdaa31c6d237143b8678cd12556f7c0076a8c523
+F48	duplicate	U	10???	0??110	report.6.2.u=office.open	evaluate	08d4115b29b1491871a2e311b21d33572585d610d903c214c75207be54ca0979
+F48	omit-0	U	10???	0???10	report.6.2.u=office.open	evaluate	61922115dc7dc426010a4d6ca1b941a17ad9d379fdb2dc39b004e49492983bd0
+F48	omit-1	U	10???	0??110	-	evaluate	ad495e209cac8569c70449bfc0de2fe44b9647350a635d04ecad22abe92a5acb
+F48	omit-2	U	10???	0??110	report.6.2.u=office.open	evaluate	23a3add1572515576f2a4e8bbb7502d3eb22aad1de72784ed3812e6fed388c08
+F48	omit-u	U	?0???	01?110	report.6.2.u=office.open	evaluate	70cbd709721ef7398ace4befb1202030ea6a66419c80bcd6b2df96e741ced560
+F48	omit-r	U	1????	0??110	report.6.2.u=office.open	evaluate	2fcd5d8b11620992ddc0e5ef56e2be8ddaa52ce4c2666394111f6fd5d11ca81f
+original	F49	??0	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F49	base	U	10??0	0?1110	report.6.2.u=office.open	evaluate	85f4206c2e4ff969bfdbe94e92a635034c4a143fa91a8e7a65fb261fa5868959
+F49	reverse	U	10??0	0?1110	report.6.2.u=office.open	evaluate	d3680d52dfeb0d44dc88eb389a1d81f07ea7c9b9d22fa28a253a6d2bc8cbee40
+F49	duplicate	U	10??0	0?1110	report.6.2.u=office.open	evaluate	78b425b750f0748e2dc18d181e664bf0d63610ebcfffe76ebbd3711465eae0b2
+F49	omit-0	U	10??0	0?1?10	report.6.2.u=office.open	evaluate	1e4123b06f13f9275d0580dd800747cc3283ded85e766d156a8a780bc4f86135
+F49	omit-1	U	10??0	0?1110	-	evaluate	44cb289408b97317a3b5b295243653c96db19a420d6471d9ad84e759df9ddf5c
+F49	omit-2	U	10??0	0?1110	report.6.2.u=office.open	evaluate	847f2c669636aefb510118e854d35dd2708834684545e11d0478d685bcc309ae
+F49	omit-u	U	?0??0	011110	report.6.2.u=office.open	evaluate	54f2993380d227a2dbb2c5fcb92c6bbb1aa96caf44c3c288bf36d236b3ceeeec
+F49	omit-r	U	1???0	0?1110	report.6.2.u=office.open	evaluate	94d4b4018a57bdf8d75cd94220ed4b2dec23dadc73c83329dd8620499966c74f
+F49	omit-b	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F50	?1?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F50	base	U	10?1?	1??110	report.6.2.u=office.false	evaluate	4a7f6ebc41f39c28168852c94e1de4b374404d1a673cd9aacad07ec1969dcfc1
+F50	reverse	U	10?1?	1??110	report.6.2.u=office.false	evaluate	db9d35b02111556c8f3ea1730b5a80067177ebeef9f21295a9c51e26dced6b5d
+F50	duplicate	U	10?1?	1??110	report.6.2.u=office.false	evaluate	5bd54eebcc9df0d5d03e2eb6a0337a170454501562809bb12da9aab78472d3a7
+F50	omit-0	U	10?1?	1???10	report.6.2.u=office.false	evaluate	089101f5a138ab008277218954a6ed6c63d1953bc24880ecdc846b7f877bdd18
+F50	omit-1	U	10?1?	1??110	-	evaluate	e0b8b761f4e92b7ef27bdad090c19c9a7c22c7ba9fce18d6f4d44924a62dcd0a
+F50	omit-2	U	10?1?	1??110	report.6.2.u=office.false	evaluate	c240990b4562bb9906c0dde1f735cbb7e9ac444e7fa33df35100fb6f7040a95d
+F50	omit-u	U	?0?1?	01?110	report.6.2.u=office.false	evaluate	a596e4310a993cfe2724e295b3c8308ce9c31597a384e50539c2eb284c8f60a6
+F50	omit-r	U	1??1?	0??110	report.6.2.u=office.false	evaluate	4e2ff000d0a9adbcd30834317fdc7fb82272371cd3d282057b303ad7f7715194
+F50	omit-v	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F51	?10	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F51	base	A	10?10	1?1110	report.6.2.u=office.false	evaluate	cba302a720b7896a17abc0e3c97ef9ecfd0e63987576a0dc15db55d756a3130d
+F51	reverse	A	10?10	1?1110	report.6.2.u=office.false	evaluate	18ca22778055155544ad22d8fe827eb8b69df57b0ebbd82f2ce3b4668e24daaf
+F51	duplicate	A	10?10	1?1110	report.6.2.u=office.false	evaluate	11c4c6ca363ba474077264e772dee525b59412fdb12e7d4902d357b73dcd9999
+F51	omit-0	U	10?10	1?1?10	report.6.2.u=office.false	evaluate	8de1d2b70fae2c06af14b6d2cfe546638371d27a9d33ce8bf6dc3ae0c4c70f7e
+F51	omit-1	A	10?10	1?1110	-	evaluate	cc3fa519b9dc1b2d599652c8136532d5dc5df298d6c6f25442803f3efa429c75
+F51	omit-2	A	10?10	1?1110	report.6.2.u=office.false	evaluate	0ab6d69af929894d7c0da8271c10bac9756578932ac9cf4a6cd9ca0fb7115e69
+F51	omit-u	U	?0?10	011110	report.6.2.u=office.false	evaluate	16c8a9467cff7b22fc91f761279eea0c609ab72235b32bbd15e16e5e200189df
+F51	omit-r	A	1??10	0?1110	report.6.2.u=office.false	evaluate	1437473f6744161c651fb778e31f3927489861d2f7757cf8a233d5ffd9ed00eb
+F51	omit-v	U	10??0	0?1110	report.6.2.u=office.open	evaluate	85f4206c2e4ff969bfdbe94e92a635034c4a143fa91a8e7a65fb261fa5868959
+F51	omit-b	U	10?1?	1??110	report.6.2.u=office.false	evaluate	4a7f6ebc41f39c28168852c94e1de4b374404d1a673cd9aacad07ec1969dcfc1
+original	F52	1??	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F52	base	U	101??	01?110	report.6.2.u=office.false	evaluate	eb24b480fc692690ba80a8f7fe4f57d926ab6a451bbbf097e859aa120716a070
+F52	reverse	U	101??	01?110	report.6.2.u=office.false	evaluate	88edfc258d0a40f23ec58fd7b7ee2623cdf40b23c89b1cc3d6136df41d138813
+F52	duplicate	U	101??	01?110	report.6.2.u=office.false	evaluate	de0f650fa48ac3aee8fc3cf443658a9a6951a40e92623ef8bf919585e7965c5e
+F52	omit-0	U	101??	01??10	report.6.2.u=office.false	evaluate	21c4e3ebd0fa6430f32096090de76cf7ec852b13d336e5ea016d045167929e06
+F52	omit-1	U	101??	01?110	-	evaluate	fbf36564a4a760181be3525df7b944393c76f00ef7eec8269ccc63e92c0c0ded
+F52	omit-2	U	101??	01?110	report.6.2.u=office.false	evaluate	5dffe6f4b4be4f98337aba06f6445016f83a663518ebcdda18df292274741de5
+F52	omit-u	U	?01??	01?110	report.6.2.u=office.false	evaluate	8701fc9f76f834464d5e96b9b2c2959fc6e964b06cfbc469bfdbaf737fbb14d4
+F52	omit-r	U	1?1??	01?110	report.6.2.u=office.false	evaluate	d800ec21ccedc9645ed91ade7f662884236bec3a82a8a925376512dcdbbb6e44
+F52	omit-w	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F53	1?0	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F53	base	U	101?0	011110	report.6.2.u=office.false	evaluate	b6f04f43b7a1e9fa88c80b4f304df51f32b290e8d4e11ada5c16176c8caa733b
+F53	reverse	U	101?0	011110	report.6.2.u=office.false	evaluate	f9c18eab25d9878131ecc1929464ef232458bbbdc6111e8ae134bc471ed031a9
+F53	duplicate	U	101?0	011110	report.6.2.u=office.false	evaluate	e24bbad6f7cc20685b46a4b7b83c05cf0ab4e7b4db26945041c992f48aeb0825
+F53	omit-0	U	101?0	011?10	report.6.2.u=office.false	evaluate	973f126512f5f106561d4edb94d7ad35adc68a38ff7215d358fd288ee1cb5af9
+F53	omit-1	U	101?0	011110	-	evaluate	f1e74e7e6d32b9af4b8218011560b6a6e3379f010857a9f0151af64b9d312404
+F53	omit-2	U	101?0	011110	report.6.2.u=office.false	evaluate	cc8483b74ab3dffb7ff3552342786e23d375e510fbd042ec04b19a8036f231ec
+F53	omit-u	U	?01?0	011110	report.6.2.u=office.false	evaluate	4d1eb907504544e719d95f0af79b41ffbec67ec2980008ff13ea4213418381a4
+F53	omit-r	U	1?1?0	011110	report.6.2.u=office.false	evaluate	eec58746689781241172c566208afaa0e072932872785c8c2731d9ae681156c0
+F53	omit-w	U	10??0	0?1110	report.6.2.u=office.open	evaluate	85f4206c2e4ff969bfdbe94e92a635034c4a143fa91a8e7a65fb261fa5868959
+F53	omit-b	U	101??	01?110	report.6.2.u=office.false	evaluate	eb24b480fc692690ba80a8f7fe4f57d926ab6a451bbbf097e859aa120716a070
+original	F54	11?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F54	base	U	1011?	11?110	report.6.2.u=office.false	evaluate	0ce26e54e2c41ef9442d4e774a1fd798172c820ffd369a51118d157edb9e5d18
+F54	reverse	U	1011?	11?110	report.6.2.u=office.false	evaluate	13bbc9941ab5e190442e42648801877fbc8479b4a3dc48f281016a5231f9ecaf
+F54	duplicate	U	1011?	11?110	report.6.2.u=office.false	evaluate	b875a779eceaffc26d3796ded0f3f81b991323515a0602be468280a3cadaedc3
+F54	omit-0	U	1011?	11??10	report.6.2.u=office.false	evaluate	13ae305f654b6d5e92bfa87471d9edfb73f2f2ec9a243eacbaf45ae0cfc0405f
+F54	omit-1	U	1011?	11?110	-	evaluate	4d1540f02fdb26ac61b9ea56491477781dc7d964ac72df682e7d924a2795522a
+F54	omit-2	U	1011?	11?110	report.6.2.u=office.false	evaluate	d8ca3a36adfb44e7f49349bd6ecc83c3974998319b4f32f817c949b7e466cfc7
+F54	omit-u	U	?011?	01?110	report.6.2.u=office.false	evaluate	4103348adfe438f026d511ee3da4c9ba70d515790a718b04ab81dd2677669456
+F54	omit-r	U	1?11?	01?110	report.6.2.u=office.false	evaluate	efc6d2c22292b6658941ab7f240c56ee73e14658eceefba7705dd7bbebc7a976
+F54	omit-w	U	10?1?	1??110	report.6.2.u=office.false	evaluate	4a7f6ebc41f39c28168852c94e1de4b374404d1a673cd9aacad07ec1969dcfc1
+F54	omit-v	U	101??	01?110	report.6.2.u=office.false	evaluate	eb24b480fc692690ba80a8f7fe4f57d926ab6a451bbbf097e859aa120716a070
+original	F55	110	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+F55	base	A	10110	111110	report.6.2.u=office.false	evaluate	99c607ce5f01b80e898ae2ca18ac8cb0cb369c8e7f9283b09c60de41a11a6cf8
+F55	reverse	A	10110	111110	report.6.2.u=office.false	evaluate	e0c62b0adf9b9445a55b830b99069372aad9f9e07a109f8f671eeb21b9594f1d
+F55	duplicate	A	10110	111110	report.6.2.u=office.false	evaluate	5739253d30510972fa76bd2b1c3c7e7cc4e336427afd425cfc46532137f5b935
+F55	omit-0	U	10110	111?10	report.6.2.u=office.false	evaluate	97270861db28a5706812ad156f8fca6615fd345821b354a81116ca5f9e1c5a69
+F55	omit-1	A	10110	111110	-	evaluate	4e8f886b3da64aa7cf88ebe3e9fef3a962e7d669f193325c8f692819c372c451
+F55	omit-2	A	10110	111110	report.6.2.u=office.false	evaluate	08bd40c1ee48f5180f9012889d17b9a649d18a333154704e854e2f083dfe0d42
+F55	omit-u	U	?0110	011110	report.6.2.u=office.false	evaluate	bd4499588c6310bd99541ba54555e326ba703e89ad0fd1c8b87416201d8ea3dd
+F55	omit-r	A	1?110	011110	report.6.2.u=office.false	evaluate	d858ec7f5a65a771cfef5817f88f46d7b9de3ecb7f1109c1aeae7e0d1944ecb6
+F55	omit-w	A	10?10	1?1110	report.6.2.u=office.false	evaluate	cba302a720b7896a17abc0e3c97ef9ecfd0e63987576a0dc15db55d756a3130d
+F55	omit-v	U	101?0	011110	report.6.2.u=office.false	evaluate	b6f04f43b7a1e9fa88c80b4f304df51f32b290e8d4e11ada5c16176c8caa733b
+F55	omit-b	U	1011?	11?110	report.6.2.u=office.false	evaluate	0ce26e54e2c41ef9442d4e774a1fd798172c820ffd369a51118d157edb9e5d18
+original	F56	???	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F56	base	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+F56	reverse	U	10???	0??110	report.6.2.u=office.open	evaluate	f2d6668f4193ddc7a90e4565cdaa31c6d237143b8678cd12556f7c0076a8c523
+F56	duplicate	U	10???	0??110	report.6.2.u=office.open	evaluate	08d4115b29b1491871a2e311b21d33572585d610d903c214c75207be54ca0979
+F56	omit-0	U	10???	0???10	report.6.2.u=office.open	evaluate	61922115dc7dc426010a4d6ca1b941a17ad9d379fdb2dc39b004e49492983bd0
+F56	omit-1	U	10???	0??110	-	evaluate	ad495e209cac8569c70449bfc0de2fe44b9647350a635d04ecad22abe92a5acb
+F56	omit-2	U	10???	0??110	report.6.2.u=office.open	evaluate	23a3add1572515576f2a4e8bbb7502d3eb22aad1de72784ed3812e6fed388c08
+F56	omit-u	U	?0???	01?110	report.6.2.u=office.open	evaluate	70cbd709721ef7398ace4befb1202030ea6a66419c80bcd6b2df96e741ced560
+F56	omit-r	U	1????	0??110	report.6.2.u=office.open	evaluate	2fcd5d8b11620992ddc0e5ef56e2be8ddaa52ce4c2666394111f6fd5d11ca81f
+original	F57	??1	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F57	base	D	10??1	0?1110	report.6.2.u=office.false	evaluate	d448648168d91f372b80660008de9a964b978e63bc6e6dc64a3dbb54233a87dc
+F57	reverse	D	10??1	0?1110	report.6.2.u=office.false	evaluate	da7f1de311a5a9ee2548547c6f61248b4da395ec67b67e8dc3b992212b2a5105
+F57	duplicate	D	10??1	0?1110	report.6.2.u=office.false	evaluate	2c25f6a9a8148dbfa9ff66bd63e21a6f5adc975d64dbd0e08adfabb9f7054d3f
+F57	omit-0	D	10??1	0?1?10	report.6.2.u=office.false	evaluate	3a399c7d6b6340db7181d1bfae6e3cbd4155aed00afd6b6b7aecd75acb818f8a
+F57	omit-1	D	10??1	0?1110	-	evaluate	f73eca743e0ff0aaf118cf5edae3594be2a07c5fcae8f20e7e1f3f940e25c69e
+F57	omit-2	D	10??1	0?1110	report.6.2.u=office.false	evaluate	bbb4960f62e5c7b9fd156f9437f818d7b7bb03b7449a0a4b02b6f3bc1d7dc1be
+F57	omit-u	D	?0??1	011110	report.6.2.u=office.false	evaluate	8b7c6794c3589595030835ab7180e13910c9b0a70651f92d834fbed55dd206e5
+F57	omit-r	D	1???1	0?1110	report.6.2.u=office.false	evaluate	a074bc00a6e7eeecae74f6047d8827ec311c5658bd619dd3d959309964cf6591
+F57	omit-b	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F58	?1?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F58	base	U	10?1?	1??110	report.6.2.u=office.false	evaluate	4a7f6ebc41f39c28168852c94e1de4b374404d1a673cd9aacad07ec1969dcfc1
+F58	reverse	U	10?1?	1??110	report.6.2.u=office.false	evaluate	db9d35b02111556c8f3ea1730b5a80067177ebeef9f21295a9c51e26dced6b5d
+F58	duplicate	U	10?1?	1??110	report.6.2.u=office.false	evaluate	5bd54eebcc9df0d5d03e2eb6a0337a170454501562809bb12da9aab78472d3a7
+F58	omit-0	U	10?1?	1???10	report.6.2.u=office.false	evaluate	089101f5a138ab008277218954a6ed6c63d1953bc24880ecdc846b7f877bdd18
+F58	omit-1	U	10?1?	1??110	-	evaluate	e0b8b761f4e92b7ef27bdad090c19c9a7c22c7ba9fce18d6f4d44924a62dcd0a
+F58	omit-2	U	10?1?	1??110	report.6.2.u=office.false	evaluate	c240990b4562bb9906c0dde1f735cbb7e9ac444e7fa33df35100fb6f7040a95d
+F58	omit-u	U	?0?1?	01?110	report.6.2.u=office.false	evaluate	a596e4310a993cfe2724e295b3c8308ce9c31597a384e50539c2eb284c8f60a6
+F58	omit-r	U	1??1?	0??110	report.6.2.u=office.false	evaluate	4e2ff000d0a9adbcd30834317fdc7fb82272371cd3d282057b303ad7f7715194
+F58	omit-v	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F59	?11	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F59	base	D	10?11	1?1110	report.6.2.u=office.false	evaluate	78993133ef095794842834a0bd633aceaa165fbd85afe20a00df4d2a1a21ce35
+F59	reverse	D	10?11	1?1110	report.6.2.u=office.false	evaluate	692df0c3870f409cfb352160861d31b8f143211c0ff408b8b9444aed386ca342
+F59	duplicate	D	10?11	1?1110	report.6.2.u=office.false	evaluate	3bc15bbd174b7a07b51f5a87c3fb64a3e771ce6d509826e3d3d4784b48a903b4
+F59	omit-0	D	10?11	1?1?10	report.6.2.u=office.false	evaluate	7e7a8de5e7c347e42bf2375ec9630eff55206625bfb01fd9cd1d0fa914fb9e80
+F59	omit-1	D	10?11	1?1110	-	evaluate	4e64b2466db75ff1fe6d3b169b190582d8f0e461121bd033f8500eb36bb9aade
+F59	omit-2	D	10?11	1?1110	report.6.2.u=office.false	evaluate	26778740d0441a494c14a63fd0beca14216a7a673e473f132f4907ab101e85ad
+F59	omit-u	D	?0?11	011110	report.6.2.u=office.false	evaluate	3132a061adf87d8e9195308f95db820c09160271ffc80d14fdf6bd3d5affb194
+F59	omit-r	D	1??11	0?1110	report.6.2.u=office.false	evaluate	c70caa91058990e23227f3b27d0edbd1020e418a8831a840e08d449b23c34ac3
+F59	omit-v	D	10??1	0?1110	report.6.2.u=office.false	evaluate	d448648168d91f372b80660008de9a964b978e63bc6e6dc64a3dbb54233a87dc
+F59	omit-b	U	10?1?	1??110	report.6.2.u=office.false	evaluate	4a7f6ebc41f39c28168852c94e1de4b374404d1a673cd9aacad07ec1969dcfc1
+original	F60	1??	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F60	base	U	101??	01?110	report.6.2.u=office.false	evaluate	eb24b480fc692690ba80a8f7fe4f57d926ab6a451bbbf097e859aa120716a070
+F60	reverse	U	101??	01?110	report.6.2.u=office.false	evaluate	88edfc258d0a40f23ec58fd7b7ee2623cdf40b23c89b1cc3d6136df41d138813
+F60	duplicate	U	101??	01?110	report.6.2.u=office.false	evaluate	de0f650fa48ac3aee8fc3cf443658a9a6951a40e92623ef8bf919585e7965c5e
+F60	omit-0	U	101??	01??10	report.6.2.u=office.false	evaluate	21c4e3ebd0fa6430f32096090de76cf7ec852b13d336e5ea016d045167929e06
+F60	omit-1	U	101??	01?110	-	evaluate	fbf36564a4a760181be3525df7b944393c76f00ef7eec8269ccc63e92c0c0ded
+F60	omit-2	U	101??	01?110	report.6.2.u=office.false	evaluate	5dffe6f4b4be4f98337aba06f6445016f83a663518ebcdda18df292274741de5
+F60	omit-u	U	?01??	01?110	report.6.2.u=office.false	evaluate	8701fc9f76f834464d5e96b9b2c2959fc6e964b06cfbc469bfdbaf737fbb14d4
+F60	omit-r	U	1?1??	01?110	report.6.2.u=office.false	evaluate	d800ec21ccedc9645ed91ade7f662884236bec3a82a8a925376512dcdbbb6e44
+F60	omit-w	U	10???	0??110	report.6.2.u=office.open	evaluate	dac86d2353c706271ae8effe34f94b7baaadaf1ebe8ca33baab70db67980e900
+original	F61	1?1	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F61	base	D	101?1	011110	report.6.2.u=office.false	evaluate	3a7c44ba216f8436d3b2d95301ec00109bf3bb03a571a3cf3adb279bdcf11a63
+F61	reverse	D	101?1	011110	report.6.2.u=office.false	evaluate	d69e6143bdcbea424a8fd1683b5c08139643085f8448c83121122b5153e0698e
+F61	duplicate	D	101?1	011110	report.6.2.u=office.false	evaluate	89988f75709269efdedec54fd6e60785a505a734184ccf89530c2971a957a659
+F61	omit-0	D	101?1	011?10	report.6.2.u=office.false	evaluate	95fa9f8888f2ec96d083e94ed551ad533274907a538fb86187ff659cf3d916d5
+F61	omit-1	D	101?1	011110	-	evaluate	e1371dedc97e641240c8a087ad8a2e34e41e73cb4c65fd0a3674e74559a10fbd
+F61	omit-2	D	101?1	011110	report.6.2.u=office.false	evaluate	678b4102c8424cf888c41c813ede3c0b790986e52f44efd9b5d0b65631a94315
+F61	omit-u	D	?01?1	011110	report.6.2.u=office.false	evaluate	5db496603a6e68c3e8af2dc7fcb7919b0fce45d69a17b7436d9ef24cb12cd745
+F61	omit-r	D	1?1?1	011110	report.6.2.u=office.false	evaluate	d3c20889834544eebb46be7e51f982e7ee754924ee6e5a41fac13e5215fa2237
+F61	omit-w	D	10??1	0?1110	report.6.2.u=office.false	evaluate	d448648168d91f372b80660008de9a964b978e63bc6e6dc64a3dbb54233a87dc
+F61	omit-b	U	101??	01?110	report.6.2.u=office.false	evaluate	eb24b480fc692690ba80a8f7fe4f57d926ab6a451bbbf097e859aa120716a070
+original	F62	11?	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F62	base	U	1011?	11?110	report.6.2.u=office.false	evaluate	0ce26e54e2c41ef9442d4e774a1fd798172c820ffd369a51118d157edb9e5d18
+F62	reverse	U	1011?	11?110	report.6.2.u=office.false	evaluate	13bbc9941ab5e190442e42648801877fbc8479b4a3dc48f281016a5231f9ecaf
+F62	duplicate	U	1011?	11?110	report.6.2.u=office.false	evaluate	b875a779eceaffc26d3796ded0f3f81b991323515a0602be468280a3cadaedc3
+F62	omit-0	U	1011?	11??10	report.6.2.u=office.false	evaluate	13ae305f654b6d5e92bfa87471d9edfb73f2f2ec9a243eacbaf45ae0cfc0405f
+F62	omit-1	U	1011?	11?110	-	evaluate	4d1540f02fdb26ac61b9ea56491477781dc7d964ac72df682e7d924a2795522a
+F62	omit-2	U	1011?	11?110	report.6.2.u=office.false	evaluate	d8ca3a36adfb44e7f49349bd6ecc83c3974998319b4f32f817c949b7e466cfc7
+F62	omit-u	U	?011?	01?110	report.6.2.u=office.false	evaluate	4103348adfe438f026d511ee3da4c9ba70d515790a718b04ab81dd2677669456
+F62	omit-r	U	1?11?	01?110	report.6.2.u=office.false	evaluate	efc6d2c22292b6658941ab7f240c56ee73e14658eceefba7705dd7bbebc7a976
+F62	omit-w	U	10?1?	1??110	report.6.2.u=office.false	evaluate	4a7f6ebc41f39c28168852c94e1de4b374404d1a673cd9aacad07ec1969dcfc1
+F62	omit-v	U	101??	01?110	report.6.2.u=office.false	evaluate	eb24b480fc692690ba80a8f7fe4f57d926ab6a451bbbf097e859aa120716a070
+original	F63	111	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+F63	base	D	10111	111110	report.6.2.u=office.false	evaluate	ccd916ca54f5dc8cd554c09412e61c3a7c3e9ebe683d6f813a14feff469e9553
+F63	reverse	D	10111	111110	report.6.2.u=office.false	evaluate	c9dcf3b217fee75e1d935120e8079717663fb1e683117c4802719f6330702458
+F63	duplicate	D	10111	111110	report.6.2.u=office.false	evaluate	8d650c0aa31a0dd89484494c1003ccf8ead6658979569a04425d98e72e2aa060
+F63	omit-0	D	10111	111?10	report.6.2.u=office.false	evaluate	ac2a051180c981220f704173b26826b1962a6b8683dd4d6d8e54b5bcf8579e2a
+F63	omit-1	D	10111	111110	-	evaluate	b7b133a98decdbd4ed196c6e7e514cddad69d8bfc94ce5da9b72dc26791fc3dd
+F63	omit-2	D	10111	111110	report.6.2.u=office.false	evaluate	85755b87c9dc11e74d79ebf4bfd9294bd21ccd2acbd47136f36f6ce61d88d9bd
+F63	omit-u	D	?0111	011110	report.6.2.u=office.false	evaluate	8e5a6061a4782475e5d29f098a58f42fbb6107be67bbd2d17f68c97f74173064
+F63	omit-r	D	1?111	011110	report.6.2.u=office.false	evaluate	d2c3e17f50a72fdc28a6406f4bd9544f5f9a340577df6c8065d808e9fa47a3e6
+F63	omit-w	D	10?11	1?1110	report.6.2.u=office.false	evaluate	78993133ef095794842834a0bd633aceaa165fbd85afe20a00df4d2a1a21ce35
+F63	omit-v	D	101?1	011110	report.6.2.u=office.false	evaluate	3a7c44ba216f8436d3b2d95301ec00109bf3bb03a571a3cf3adb279bdcf11a63
+F63	omit-b	U	1011?	11?110	report.6.2.u=office.false	evaluate	0ce26e54e2c41ef9442d4e774a1fd798172c820ffd369a51118d157edb9e5d18
+original	C01	withdrawn report only	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+C01	base	U	?????	01?110	report.6.2.uw=office.open	evaluate	bdfa9bbecfa937b0b7403e704a6ec0c1f3e2e703e11fd6663501a6bf5bb46f87
+C01	reverse	U	?????	01?110	report.6.2.uw=office.open	evaluate	a37455f23e1e8c407b816d59ef0d40b60db4033d974a9572506bd18f9f34f3c0
+C01	duplicate	U	?????	01?110	report.6.2.uw=office.open	evaluate	6304dd3f10c174b4a979b6c8af08072972df7e7d15257b9a1ddfa4f9f18f1fa6
+C01	omit-0	U	?????	01??10	report.6.2.uw=office.open	evaluate	6d7938fc6ff98dfeee83154baa3846fa8f3914ea9c18147b1bc5458840a36fb9
+C01	omit-1	U	?????	01?110	-	evaluate	a248f8ecef5dddde52151a982cd8188e12eb3d120ed0d1dbda7ee4fba395636c
+C01	omit-2	U	?????	01?110	report.6.2.uw=office.open	evaluate	6ee280b081305bd4b6001b59612e4eff716caf9999a484829be706522c827394
+C01	omit-3	U	?????	01?110	report.6.2.uw=office.open	evaluate	aa6b5b6e781c04e323eb1aac74f7581f8d6b9a4ed926020952481c46aed9c9bf
+original	C02	hidden V report only	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+C02	base	U	?????	01?110	report.6.2.uw=office.open	evaluate	bdfa9bbecfa937b0b7403e704a6ec0c1f3e2e703e11fd6663501a6bf5bb46f87
+C02	reverse	U	?????	01?110	report.6.2.uw=office.open	evaluate	a37455f23e1e8c407b816d59ef0d40b60db4033d974a9572506bd18f9f34f3c0
+C02	duplicate	U	?????	01?110	report.6.2.uw=office.open	evaluate	6304dd3f10c174b4a979b6c8af08072972df7e7d15257b9a1ddfa4f9f18f1fa6
+C02	omit-0	U	?????	01??10	report.6.2.uw=office.open	evaluate	6d7938fc6ff98dfeee83154baa3846fa8f3914ea9c18147b1bc5458840a36fb9
+C02	omit-1	U	?????	01?110	-	evaluate	a248f8ecef5dddde52151a982cd8188e12eb3d120ed0d1dbda7ee4fba395636c
+C02	omit-2	U	?????	01?110	report.6.2.uw=office.open	evaluate	6ee280b081305bd4b6001b59612e4eff716caf9999a484829be706522c827394
+C02	omit-3	U	?????	01?110	report.6.2.uw=office.open	evaluate	aa6b5b6e781c04e323eb1aac74f7581f8d6b9a4ed926020952481c46aed9c9bf
+original	C03	withdrawn replay	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+C03	base	D	10100	111110	report.6.2.uw=office.true	evaluate	d07a26e550ad2d376788f3862078025fd4896f475ad6fbec769a29703421beaa
+C03	reverse	D	10100	111110	report.6.2.uw=office.true	evaluate	55c7065038adfecdd5e336d5fc37be13e527ba8ed51f10907f1e6f1be6e24618
+C03	duplicate	D	10100	111110	report.6.2.uw=office.true	evaluate	803e4fb56d15e5fa818c662340c2d591a22295c2cdd510b0b408c1e84d1be513
+C03	omit-0	D	10100	111?10	report.6.2.uw=office.true	evaluate	355492701a3e6da4ca4a56ec40bfa9baf168080a61a2fdbb4733259c75b44788
+C03	omit-1	D	10100	111110	-	evaluate	e53a785d7166b435ab25963c027e9d3935a24d6335d6b1bd41d4e7dd93e4a6ea
+C03	omit-2	D	10100	111110	report.6.2.uw=office.true	evaluate	c95b26f872f0fe97e0718f941d4baf5fe19922cc89e5b5971010aec68ce95060
+C03	omit-3	D	10100	111110	report.6.2.uw=office.true	evaluate	dd0f0197caa1873e194fc277813893e8708876d5fde97b4db20f921d1b284c3e
+C03	omit-u	U	?0100	011110	report.6.2.uw=office.open	evaluate	0570b59c098f3c40c53f763fbce48b74663487c26f7a9d6c7068215fc01c8cf0
+C03	omit-r	U	1?100	011110	report.6.2.uw=office.open	evaluate	49348a6cc6c3a836c7d0d8d1e08d536282b1f74f849d2ba37578e5400edf39a5
+C03	omit-w	U	10?00	1?1110	report.6.2.uw=office.open	evaluate	f3bab6b0387ec30cee0b669a240476e24a25031eb9d92a10e6f5aee5071c67e2
+C03	omit-v	U	101?0	011110	report.6.2.uw=office.open	evaluate	67b18cdc728c71e1bacf511afbda8972e4715fd6e183ff5b04da546955d7797f
+C03	omit-b	D	1010?	11?110	report.6.2.uw=office.open	evaluate	63ae88e43f1c68faebe76f1604a7ba90bad64c24d21b7d7b2953eb5ab9615a7e
+original	C04	recover V	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+C04	base	A	10110	111110	report.6.2.uw=office.false	evaluate	0f351ec1f215abb8abf9a09a9f95442d0d0e66c27c77f74cb1f069f2afaf106a
+C04	reverse	A	10110	111110	report.6.2.uw=office.false	evaluate	82f837beb04da481511c99b7bf9e530871c9a3abe40efeada2640ee12d01a5a1
+C04	duplicate	A	10110	111110	report.6.2.uw=office.false	evaluate	536ecff69d27073e22702068f8c8663564700b97a3ee3e4a6ccb6386711a3b98
+C04	omit-0	U	10110	111?10	report.6.2.uw=office.false	evaluate	8d592f3733416583cd5fa9cedca15389a4f06cc1633d23290b9b9cc298b88844
+C04	omit-1	A	10110	111110	-	evaluate	ec3eee2c73a9c32c04eaa9f4326362967293e2f9f570d6d42949f64d882b13d6
+C04	omit-2	A	10110	111110	report.6.2.uw=office.false	evaluate	3d569838b28285905b3c796d234d7a0950d8ef532cb6b3d8aa5aa41cde86fa17
+C04	omit-3	A	10110	111110	report.6.2.uw=office.false	evaluate	f2f041f42c7918e1edf8de049249b7fcea14534a7e5d718668578395b241d23d
+C04	omit-u	U	?0110	011110	report.6.2.uw=office.false	evaluate	a8ff74d7ae01b5c03822c2893880ff79097e2176c32b4578bcc99fb23e66b4d3
+C04	omit-r	A	1?110	011110	report.6.2.uw=office.false	evaluate	2ab48ea8d90fffbe4a360aa494d3d3eeea3bb2f9470889958f742df67944ee57
+C04	omit-w	A	10?10	1?1110	report.6.2.uw=office.false	evaluate	39c78944f9d7f889fbd268cd5c493ab6ca5bd3de1635cdae70548855e778ddc2
+C04	omit-v	U	101?0	011110	report.6.2.uw=office.open	evaluate	67b18cdc728c71e1bacf511afbda8972e4715fd6e183ff5b04da546955d7797f
+C04	omit-b	U	1011?	11?110	report.6.2.uw=office.false	evaluate	b0afffbba38c4a097b7060547983b72ae646c34370a82fb3fded6a6c73dea513
+original	C05	no summary	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+C05	base	D	10100	111110	-	evaluate	e53a785d7166b435ab25963c027e9d3935a24d6335d6b1bd41d4e7dd93e4a6ea
+C05	reverse	D	10100	111110	-	evaluate	a060edac45e5189710e89a16eb7303e76d22237870a817b9a6235d9200aa7400
+C05	duplicate	D	10100	111110	-	evaluate	3e66173240eea90ce194e8c485e97c8325a108daf994b85762480869acbc3932
+C05	omit-0	D	10100	111?10	-	evaluate	69fb941b170152fec1b71d81a0db8c9a3307f29d651526e2481b66eb2ed189cb
+C05	omit-1	D	10100	111110	-	evaluate	1c9e313ec8079cc0c5262c7cc48067e44d15180d3037e8c5b1952db41d87c3e8
+C05	omit-2	D	10100	111110	-	evaluate	3313c3cc14dcd4e613bc66279c09f3ff0c29e9d0ef07db06fbb9f22fb65c8212
+C05	omit-u	U	?0100	011110	-	evaluate	cf02218823dc6113645b6d8edaca6bfe043c4ff683910999e5913eca7f66b7e7
+C05	omit-r	U	1?100	011110	-	evaluate	d54c22478566fb0e4c76a0169ff25a40c2b71434011a333be30a8a51079e0d74
+C05	omit-w	U	10?00	1?1110	-	evaluate	233f9322e10ee3913eb6ac0a1ebd8e3d40c5de16d582d67e14ecafcd942d55e7
+C05	omit-v	U	101?0	011110	-	evaluate	6c88fee5d571202a2234c54cd1220e9e3ddbba9b228f6513fc75dbc8e30eb080
+C05	omit-b	D	1010?	11?110	-	evaluate	60c90e21a4c9ae28f51813a1e9dd55e7a436c46ab70af85042a6baef110c04be
+original	C06	clean replay	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C06	base	A	10000	111110	report.6.2.u=office.true	evaluate	baa7726efc93456b4021eabfd502215089f1ae34ab78781b0943a223a2ce3080
+C06	reverse	A	10000	111110	report.6.2.u=office.true	evaluate	37771e3968326d2a6683906ed7cbd73f7e48d5d8546f1127756645cb9e15d9c3
+C06	duplicate	A	10000	111110	report.6.2.u=office.true	evaluate	f0f19fd63e59bebd69faf437b431bbf1909c3774a967e94157f62b2c5f907472
+C06	omit-0	U	10000	111?10	report.6.2.u=office.true	evaluate	cd3a41d93cd98daf092d646d7a3e9a1665fc02527d364d00013b2070c95ac924
+C06	omit-1	A	10000	111110	-	evaluate	35d04917ceb610c8d4993d033ff2a98af821e0f401885a65b22a2a69689ba9c9
+C06	omit-2	A	10000	111110	report.6.2.u=office.true	evaluate	d7b25bbfd864bd394280313f40fb0cce4a959f5ee66cdd59f5f007de1b4f1a37
+C06	omit-u	U	?0000	011110	report.6.2.u=office.open	evaluate	2b9a756a00a0025a8312d60a21f42f9e653fa03a13922fc4db27408f13782d77
+C06	omit-r	A	1?000	011110	report.6.2.u=office.open	evaluate	31258893f8cdc2a1ea96278fd4310a7bb87f268289bddea4fb1d160188f70260
+C06	omit-w	U	10?00	1?1110	report.6.2.u=office.open	evaluate	a845abee4ae952aac66b3a88769458d133c7e1ac5818010c7869ba83a306c0cf
+C06	omit-v	A	100?0	011110	report.6.2.u=office.open	evaluate	0deddb9256aea7e50d798874bf7748e710d6c9704d7cd965939f35514adbc784
+C06	omit-b	U	1000?	11?110	report.6.2.u=office.open	evaluate	31ec7c2a807bb0bfadfb48d2f510b6eea0fc8a0a5a0c0bfb4942f0d85c1d0dfb
+original	C07	hide bar	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/k8/end
+C07	base	U	1000?	11?110	report.6.2.u=office.open	evaluate	31ec7c2a807bb0bfadfb48d2f510b6eea0fc8a0a5a0c0bfb4942f0d85c1d0dfb
+C07	reverse	U	1000?	11?110	report.6.2.u=office.open	evaluate	18c88cb96a4c7699b7cb7877d72adecb73d061a904ed11122d889c29b74cfef5
+C07	duplicate	U	1000?	11?110	report.6.2.u=office.open	evaluate	ff2b74ca532ae34accf2d59646569aaa64e0bc8cfc7c06cd898077bdcc784dda
+C07	omit-0	U	1000?	11??10	report.6.2.u=office.open	evaluate	a70b475b9d2a5a596b1311d85f0406eb99fd81cebc222a196a552ab99218b6fc
+C07	omit-1	U	1000?	11?110	-	evaluate	3fc40c59127383b4b2e8c2c67ba39d25c9e3b9626a9dc8592492e51afec2ce73
+C07	omit-2	U	1000?	11?110	report.6.2.u=office.open	evaluate	b167d9795703ba01bcc685b01a1974e6b454e3a2088c30ae7d02eac230e5b823
+C07	omit-u	U	?000?	01?110	report.6.2.u=office.open	evaluate	c83dc205ef8be2982327a56372df95ee1932399610f4543525208643fba76a9f
+C07	omit-r	U	1?00?	01?110	report.6.2.u=office.open	evaluate	6b85e6f6930922c66d648a6abb209321b13aec1f7761b30f8bd940bd1bfbc498
+C07	omit-w	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+C07	omit-v	U	100??	01?110	report.6.2.u=office.open	evaluate	5e13c0d038e345592b97d2c6f1877ef802fba6ec08147df3b1724609e389f39e
+original	C08	recover bar	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/k8/end
+C08	base	D	10001	111110	report.6.2.u=office.false	evaluate	b80d36e20083bf7fba0a363eb05474cc7b2f260eabb74b8283d06224d5f8faf4
+C08	reverse	D	10001	111110	report.6.2.u=office.false	evaluate	7760bdad34c388193bd4b3d9165454feb2ff1eaa0381ab55d7a99deed725ed3c
+C08	duplicate	D	10001	111110	report.6.2.u=office.false	evaluate	7bafccca5e58505d3c9b08e8c4f473440e5189b9b634d9905a2020e3a7c2a664
+C08	omit-0	D	10001	111?10	report.6.2.u=office.false	evaluate	a832e9c8753fb6d741a2cf7db16fcdf5537291b4cca0317905750e81d1bdeeb4
+C08	omit-1	D	10001	111110	-	evaluate	1149e36a909c6b80e3ceca6f60a7d214aed651be129e9580dd2ec29e81256ef3
+C08	omit-2	D	10001	111110	report.6.2.u=office.false	evaluate	4acb9e47e5678241014039013226aa0a28862731abe89c22b01a35a5ef1baea2
+C08	omit-u	D	?0001	011110	report.6.2.u=office.false	evaluate	4cbbc36c862916b541af7e8b7658635c7a61b8f1e0b03e41fa54f0a90ba8e62e
+C08	omit-r	D	1?001	011110	report.6.2.u=office.false	evaluate	eee3d3315a5834fdd3d504a8fe0b793e55144fd3ab87262af19f27992b18db07
+C08	omit-w	D	10?01	1?1110	report.6.2.u=office.false	evaluate	46cb024d337eb4510eeee8d7a9b7277a289e64e201e0dd7cd866ac00208f7b93
+C08	omit-v	D	100?1	011110	report.6.2.u=office.false	evaluate	59ff366dbe537b007297f5382afbf495dd57650a8ab135a3e4e2338aca4587f6
+C08	omit-b	U	1000?	11?110	report.6.2.u=office.open	evaluate	31ec7c2a807bb0bfadfb48d2f510b6eea0fc8a0a5a0c0bfb4942f0d85c1d0dfb
+original	C09	hide withdrawal	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+C09	base	U	10?00	1?1110	report.6.2.u=office.open	evaluate	a845abee4ae952aac66b3a88769458d133c7e1ac5818010c7869ba83a306c0cf
+C09	reverse	U	10?00	1?1110	report.6.2.u=office.open	evaluate	2095476f813533fd5994c30ff814d3a92ff9772697907f3dbb4dbea173dc1d36
+C09	duplicate	U	10?00	1?1110	report.6.2.u=office.open	evaluate	e8047ebf15a13ed9eb31ff173d70da50632e9a4459ea7c0615673ca0e5cb7680
+C09	omit-0	U	10?00	1?1?10	report.6.2.u=office.open	evaluate	1b62594cf273581a13412ec7ca2b31908a78ad1c69ff84783708f29d33c30abb
+C09	omit-1	U	10?00	1?1110	-	evaluate	2aee15eda5a0a0dbc8f5fe7cf2ed37eaf640943ec107bdc2b4315b8e9879d434
+C09	omit-2	U	10?00	1?1110	report.6.2.u=office.open	evaluate	d5c53641d992ec81e237b0ab8225e529a8532848a7adf0948b5b7a2d2fb53fb6
+C09	omit-u	U	?0?00	011110	report.6.2.u=office.open	evaluate	22ea7d29079cab1c2d8d41c67d92c16102cf06a269c50630e0910733894ffde2
+C09	omit-r	U	1??00	0?1110	report.6.2.u=office.open	evaluate	eb8f411495e56fbf397340720759a673f512cd069a9eecbbfe73753f922e171c
+C09	omit-v	U	10??0	0?1110	report.6.2.u=office.open	evaluate	85f4206c2e4ff969bfdbe94e92a635034c4a143fa91a8e7a65fb261fa5868959
+C09	omit-b	U	10?0?	1??110	report.6.2.u=office.open	evaluate	efbe7bb65a3c0cd253fee5eee2eb12595dcee6d5572e09cee2ba83c00a52019b
+original	C10	recover withdrawal	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+C10	base	D	10100	111110	report.6.2.u=office.false	evaluate	1c78ff7aba75fd2a897f53e7d3414535aff36714888c2c1ebd054c1ad5e43554
+C10	reverse	D	10100	111110	report.6.2.u=office.false	evaluate	a8017719ae2545c1a983959268f249de37708fd41af79081c9deb2869d63de69
+C10	duplicate	D	10100	111110	report.6.2.u=office.false	evaluate	09cb28389dd523da3ee539041d0069f06258fdf1e278e76d0fed4805e6175621
+C10	omit-0	D	10100	111?10	report.6.2.u=office.false	evaluate	b437d288ca750ba7b720b2ec0eec2d2a03e86f906f198982569d07eb6135f472
+C10	omit-1	D	10100	111110	-	evaluate	3313c3cc14dcd4e613bc66279c09f3ff0c29e9d0ef07db06fbb9f22fb65c8212
+C10	omit-2	D	10100	111110	report.6.2.u=office.false	evaluate	bd9fce82af97a5e81a08deb4e875cbbaa3b6e07fe57de9fc1095a8f5d4f13341
+C10	omit-u	U	?0100	011110	report.6.2.u=office.false	evaluate	704ad2236bcd89aaeafd608724e40e65824f68245474f5edd12368ee13260c95
+C10	omit-r	U	1?100	011110	report.6.2.u=office.false	evaluate	efd54c632dee5d5849a66d7143cbd103a8c45c6a86c5d670559e19d6da198699
+C10	omit-w	U	10?00	1?1110	report.6.2.u=office.open	evaluate	a845abee4ae952aac66b3a88769458d133c7e1ac5818010c7869ba83a306c0cf
+C10	omit-v	U	101?0	011110	report.6.2.u=office.false	evaluate	b6f04f43b7a1e9fa88c80b4f304df51f32b290e8d4e11ada5c16176c8caa733b
+C10	omit-b	D	1010?	11?110	report.6.2.u=office.false	evaluate	9ba29e75c7cea1e1798e782b5cc42f93fc2e20500954de7c9b2902b66d44cd2b
+original	C11	only U withdrawn	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+C11	base	A	10110	111110	report.6.2.u=office.false	evaluate	99c607ce5f01b80e898ae2ca18ac8cb0cb369c8e7f9283b09c60de41a11a6cf8
+C11	reverse	A	10110	111110	report.6.2.u=office.false	evaluate	e0c62b0adf9b9445a55b830b99069372aad9f9e07a109f8f671eeb21b9594f1d
+C11	duplicate	A	10110	111110	report.6.2.u=office.false	evaluate	5739253d30510972fa76bd2b1c3c7e7cc4e336427afd425cfc46532137f5b935
+C11	omit-0	U	10110	111?10	report.6.2.u=office.false	evaluate	97270861db28a5706812ad156f8fca6615fd345821b354a81116ca5f9e1c5a69
+C11	omit-1	A	10110	111110	-	evaluate	4e8f886b3da64aa7cf88ebe3e9fef3a962e7d669f193325c8f692819c372c451
+C11	omit-2	A	10110	111110	report.6.2.u=office.false	evaluate	08bd40c1ee48f5180f9012889d17b9a649d18a333154704e854e2f083dfe0d42
+C11	omit-u	U	?0110	011110	report.6.2.u=office.false	evaluate	bd4499588c6310bd99541ba54555e326ba703e89ad0fd1c8b87416201d8ea3dd
+C11	omit-r	A	1?110	011110	report.6.2.u=office.false	evaluate	d858ec7f5a65a771cfef5817f88f46d7b9de3ecb7f1109c1aeae7e0d1944ecb6
+C11	omit-w	A	10?10	1?1110	report.6.2.u=office.false	evaluate	cba302a720b7896a17abc0e3c97ef9ecfd0e63987576a0dc15db55d756a3130d
+C11	omit-v	U	101?0	011110	report.6.2.u=office.false	evaluate	b6f04f43b7a1e9fa88c80b4f304df51f32b290e8d4e11ada5c16176c8caa733b
+C11	omit-b	U	1011?	11?110	report.6.2.u=office.false	evaluate	0ce26e54e2c41ef9442d4e774a1fd798172c820ffd369a51118d157edb9e5d18
+original	C12	capability withdrawal	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=546bc8272f76f142153c3b4fc4fd390456105460b25aa422b19a338c5e28aebe	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+C12	base	D	10011	111110	report.6.2.u=office.false	evaluate	84327b23d847567ed0fba43dc9fbab93176d26be21b3952bd7f51aa69d5c2e0f
+C12	reverse	D	10011	111110	report.6.2.u=office.false	evaluate	da9424ba25083881c9bc7dc77bbe26bf3380846790b79db747f3471762430c79
+C12	duplicate	D	10011	111110	report.6.2.u=office.false	evaluate	d548ff270bce224010178461725cc6a9876cc757705c06ef9124bff374a65659
+C12	omit-0	D	10011	111?10	report.6.2.u=office.false	evaluate	bd55e2f430d20f0a5c3ae4da07d21179a7d8358feb071a4ced8712776e0fd97f
+C12	omit-1	D	10011	111110	-	evaluate	b67a0ef575d56c86c9d652652ee780e92163e1e40fa5fcba97f5f4491e4a0fff
+C12	omit-2	D	10011	111110	report.6.2.u=office.false	evaluate	d531ffded92cacd80c9f1f4eea82fa5f673fd6c860f3a83104ac922c2fb77346
+C12	omit-u	D	?0011	011110	report.6.2.u=office.false	evaluate	f473477b5b42f0e06a4328b54853c047fbc49a156fe4cdfddea75e8fb51b7e36
+C12	omit-r	D	1?011	011110	report.6.2.u=office.false	evaluate	c43c873e3225c2e3fbb519a3d7eefa05e56056a19942348d645963a6a50021aa
+C12	omit-w	D	10?11	1?1110	report.6.2.u=office.false	evaluate	78993133ef095794842834a0bd633aceaa165fbd85afe20a00df4d2a1a21ce35
+C12	omit-v	D	100?1	011110	report.6.2.u=office.false	evaluate	59ff366dbe537b007297f5382afbf495dd57650a8ab135a3e4e2338aca4587f6
+C12	omit-b	U	1001?	11?110	report.6.2.u=office.false	evaluate	584926fe9041300b4666bd5c3c1dc3885b13a950547f536cb42f423f3b9b7925
+original	C13	principal withdrawal	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=2f6112953a430c13fbf90fcc8f4fd5f8fc30a8b24fc3cf7d19669704676258b3	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/p9/end
+C13	base	D	1001p	111110	report.6.2.u=office.false	evaluate	2ca0631997488ee21c0f2b0525dca0a4b61a238719790f1ded77f8770ee80a25
+C13	reverse	D	1001p	111110	report.6.2.u=office.false	evaluate	97f3ee1514ecbe22d097251874fac0ac5813c3031339d88598b16cfc38faf7af
+C13	duplicate	D	1001p	111110	report.6.2.u=office.false	evaluate	a60598dba70c257728b1e982a3c9a1e1112d116b6f6e5ff6572605856d00419c
+C13	omit-0	D	1001p	111?10	report.6.2.u=office.false	evaluate	65d1fc3a6227019102c91f38ba732770405be538f283ee143bb4bea2a5be647e
+C13	omit-1	D	1001p	111110	-	evaluate	e2b7016afb2fa87515e56b9d0b3768bf91003cc6239fb9db194de16f7de7e037
+C13	omit-2	D	1001p	111110	report.6.2.u=office.false	evaluate	a92a27f0dc52f55590874577c87337b3ee6e648dc55f0855ff4fac91bb16307f
+C13	omit-u	D	?001p	011110	report.6.2.u=office.false	evaluate	e6dcb20c79505d3ef6f8cd59a39ab5e9c770157ce5cf521f403f5c939b6b6e3d
+C13	omit-r	D	1?01p	011110	report.6.2.u=office.false	evaluate	fdcc5310a49e16baf3eee687aa47019f4754ff547604309eb7259a1d58886e14
+C13	omit-w	D	10?1p	1?1110	report.6.2.u=office.false	evaluate	3811479e09216fcf6c683836a547fc2805ae73588bdda80317fd00c8c8fc78d9
+C13	omit-v	D	100?p	011110	report.6.2.u=office.false	evaluate	9b702f39d993a7dd3ccdfe89e4a7795c3a9b3e60dfd6523bf03edd7548aeac6b
+C13	omit-b	U	1001?	11?110	report.6.2.u=office.false	evaluate	584926fe9041300b4666bd5c3c1dc3885b13a950547f536cb42f423f3b9b7925
+original	C14	zero allocations	d1.e1.registered.base.2.1 u=983cfad6de4487b24aad271b905b2e5473f8b930dbf311715cae75f44d7d1209 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/-/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C14	base	D	00000	111110	report.6.2.empty=office.true	evaluate	7303fe419b792f992ec552faa44f2fd4e406338ab55aebbd01cb1a5c36e84bed
+C14	reverse	D	00000	111110	report.6.2.empty=office.true	evaluate	640f23b471204d668ad055c284165fb477784c75036d0b5ab7eb662bb04281c5
+C14	duplicate	D	00000	111110	report.6.2.empty=office.true	evaluate	b19772dfc74ac6975dc2885be5a48c23361295aec081d53b730e003845ee9a88
+C14	omit-0	D	00000	111?10	report.6.2.empty=office.true	evaluate	6cfe871ae454553eb3f6fa836d2bd0177e10bef4f12397c0cffa9aa427518447
+C14	omit-1	D	00000	111110	-	evaluate	38f8bfe78f2ae8aa5b6122544c634d77c9c83f378572f4a7cbbc12b8543c3500
+C14	omit-u	U	?0000	011110	report.6.2.empty=office.open	evaluate	b85022f79e45cbaad742542139f885cf9f267809febb10a9c22adf5f493ecf68
+C14	omit-r	U	0?000	011110	report.6.2.empty=office.open	evaluate	4225a59ee9d34aacda8e740301f2f590d7b9c1e2705808a96c437d60537b77a1
+C14	omit-w	D	00?00	111110	report.6.2.empty=office.open	evaluate	ef930717fb52fab4c5b078df007336c9c5fd72a678a4a983bfc56d8222f69e70
+C14	omit-v	U	000?0	011110	report.6.2.empty=office.open	evaluate	08361a932a4938fddb841d1608d2b834cfc5162bf214cd33fa2cf61d067e5389
+C14	omit-b	D	0000?	11?110	report.6.2.empty=office.open	evaluate	9e24e6535a89391daebe15fe8f4ff5a39e8e5c901f3b2e5293f0acab1620be0e
+original	C15	missing initial register	d1.e1.registered.base.2.1 u=983cfad6de4487b24aad271b905b2e5473f8b930dbf311715cae75f44d7d1209 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/-/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C15	base	U	?0000	011110	report.6.2.empty=office.open	evaluate	b85022f79e45cbaad742542139f885cf9f267809febb10a9c22adf5f493ecf68
+C15	reverse	U	?0000	011110	report.6.2.empty=office.open	evaluate	ad3336a917772ddc7588b187f8dbd6aa5f62451cd6d53fdb3bb959691c78d3bd
+C15	duplicate	U	?0000	011110	report.6.2.empty=office.open	evaluate	55a63d569bb1f4b4eba53a89602371aed06e56764f3fa9257b1e06a59812d4ef
+C15	omit-0	U	?0000	011?10	report.6.2.empty=office.open	evaluate	70b2f67ab4220eb76e34ec47514789bfcc01c623517b45ab2524858c2943c725
+C15	omit-1	U	?0000	011110	-	evaluate	34ab8eda5d77ebbc4508f4cb9707b38088f917a99a713a1bb7a003361339df52
+C15	omit-r	U	??000	011110	report.6.2.empty=office.open	evaluate	4cf052cb3e72d520db98ea3edf51a898b0ef15a30a3517e6ff9bfa72bad094d9
+C15	omit-w	U	?0?00	011110	report.6.2.empty=office.open	evaluate	51408cb17d25dfefcb3fb2ffee6ac746b7bf57d073597a20d8621779d1fcf717
+C15	omit-v	U	?00?0	011110	report.6.2.empty=office.open	evaluate	2f0c651b3e94936b2a0b1ad775fbdd0bc444c89913d63c93b81ce2cebab6baa7
+C15	omit-b	U	?000?	01?110	report.6.2.empty=office.open	evaluate	10dc89f3c2c695e02e16c6d78fd280598bfef68640f159f70c88323b330c2e3e
+original	C16	interrupted range	d1.e1.registered.base.2.1 u=983cfad6de4487b24aad271b905b2e5473f8b930dbf311715cae75f44d7d1209 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/-/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C16	base	U	~0000	011110	report.6.2.empty=office.open	evaluate	eb79eb7e1e08422fd8d8836177359be1b57bb961cc09f4b2245f6cd9aedb60a6
+C16	reverse	U	~0000	011110	report.6.2.empty=office.open	evaluate	8a77547028f11941f1ee7c74ad6201f2f976383548a51bafb456b503845c21d7
+C16	duplicate	U	~0000	011110	report.6.2.empty=office.open	evaluate	67defce231c3ff4ec1e94a6d04f76e26510f277772e7b2e1d59bd9b1de32d055
+C16	omit-0	U	~0000	011?10	report.6.2.empty=office.open	evaluate	04bfcf0dedca58a734a94e94f92e92636a647bc869358290de31a70267a7d20f
+C16	omit-1	U	~0000	011110	-	evaluate	2a7d1bab99f81c9fa5e730f36190006f25046be13339b835ac8dc1a7c35fabe4
+C16	omit-u	U	?0000	011110	report.6.2.empty=office.open	evaluate	b85022f79e45cbaad742542139f885cf9f267809febb10a9c22adf5f493ecf68
+C16	omit-r	U	~?000	011110	report.6.2.empty=office.open	evaluate	3b5b748cd443cf1a70b5d9256391ebf072ee72b10971718420d93ca671621b3f
+C16	omit-w	U	~0?00	011110	report.6.2.empty=office.open	evaluate	8c9010f260321a7950a6a7827f5abc5e28eaa2d38d577cdc810512723c16d27f
+C16	omit-v	U	~00?0	011110	report.6.2.empty=office.open	evaluate	c523c7cfbd0daa1ffe71944b817d458b58aa36e5c1c31026afaf170ec8cede8b
+C16	omit-b	U	~000?	01?110	report.6.2.empty=office.open	evaluate	98fbb57056d4c58d1b462292078d590ad9a652ff4de352e3fc841abd114e585d
+original	C17	false digest	d1.e1.registered.base.2.1 u=983cfad6de4487b24aad271b905b2e5473f8b930dbf311715cae75f44d7d1209 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/-/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C17	base	X	-	-	-	digest	ce7caeaad51b45d44ed531ffb35d95e668a6fe04b51e83a151bb3f3676b3b6bb
+C17	reverse	X	-	-	-	digest	2c67c8775c4e70edbd94113dc048a633da5492d944988ed8e7d043512775e7a3
+C17	duplicate	X	-	-	-	digest	9df282623aef2409455e73bbd7348e1e0e54eadafc811190401633c3a7403337
+C17	omit-0	X	-	-	-	digest	30c088b4063e9205d53b8f6b7ec0314403a56151a76195401e80215b59833083
+C17	omit-1	X	-	-	-	digest	5859e156f3761efeba1e76d5906a1cc9f71dfe09b794222837bbbcc901c55151
+C17	omit-u	U	?0000	011110	report.6.2.empty=office.open	evaluate	b85022f79e45cbaad742542139f885cf9f267809febb10a9c22adf5f493ecf68
+C17	omit-r	X	-	-	-	digest	91feccc987683372c4a43d54923e193841835f07cf229cd5af33fe94b6a55c7d
+C17	omit-w	X	-	-	-	digest	c47ffcc763a76a9602375736f62e74a4590451a29c6edf78a11ae3f1a7ca2b76
+C17	omit-v	X	-	-	-	digest	c65ff5a0e4b6396f9691bed263ca2b65c888feda79cdd7d8572ceacbd509d813
+C17	omit-b	X	-	-	-	digest	44a98b6fcab039263fa4b42e6ca7abfdaa101190aeae654b04aa4609abb3bc59
+original	C18	retired writer missing	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+C18	base	U	1?100	011110	report.6.2.uw=office.open	evaluate	49348a6cc6c3a836c7d0d8d1e08d536282b1f74f849d2ba37578e5400edf39a5
+C18	reverse	U	1?100	011110	report.6.2.uw=office.open	evaluate	f583654d791b9a8645bb8d41f577b5b458ad73cec0aa0165b410c5312c5bfec8
+C18	duplicate	U	1?100	011110	report.6.2.uw=office.open	evaluate	fd5feeae93657a19dcad98912703c5635b612041ce7934c0c583a6a4b1a450c8
+C18	omit-0	U	1?100	011?10	report.6.2.uw=office.open	evaluate	a76f47428e40bb091c2ef68609d2bfcfd924c6df1d16a54d93ceda5c6d85066c
+C18	omit-1	U	1?100	011110	-	evaluate	d54c22478566fb0e4c76a0169ff25a40c2b71434011a333be30a8a51079e0d74
+C18	omit-2	U	1?100	011110	report.6.2.uw=office.open	evaluate	b303da9228ff3ab031c04f95a06d3f0274f02a1da957e2f2878c6ad453c87fe2
+C18	omit-3	U	1?100	011110	report.6.2.uw=office.open	evaluate	1af52e8d0cdb23b80f34c7e513e85d14385a12e028357baec1bf6d9242767b4b
+C18	omit-u	U	??100	011110	report.6.2.uw=office.open	evaluate	d7ec936bf016172683f40813fb8e93f630ea61060610e05de15de16664ed38cd
+C18	omit-w	U	1??00	0?1110	report.6.2.uw=office.open	evaluate	249edd183df5615087c246c25b11ecc996618c57d814dd67967465298571fc73
+C18	omit-v	U	1?1?0	011110	report.6.2.uw=office.open	evaluate	14a747e687e22ce4df285ba99243e5d25343dac3dcd7f479d201be4549db8c80
+C18	omit-b	U	1?10?	01?110	report.6.2.uw=office.open	evaluate	49942fc28ef8f79d32f5e6fc39d4d8b08a6cfd2a59f0c5e22c88dbeb02cd1a0d
+original	C19	interior omission	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C19	base	X	-	-	-	interior	62bda6fe5253e9fb00ebae7ccaf3cda76837478ee97df980cbe285349020864b
+C19	reverse	X	-	-	-	interior	5cc3dc45f65867a4786940a6b7ad065c674d606d16366aa82ca71480e2c314db
+C19	duplicate	X	-	-	-	interior	83f33138b6bd8c73957211394a2a4bae5c373fd189b70d7d6a73b9c57afaa4b0
+C19	omit-0	X	-	-	-	interior	9c77ba7bdfa5d4ac1171a1eacb32c4232265d990bf9ded969693d232f9ef0ce2
+C19	omit-1	X	-	-	-	interior	84077b6ba997a2bc51c74ded16f130857368dec09c594b31c5adf11c865a0562
+C19	omit-2	X	-	-	-	interior	667bed71e76186316180a503c4dd5e6164cc55c720dd90bb6fe5da2398d85b7e
+C19	omit-u	U	?0000	011110	report.6.2.u=office.open	evaluate	2b9a756a00a0025a8312d60a21f42f9e653fa03a13922fc4db27408f13782d77
+C19	omit-r	X	-	-	-	interior	7694dd054241edefc15721ced7e834a65c68111084f649b60cf73a4e0cc8b545
+C19	omit-w	X	-	-	-	interior	1c3fbc7f185d2b9d99de0be64724e054bff5b3b77f0369c350071174d2b547e3
+C19	omit-v	X	-	-	-	interior	e76bd9682f1116f698d06a3089e85e3fa3b4ff4716a69473425fd27d1a34a892
+C19	omit-b	X	-	-	-	interior	ce4a972cfd6240d3a7373c065fd4e22f7b0fed01946b614f210d78e90f8a6898
+original	C20	listed V unavailable	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+C20	base	U	101?0	011110	report.6.2.uvw=office.missing	evaluate	31448bbb3db68ea88835c31654cfa3b4f9f36a812970b0c9250d5dd39ed4d83e
+C20	reverse	U	101?0	011110	report.6.2.uvw=office.missing	evaluate	8cffbaf28b1e8c5931370da8e1b5447b4d83fc3a2633e21d753bd02f9271171c
+C20	duplicate	U	101?0	011110	report.6.2.uvw=office.missing	evaluate	8065cc0e48b39fbd53efdf642a88194629034b8ec362ea13a1db4fc6d2c6e0e7
+C20	omit-0	U	101?0	011?10	report.6.2.uvw=office.missing	evaluate	6f2169a75d8bcb1378e8c10d929b15fdc76da1d216a3864129c690094815c7b7
+C20	omit-1	U	101?0	011110	-	evaluate	4474aabb0a0f01e0029e0ac37238ad0fe22675e094dc35e4fffee67d22dbe1c2
+C20	omit-u	U	?01?0	011110	report.6.2.uvw=office.missing	evaluate	32a58694bf6e07bbcee22667041b916a3c1ed90a75ea026f620908ec25558f46
+C20	omit-r	U	1?1?0	011110	report.6.2.uvw=office.missing	evaluate	66859c9c8201c12a8645bf200655c9c2d7893e052ace302465609c728d63809e
+C20	omit-w	U	10??0	0?1110	report.6.2.uvw=office.missing	evaluate	9ba47a49189b0b47b66e83663283d614218898d9681e058ac14ffdd9bd7c6b58
+C20	omit-b	U	101??	01?110	report.6.2.uvw=office.missing	evaluate	218071bbab55cb8e95e699297a34f980851b5ab5e23a8b1693acc16d3800e67e
+original	C21	V without parent	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=9d10303f3615f90d3db68993b11c34082dd4ab13a27949472d7bc937e98fa12a b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+C21	base	U	?0010	011110	report.6.2.u=office.false	evaluate	c85b7aa9f75ff4736fc66ec8c48b410cb990267567118b2bc29153e45cc83f84
+C21	reverse	U	?0010	011110	report.6.2.u=office.false	evaluate	aa125bed5c59b2b01c204c592b69ebf8da73bcdf27e5ed394bf9a03583f64ba4
+C21	duplicate	U	?0010	011110	report.6.2.u=office.false	evaluate	9d329bf722ed2b0d6a918d7325bc59217187e350c1621d38b5fd7379bb16a436
+C21	omit-0	U	?0010	011?10	report.6.2.u=office.false	evaluate	6b3fd81bd794a429743f1d32d17425a4842c442efe441683fb1df7aefdff6000
+C21	omit-1	U	?0010	011110	-	evaluate	b57e730804800b71e879a4282cd79f63122b6785b413ba1c74d1f9b0cf22f2eb
+C21	omit-2	U	?0010	011110	report.6.2.u=office.false	evaluate	4fc9239efc05c792ee3e4686dc1a170b817ac29f16e539301f2371ccc44a44fd
+C21	omit-r	U	??010	011110	report.6.2.u=office.false	evaluate	5796963a602df54411db69343a4efee41c261b9222ad8a505997a3a878c7c55b
+C21	omit-w	U	?0?10	011110	report.6.2.u=office.false	evaluate	16c8a9467cff7b22fc91f761279eea0c609ab72235b32bbd15e16e5e200189df
+C21	omit-v	U	?00?0	011110	report.6.2.u=office.open	evaluate	d360c5cedaf4718b2c78b1c5f70020423a7c8bfea3ae1b2488c05f72f8ce082c
+C21	omit-b	U	?001?	01?110	report.6.2.u=office.false	evaluate	2698f4e324fa5830c53d68331a6d69feee61e55d816bcbd2388427c9181ee97a
+original	C22	same-height fork	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C22	base	X	-	-	-	fork	fc2e05e7eb16cf8ace56f2e4efbefef7bb6c6cd40ea61b8d24311af9dbfcadd4
+C22	reverse	X	-	-	-	fork	d8ba98d92e767ed0d8046e907c13381862c1c1377de8f6a7e856345c8c235af2
+C22	duplicate	X	-	-	-	fork	ca23a58c69bd2df3334b4fce69763d34abd44035a6ed1de8f5a18564847f6df1
+C22	omit-0	X	-	-	-	fork	69d463e0808becfb385f2a536accbeb05862301348adcf892e06354a56067a27
+C22	omit-1	X	-	-	-	fork	6fa7ee90d9292da46b67c37de1e6ad2b77e32c3c48b700f689965b5e03915f3f
+C22	omit-2	X	-	-	-	fork	f987a18c0f90e470056d9fa35d2e0df54afdb7eff70e58e462c2953dd1b8138a
+C22	omit-u	X	-	-	-	fork	91dc501caa983c53745e722b1351a201122e76c8a7dd88c623c8f9ce9196532a
+C22	omit-r	X	-	-	-	fork	f22d2efe5ff1a790b9c7c3238c949ce1d08748065b3a0eb118063113cb739b05
+C22	omit-w	X	-	-	-	fork	4a6d2c28aa61ed1e96479017b030342d9fa1ae76e677f43fa686b147c1325958
+C22	omit-v	A	100?0	011110	report.6.2.u=office.open	evaluate	0deddb9256aea7e50d798874bf7748e710d6c9704d7cd965939f35514adbc784
+C22	omit-b	X	-	-	-	fork	b46b2481c62410f65ff31f158feb8223d7a0338135d375f74e30ff5fae516d60
+original	C23	cycle	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C23	base	X	-	-	-	cycle	aad969c3251162c89c3a0b5133df3de61cfb957ee51fff8d1a9df260e30c9f1d
+C23	reverse	X	-	-	-	cycle	34684c23cef998410ec49c2da36a19bc2caa6bd483a834024651cbfce297997f
+C23	duplicate	X	-	-	-	cycle	41e65ca6305e920e1638328a1bad5463f8bbf5fd54ba22eee81ae1d07f95f799
+C23	omit-0	X	-	-	-	cycle	7a16462269957431260214ba62e7bbf853f7a81813d0221083dac068f974cb06
+C23	omit-1	X	-	-	-	cycle	62e8537839c44a95614107e01c06e1a0b017a74abd250095831f4cc0136519f1
+C23	omit-2	X	-	-	-	cycle	0e26237c036cb0e0980f2283ce9e7c926851bfc1bb729d8f0d611845439e2e9e
+C23	omit-u	U	?0000	011110	report.6.2.u=office.open	evaluate	2b9a756a00a0025a8312d60a21f42f9e653fa03a13922fc4db27408f13782d77
+C23	omit-r	X	-	-	-	cycle	21e623557ce3c40c259bb302f29459ba848836267c7bdd1fec2dfe015ca54ec0
+C23	omit-w	X	-	-	-	cycle	3adfc46612b647e1f5bccd735a2832c20a9faa877228c943ca65aacd803acbb0
+C23	omit-v	X	-	-	-	cycle	d2d983f57f8dc2fd15fb50c737c3410659ade78e02a6155f401c48b34b1756c2
+C23	omit-b	X	-	-	-	cycle	bc7539c168a11d269c7f29c4016f5e46613aed8bd4db5f25b784bf95a061bbd8
+original	C24	same-count substitution	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C24	base	X	-	-	-	body	6aaf5ba088b032f7e3b0b6cc467a986121cf54c3781b5175da12863b00da3ef9
+C24	reverse	X	-	-	-	body	8d7719a7d77169e4a6231f45a4c98977ce782a0ce4992d96614833e08507ef8e
+C24	duplicate	X	-	-	-	body	38acd95957bc52bac3af389a200514e68a4b11a270bef026f0e73d758915430d
+C24	omit-0	X	-	-	-	body	3942270510a31127fe3a7604ab86d0f50170c5be0f11725e0810a075c8b04edc
+C24	omit-1	X	-	-	-	body	b989b22e5c3c82817be10374f037119c1b41dec235117255f183222fe87992eb
+C24	omit-2	X	-	-	-	body	191c65ca8e3dcd990d8b88973de06456aff0898cdec205d3db0a547f4e1f1f49
+C24	omit-u	U	?0000	011110	report.6.2.u=office.open	evaluate	2b9a756a00a0025a8312d60a21f42f9e653fa03a13922fc4db27408f13782d77
+C24	omit-r	X	-	-	-	body	bbebab2d86210f908ddb664ed411aeba25ca68093af550a9bb3de56f44c7e80d
+C24	omit-w	X	-	-	-	body	caa945c8ab9878fb8f013c89a03d7d965846033ada56696e705c1c97dd6655c2
+C24	omit-v	X	-	-	-	body	c961204621a5a98d829a4c3b96ddec6e7e1fce4acce74f013ea0556037fc25df
+C24	omit-b	X	-	-	-	body	0a012e9b974905e5472b985fc621534f59ac241c963df5812841510092cb8232
+original	C25	colliding bodies	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C25	base	X	-	-	-	collision	830bfccfece650b7619ab113d3d6fdea22e0bd93c76f46ee4314bfba5c4cb5e4
+C25	reverse	X	-	-	-	collision	8f0d5e98c40a8f2ebdf947927c4531609cffcbcd09dac83a3bf445927abb7c98
+C25	duplicate	X	-	-	-	collision	f5813e8d0d89483460ed487cfc2093add42a5907c9b3df5ad521d2e62926b92d
+C25	omit-0	X	-	-	-	collision	551538e686d87e857d4b605d024c702dee9165ecda1c63320cbf43a6e743e474
+C25	omit-1	X	-	-	-	collision	1f46bd2a839903741c0555a87bfbdb3974c965b427b033e2e53b7f71e9eddba0
+C25	omit-2	X	-	-	-	collision	4647c066dbfd130a7f194de0b2d916ae82e897f2ec51ac9bc05ba593a274a88c
+C25	omit-3	A	10000	111110	report.6.2.u=office.true	evaluate	baa7726efc93456b4021eabfd502215089f1ae34ab78781b0943a223a2ce3080
+C25	omit-u	X	-	-	-	collision	54f7e8af29ffb9bc7863e7955fbfc860b78485109e9982744e4abc2c66bee429
+C25	omit-r	X	-	-	-	collision	1d3e331dce9ed68384d4a3b8c224f4e6598569f9f43f3cc5fe8bbd4be197b5e5
+C25	omit-w	X	-	-	-	collision	6663539faf4d26a95ced6ec7aea3fbab0f386718bad6e1c22ad1c1c5b15cde98
+C25	omit-v	X	-	-	-	collision	cbe7f2d29fe27715ce850fba4c0e3e91d7548868d4a88fc9c6cd3ab91cda753b
+C25	omit-b	X	-	-	-	collision	101e631315b87757c5c7d7128bdae6d2e46926544e93880dec2c378c98286004
+original	C26	repeat occurrence	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C26	base	A	10000	111110	report.6.2.u=office.true	evaluate	8c417775e6c7ebea64377b9b1bc99404b73c2130f07ccf1995d75552b65b7e89
+C26	reverse	A	10000	111110	report.6.2.u=office.true	evaluate	63d8bd28d4d9511ba5aa1422794f7b9b0217bf892a589ad8d65037741b268b10
+C26	duplicate	A	10000	111110	report.6.2.u=office.true	evaluate	774c1405b6cb93e874f9be85537464f52ea29ce520937fc599fa1c324e18ea56
+C26	omit-0	U	10000	111?10	report.6.2.u=office.true	evaluate	29934a4d87b2c3490706195dad292fb910a65b71356ee5f829492e2c99067593
+C26	omit-1	A	10000	111110	-	evaluate	89d9bcc64bcbb04fe99f91922ae0d6c4cd639e43ce8435d5e2bca95d63c2a4c4
+C26	omit-2	A	10000	111110	report.6.2.u=office.true	evaluate	baa7726efc93456b4021eabfd502215089f1ae34ab78781b0943a223a2ce3080
+C26	omit-3	A	10000	111110	report.6.2.u=office.true	evaluate	baa7726efc93456b4021eabfd502215089f1ae34ab78781b0943a223a2ce3080
+C26	omit-u	U	?0000	011110	report.6.2.u=office.open	evaluate	8a4011cf3923da22d4f061256c2098f1ccdbc9c0ebdb1c5324167acf4cd42575
+C26	omit-r	A	1?000	011110	report.6.2.u=office.open	evaluate	d5338b24f2f2e15465b78eefa1857f2b308c3badf27ad77e6bf4159aabcb3eb8
+C26	omit-w	U	10?00	1?1110	report.6.2.u=office.open	evaluate	8ec3028fc415635c0f6a9a698027ea141f85c102ad6877e0ce7fce33cc4687c3
+C26	omit-v	A	100?0	011110	report.6.2.u=office.open	evaluate	c3bac39ff2941df7c1ff1d9e64f5c054828ae2a33a49461bb3b0099e8a0dc018
+C26	omit-b	U	1000?	11?110	report.6.2.u=office.open	evaluate	d14c099aba12a0d549d3d53f0833d24c0804cc4de21ad29d193da818434e9612
+original	C27	at appointment	d1.e1.registered.base.1.1 u=5b39b21283ff4d869fd8444a74a5bb13c4f7f35b885ed0e45e8091e949c736e9 r=936ad8dca87e273df76704c7770cd7bdf41a21ef1f0a57839de85a282b59d884 w=10f3e9c7349d54488fa78ff3e52d769b97413857f0667256ebe369ba33597759 v=6675eb1fc2e6742c525770212715957e30ca92b0d4421dcedbedc21ced7cc8e3 b=be3586cad90a99e28b26ed51dff689026173c227fb24cb4a132c5f8aaf249064	fresh.1 u/1/a1,a2,a3/end r/1/-/end w/1/-/end v/1/-/end b/1/-/end
+C27	base	A	10000	111110	report.6.1.u=office.true	evaluate	44e3160adc1473d2767738ecc0d1ede538ff94181e5b4f6e1bc1fb110b65c508
+C27	reverse	A	10000	111110	report.6.1.u=office.true	evaluate	c11ff546522aecabd20dda656565fef8ec33abd92dbe9b3348ab9427a169b776
+C27	duplicate	A	10000	111110	report.6.1.u=office.true	evaluate	5faab631e8d587a3db59b0363e7c9aa5e8e3f546b53f2e944792b357a10f5378
+C27	omit-0	U	10000	111?10	report.6.1.u=office.true	evaluate	42b0406d727577e6b626a7b6e15bf0187a5379e5173a18e446aed202a4827156
+C27	omit-1	A	10000	111110	-	evaluate	fec45b322c07b71dcd4ecf24dfaf93b5521dd947c7613fc8ee2b2bfa63524c67
+C27	omit-2	A	10000	111110	report.6.1.u=office.true	evaluate	d865851d0a8f25e5d6bf2468076486472f3692c5f1fec3f0469623e5163e77da
+C27	omit-u	U	?0000	011110	report.6.1.u=office.open	evaluate	ef8d92d2be785588764fb9e1736afd1ec2435b8d92aa85c279011c52d3dee007
+C27	omit-r	A	1?000	011110	report.6.1.u=office.open	evaluate	600df585ffd983a8630c50c331f6aaeccc1a1d97147e1e96d49e5c37833728d6
+C27	omit-w	U	10?00	1?1110	report.6.1.u=office.open	evaluate	7ac46af3355656b9739c129be45ff6f48ea04beb54e9cfee9591973aaf81c779
+C27	omit-v	A	100?0	011110	report.6.1.u=office.open	evaluate	29a902b1ebb62244f33b76a278cb8c565df8e8245e2dcae997a88bcecdd882df
+C27	omit-b	U	1000?	11?110	report.6.1.u=office.open	evaluate	0a8c2d69100d238371bd06a30409579c77b5035342092dec9701562335fe16a4
+original	C28	competent false report	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+C28	base	D	10100	111110	report.6.2.u=office.false	evaluate	1c78ff7aba75fd2a897f53e7d3414535aff36714888c2c1ebd054c1ad5e43554
+C28	reverse	D	10100	111110	report.6.2.u=office.false	evaluate	a8017719ae2545c1a983959268f249de37708fd41af79081c9deb2869d63de69
+C28	duplicate	D	10100	111110	report.6.2.u=office.false	evaluate	09cb28389dd523da3ee539041d0069f06258fdf1e278e76d0fed4805e6175621
+C28	omit-0	D	10100	111?10	report.6.2.u=office.false	evaluate	b437d288ca750ba7b720b2ec0eec2d2a03e86f906f198982569d07eb6135f472
+C28	omit-1	D	10100	111110	-	evaluate	3313c3cc14dcd4e613bc66279c09f3ff0c29e9d0ef07db06fbb9f22fb65c8212
+C28	omit-2	D	10100	111110	report.6.2.u=office.false	evaluate	bd9fce82af97a5e81a08deb4e875cbbaa3b6e07fe57de9fc1095a8f5d4f13341
+C28	omit-u	U	?0100	011110	report.6.2.u=office.false	evaluate	704ad2236bcd89aaeafd608724e40e65824f68245474f5edd12368ee13260c95
+C28	omit-r	U	1?100	011110	report.6.2.u=office.false	evaluate	efd54c632dee5d5849a66d7143cbd103a8c45c6a86c5d670559e19d6da198699
+C28	omit-w	U	10?00	1?1110	report.6.2.u=office.open	evaluate	a845abee4ae952aac66b3a88769458d133c7e1ac5818010c7869ba83a306c0cf
+C28	omit-v	U	101?0	011110	report.6.2.u=office.false	evaluate	b6f04f43b7a1e9fa88c80b4f304df51f32b290e8d4e11ada5c16176c8caa733b
+C28	omit-b	D	1010?	11?110	report.6.2.u=office.false	evaluate	9ba29e75c7cea1e1798e782b5cc42f93fc2e20500954de7c9b2902b66d44cd2b
+original	C29	at exclusive end	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C29	base	A	10000	111110	report.8.2.u=outside.true	evaluate	2acfd57b383d3ed1c7a389cc9419349bb54aa7325a954ddf0ff2bf16424b7dac
+C29	reverse	A	10000	111110	report.8.2.u=outside.true	evaluate	89295f8dc8a214decfc302d5341417fed6a3213a4ae61175cf4c1cdb32cdd3e9
+C29	duplicate	A	10000	111110	report.8.2.u=outside.true	evaluate	9b24004bde065d2fae4b8b7b7d5e68e026c4e4ab45f1d5dfc95af89f54679dfe
+C29	omit-0	U	10000	111?10	report.8.2.u=outside.true	evaluate	0e0596ac0adb65decbe8ef00c474c40f9cba0ad89b90980bd93bc88ffd189e45
+C29	omit-1	A	10000	111110	-	evaluate	17599f76faa197756859a1569a996e0c6e24a3abdd02f1b3b58c6020d24c3e47
+C29	omit-u	U	?0000	011110	report.8.2.u=outside.open	evaluate	c82c84100e0cf1655af4bbce5124b288904f4d7be17a5ac35e8855dd38167724
+C29	omit-r	A	1?000	011110	report.8.2.u=outside.open	evaluate	dce485d9184a61e24f2558577d9e134e45229c93d5a713c4e62a9ecd68a10442
+C29	omit-w	U	10?00	1?1110	report.8.2.u=outside.open	evaluate	3b2e833382cd7170068847c2efb7f47f6aeeca9ee277a7d4f44337197ef11bc4
+C29	omit-v	A	100?0	011110	report.8.2.u=outside.open	evaluate	06d3ac690f41d1a12e131e0d885156f929904a8323643ddf0aab329b9e15a831
+C29	omit-b	U	1000?	11?110	report.8.2.u=outside.open	evaluate	beac1d94009fa60dc4b721530787e96692273b7ab3c00e3dbb0309d134ac3275
+original	C30	unknown office	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C30	base	U	10000	111?10	report.10.2.u=unknown.true	evaluate	b0d63e4b7dd1e450a5f01c112579098ccb2a2e29e88df2ef75632c378c19432e
+C30	reverse	U	10000	111?10	report.10.2.u=unknown.true	evaluate	4f843598b3614ae875997f0ca6393a0278317bf6e4899a2c3a53f8112f0e760b
+C30	duplicate	U	10000	111?10	report.10.2.u=unknown.true	evaluate	32821de422d5eb7592efaa344ae9a8dcb841b48deb9ab9749f168bf80d133119
+C30	omit-0	U	10000	111?10	report.10.2.u=unknown.true	evaluate	a943be8653f91fdcb2ba6cafca693bf5f887aa0cb6251f037f08330fe81f4dba
+C30	omit-1	U	10000	111?10	-	evaluate	d65c710f2125ea67bfa6ae4f69b4aad85baddaa3a2a4b1f5aa680f4bd15cd8af
+C30	omit-u	U	?0000	011?10	report.10.2.u=unknown.open	evaluate	fbd8255865bbc53f04a2304ee7aec8212b8a2ee1a01ce8a039eb2ce5a67c49ed
+C30	omit-r	U	1?000	011?10	report.10.2.u=unknown.open	evaluate	44fb5c962ef2d1caed8e6bd7c608db5c250bce22bf1de8b540be1e4d8963cb69
+C30	omit-w	U	10?00	1?1?10	report.10.2.u=unknown.open	evaluate	48cb33e42ab4cfcf27d6865f124d6c502ac7688418ae43013a9fe58f52b17df9
+C30	omit-v	U	100?0	011?10	report.10.2.u=unknown.open	evaluate	3d944b11c8e91e4116a210fbea1b18286f74feda2663aebd396cb1d8418676c0
+C30	omit-b	U	1000?	11??10	report.10.2.u=unknown.open	evaluate	e06c8c0b2f5e9e995045133cc010960c08dbd16b295b99329673fb308981fb16
+original	C31	later loss	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C31	base	A	10000	111110	report.8.1.u=office.prior	evaluate	127071d0fdede99e9a5bf4fecd3064fad7e7ebe7d4dfbbb122fcf2bb40bae2da
+C31	reverse	A	10000	111110	report.8.1.u=office.prior	evaluate	2f9a23c0a9df4ec73749a23fe88fde63887e84059ad871fd7cb894bbdbab1b85
+C31	duplicate	A	10000	111110	report.8.1.u=office.prior	evaluate	e7d37a1fa61aae1c016880aedea1d39de8611b708df615772ab3ab44059725e2
+C31	omit-0	U	10000	111?10	report.8.1.u=office.prior	evaluate	8554b80fec78911d1204898dee7605624cb23be48a4361bdfa9e73ccc7901752
+C31	omit-1	A	10000	111110	-	evaluate	17599f76faa197756859a1569a996e0c6e24a3abdd02f1b3b58c6020d24c3e47
+C31	omit-u	U	?0000	011110	report.8.1.u=office.prior	evaluate	84aecd641a9e65cb401c5e78f837528711d482353f1644a249e519c5b9a5aa55
+C31	omit-r	A	1?000	011110	report.8.1.u=office.prior	evaluate	7e4d1b56d8b53557dfae196dada154fb7e0c4c59d7d80f346296d66fc4c5faf7
+C31	omit-w	U	10?00	1?1110	report.8.1.u=office.prior	evaluate	ef5c08efe56cf26a9bed2d0f4c9d84657c66fc69065a02215c425114eef3279b
+C31	omit-v	A	100?0	011110	report.8.1.u=office.prior	evaluate	446580f4279d363d0b31867da59b441c5c204ff47ac8d383a9dbd9681da11851
+C31	omit-b	U	1000?	11?110	report.8.1.u=office.prior	evaluate	b67be745c5f37f6925d7b862a300b46a23c5479cd21050bcb2353e159fee5c3c
+original	C32	self appointment	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C32	base	X	-	-	-	root	9ba9542c86324f9b23244e5d035576c88fe900ca196966e64074d843540ec176
+C32	reverse	X	-	-	-	root	5a89db75ff8717c9e12095e9815e728628e2b5f6855e261c74a4a28ed9a36b2e
+C32	duplicate	X	-	-	-	root	6fef0b1c4d6cc0ecff1c5ad27e9129c8330f65493b3a6260a41076c6de6cc95d
+C32	omit-0	X	-	-	-	root	13413673d77bddb52fd9152064f8114dfb9bcd7a8a8f56108b2b7de2afd1b26c
+C32	omit-1	X	-	-	-	root	94eaf707792587e2744559e8ed9a35becd2104663cdd18da473a0914fd499d39
+C32	omit-2	X	-	-	-	root	a82840a6103ce29a10345f7f655702a5bae57bf3d46d4b49ecab847b11473fb4
+C32	omit-3	A	10000	111110	report.6.2.u=office.true	evaluate	baa7726efc93456b4021eabfd502215089f1ae34ab78781b0943a223a2ce3080
+C32	omit-u	X	-	-	-	root	51dbaf210e20138ce25c3c650d66f3fdb2d2d88db03002acbfce7d95ebf38ea3
+C32	omit-r	X	-	-	-	root	28b2ea378003674882c48572a09a9257a144ebb5fd64c02282e964e81f461237
+C32	omit-w	X	-	-	-	root	1c6e25b9e398e9070691f3f2ddb04cd7c8dfebe50173c68a5f1cfaaf5e429803
+C32	omit-v	X	-	-	-	root	67aa01aab26b63c3b5a229aeffc297bcd6393ffbf8e0c3bd30686a1f5e77d587
+C32	omit-b	X	-	-	-	root	bef8c5d27687cbedaf00a50108cc9795e27de25ff3f2e3135c6969c89c61e607
+original	C33	old list alone	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C33	base	U	?????	01?110	report.6.1.u=office.prior	evaluate	345c8b557eef7b76a58e33d3d8d30071d3c7040249a8bc38df05862b18d545d2
+C33	reverse	U	?????	01?110	report.6.1.u=office.prior	evaluate	e26cc0320540cf52d14269b1556dc558316a9e3a03cadfd93b40065f09a1d858
+C33	duplicate	U	?????	01?110	report.6.1.u=office.prior	evaluate	2c573394eb09ce6f1f20771c15bb6745a49eeac8b623ccaba4751298766fd72f
+C33	omit-0	U	?????	01??10	report.6.1.u=office.prior	evaluate	31c05e388940d6847e2093c39ca45b15f3b00c91ac54f1b5db48dec62e00fe7c
+C33	omit-1	U	?????	01?110	-	evaluate	378eb6796dd0b9f2bef7e2c1c3af3a770a4e21405f6c84e9cffde7617082d788
+C33	omit-2	U	?????	01?110	report.6.1.u=office.prior	evaluate	efc99f93efbb52ae08a3ae1f9edbcb85373d7b91350c282ac2ab1e70540d0afb
+original	C34	both lists	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C34	base	U	?????	01?110	report.6.1.u=office.prior,report.6.2.u=office.open	evaluate	b397595ff6a58bfa08c2d902688890b1d7402d11ab8b3776e2922d5c29c6836b
+C34	reverse	U	?????	01?110	report.6.1.u=office.prior,report.6.2.u=office.open	evaluate	2cefe82c7708acd7abec6ea8b3d2a78ca69d8aa1dd0493ccfb7c3bb1c637cc00
+C34	duplicate	U	?????	01?110	report.6.1.u=office.prior,report.6.2.u=office.open	evaluate	1b3d6e47d189ca109520c272587c1ed771e16ccdd8dd617febaed40e31a8cbe1
+C34	omit-0	U	?????	01??10	report.6.1.u=office.prior,report.6.2.u=office.open	evaluate	9635eef7141ae5b5f55e913f9c736dd03a4b0b9e3d855cc9f8333c45d4282b0c
+C34	omit-1	U	?????	01?110	report.6.2.u=office.open	evaluate	f6e1752393085b824ba4c17901ba18ed6e4361bb8a03cfa4c4cb17b2f96e0f34
+C34	omit-2	U	?????	01?110	report.6.1.u=office.prior,report.6.2.u=office.open	evaluate	85fbd0313ed0d761c0d41951800002d7a5753637c669abb17ad81f90dfad87d6
+C34	omit-3	U	?????	01?110	report.6.1.u=office.prior	evaluate	345c8b557eef7b76a58e33d3d8d30071d3c7040249a8bc38df05862b18d545d2
+original	C35	replay earlier cut	d1.e1.registered.base.1.1 u=5b39b21283ff4d869fd8444a74a5bb13c4f7f35b885ed0e45e8091e949c736e9 r=936ad8dca87e273df76704c7770cd7bdf41a21ef1f0a57839de85a282b59d884 w=10f3e9c7349d54488fa78ff3e52d769b97413857f0667256ebe369ba33597759 v=6675eb1fc2e6742c525770212715957e30ca92b0d4421dcedbedc21ced7cc8e3 b=be3586cad90a99e28b26ed51dff689026173c227fb24cb4a132c5f8aaf249064	fresh.1 u/1/a1,a2,a3/end r/1/-/end w/1/-/end v/1/-/end b/1/-/end
+C35	base	A	10000	111110	report.6.1.u=office.true	evaluate	44e3160adc1473d2767738ecc0d1ede538ff94181e5b4f6e1bc1fb110b65c508
+C35	reverse	A	10000	111110	report.6.1.u=office.true	evaluate	c11ff546522aecabd20dda656565fef8ec33abd92dbe9b3348ab9427a169b776
+C35	duplicate	A	10000	111110	report.6.1.u=office.true	evaluate	5faab631e8d587a3db59b0363e7c9aa5e8e3f546b53f2e944792b357a10f5378
+C35	omit-0	U	10000	111?10	report.6.1.u=office.true	evaluate	42b0406d727577e6b626a7b6e15bf0187a5379e5173a18e446aed202a4827156
+C35	omit-1	A	10000	111110	-	evaluate	fec45b322c07b71dcd4ecf24dfaf93b5521dd947c7613fc8ee2b2bfa63524c67
+C35	omit-2	A	10000	111110	report.6.1.u=office.true	evaluate	d865851d0a8f25e5d6bf2468076486472f3692c5f1fec3f0469623e5163e77da
+C35	omit-u	U	?0000	011110	report.6.1.u=office.open	evaluate	ef8d92d2be785588764fb9e1736afd1ec2435b8d92aa85c279011c52d3dee007
+C35	omit-r	A	1?000	011110	report.6.1.u=office.open	evaluate	600df585ffd983a8630c50c331f6aaeccc1a1d97147e1e96d49e5c37833728d6
+C35	omit-w	U	10?00	1?1110	report.6.1.u=office.open	evaluate	7ac46af3355656b9739c129be45ff6f48ea04beb54e9cfee9591973aaf81c779
+C35	omit-v	A	100?0	011110	report.6.1.u=office.open	evaluate	29a902b1ebb62244f33b76a278cb8c565df8e8245e2dcae997a88bcecdd882df
+C35	omit-b	U	1000?	11?110	report.6.1.u=office.open	evaluate	0a8c2d69100d238371bd06a30409579c77b5035342092dec9701562335fe16a4
+original	C36	expiry	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=b21b97e2d1f970556bcdd6a943dae9eefd74155946dc9fd4923a3da53e931fc9 v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C36	base	D	10000	111010	report.6.2.u=office.true	evaluate	f3022a9d4feb0521681a7c20e44aabec383aed9c69213df1a6554d9c92d2db2b
+C36	reverse	D	10000	111010	report.6.2.u=office.true	evaluate	3f4d8229d22a1fdf4fa73bbeac5fcca4a784a521739729366b98493bcb204e5b
+C36	duplicate	D	10000	111010	report.6.2.u=office.true	evaluate	c3ef00f8f0c9dcedfd0336f04e75990f95ad31ecb7b88fd554ac661f588c1f42
+C36	omit-0	U	10000	111?10	report.6.2.u=office.true	evaluate	cd3a41d93cd98daf092d646d7a3e9a1665fc02527d364d00013b2070c95ac924
+C36	omit-1	D	10000	111010	-	evaluate	e50a15b76611828fed5df2dd4c8a794975569de1987a764c23345fd744a9b02a
+C36	omit-2	D	10000	111010	report.6.2.u=office.true	evaluate	887c47555184d4c2e0fce61d52b0838603688f3c5d8c12c04cfcc29c799d76d1
+C36	omit-u	D	?0000	011010	report.6.2.u=office.open	evaluate	0339714369799a02d47a477c134cbe11b95c2a8adf3598a659e065b24d7eb8b5
+C36	omit-r	D	1?000	011010	report.6.2.u=office.open	evaluate	4cf7bcd40ef2d273dae21faf3e312a3a37ba0899558a5c50ef81b6f855a16ec0
+C36	omit-w	D	10?00	1?1010	report.6.2.u=office.open	evaluate	b9e6e69a22d8cabf56e18eb1c766ff3976eba184b3413628a33878a20cd91609
+C36	omit-v	D	100?0	011010	report.6.2.u=office.open	evaluate	0487899ad09a48514d624f5f656f46e7d2d289d03ce0c9133c72491637cf04e9
+C36	omit-b	D	1000?	11?010	report.6.2.u=office.open	evaluate	2df72cf352da611a7bfc083d8973d958f1906ab289e7fecd54248ffba9c7d3e0
+original	C37	decisive dispute	d1.e1.final.base.2.1 u=2e1ce89c7abadf44e8e54fc74b71042ad49917ac5624866bf946cac7ca844e5c r=9c288c2b1d9b6c8366b56658956906acdbe9a79c2a2c1a86252a5e3f1595825b w=be4ddc01aa14a74bfcef10aa6069e634c66cd028d50b8d893d38a656cd97b621 v=d83ec92dcba005512e7998386fe71ecb80fded3363470916951b44d3c7e7bb99 b=f42f6c81d15cd82956ae7c6f890f13586acca379fb325f51075a5162ab3786d3	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+C37	base	I	101?0	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	697c17ff7a953ff20a6390092f9a192a2dd0e8fb9cb274b47df9e6af2ab38baa
+C37	reverse	I	101?0	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	5ac1f21f70d2248d7ddc571672c8f53148a085f0108b75a5ced7f6ecbe54f73e
+C37	duplicate	I	101?0	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	29bb181660b79298ca3aa6b445c255e05fcde236a835ce3243518b4753a5738c
+C37	omit-0	I	101?0	!11?10	report.6.2.in=office.in,report.7.2.out=office.out	conflict	d2abaa9057a45d50a13098d58c32e5c7e02aab2a98d2da473258a92e137d31eb
+C37	omit-1	D	101?0	111110	report.7.2.out=office.out	evaluate	dfe23cb756206416d9a782f48df58707281930347511b2f6596be834206bee00
+C37	omit-2	A	101?0	111110	report.6.2.in=office.in	evaluate	1d56c69d8f2bd04e586851439c822085e063e294a7b307c4cf513955dcaaa333
+C37	omit-3	D	101?0	111110	report.6.2.in=office.in,report.7.2.out=office.out	evaluate	aff847a33f34d43c71aabe815d96a8850bd8c2101871d18c0fd6cc86cf766567
+C37	omit-u	U	?01?0	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	9396747014c368415ad4cf93f0c18a537d54fc784153f61d9f8a6a1bcbfe5fd5
+C37	omit-r	I	1?1?0	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	ce6545c29a970f12103dddafebd01873152d0d66191b2017176d5b1b6e7593e3
+C37	omit-w	I	10??0	!?1110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	106714416abf12f15f4d54562f6447d174dcf6f60dd170d6565762eba8ccb28d
+C37	omit-b	I	101??	!1?110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	e7e55ed8329a6600d8d7cd2baf6054f6dd1312d270dd10588cdcff02e5e4ebb8
+original	C38	independent U	d1.e1.final.base.2.1 u=2e1ce89c7abadf44e8e54fc74b71042ad49917ac5624866bf946cac7ca844e5c r=9c288c2b1d9b6c8366b56658956906acdbe9a79c2a2c1a86252a5e3f1595825b w=29f01be71d641ae689df3abc153bd4fc83f9519c45cbae3f7b65002b1445cc06 v=d83ec92dcba005512e7998386fe71ecb80fded3363470916951b44d3c7e7bb99 b=f42f6c81d15cd82956ae7c6f890f13586acca379fb325f51075a5162ab3786d3	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+C38	base	A	100?0	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	9f6d8184beff8492e084ca4af166c73271836ea6a6c7e654b2ecc7e6415e5e7f
+C38	reverse	A	100?0	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	90ff737b8e91ac8225876afb1f294621af640b44ad221b3fdd8d5d003785218a
+C38	duplicate	A	100?0	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	13a3d3c842a02ff6458dfff7416271547450b9a34ae8525820eea28597dd0c2a
+C38	omit-0	U	100?0	!11?10	report.6.2.in=office.in,report.7.2.out=office.out	conflict	69b9de0ccde29d1742e683f7b58034ba049f83ba769064c08e2d58a45009608b
+C38	omit-1	A	100?0	111110	report.7.2.out=office.out	evaluate	601b0c51e7553bb7989256d02350bbf26316f02100864d4ec52e872fe94a00dd
+C38	omit-2	A	100?0	111110	report.6.2.in=office.in	evaluate	6c2dd42688dbda0b3e2cf67bc4bef4449c477345c6e067f7b90eb052102bb26e
+C38	omit-3	A	100?0	111110	report.6.2.in=office.in,report.7.2.out=office.out	evaluate	5c47201c7dc7fdd5f7bce8e847a49d0abd16727a7c3f38d4b6a1162a729ce29f
+C38	omit-u	U	?00?0	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	ee36021ff3415c9cd815aa07395457456ccdfeeb059b5e84903c50b36edfc4f9
+C38	omit-r	A	1?0?0	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	31bc53057997da53ac8b157ab1c3f084e1faace54ab8ed5ea34bad45b038470f
+C38	omit-w	I	10??0	!?1110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	106714416abf12f15f4d54562f6447d174dcf6f60dd170d6565762eba8ccb28d
+C38	omit-b	U	100??	!1?110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	d94b17228584e06ab16355861c17d732e540831ecfdd41cf63f563978afcc61f
+original	C39	undisputed veto	d1.e1.final.base.2.1 u=2e1ce89c7abadf44e8e54fc74b71042ad49917ac5624866bf946cac7ca844e5c r=9c288c2b1d9b6c8366b56658956906acdbe9a79c2a2c1a86252a5e3f1595825b w=29f01be71d641ae689df3abc153bd4fc83f9519c45cbae3f7b65002b1445cc06 v=d83ec92dcba005512e7998386fe71ecb80fded3363470916951b44d3c7e7bb99 b=21342bd28f0ad853bf0e0a40aec670f5aa5476121d11308901c5682a7f711bb3	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/a4,a5/end b/1/-/2/k8/end
+C39	base	D	100?1	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	dff36f3370d9e3eb153edabee07902f4126b87af7c3ad627bc23531801d264f1
+C39	reverse	D	100?1	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	a606a594fd2432eec289548eb135e85de3e5937681a4a9754e0ce0c415f0b107
+C39	duplicate	D	100?1	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	aadf88bd909eeec14cf1c6a07ad14a57fa8826d05ac122469884d477439f01fd
+C39	omit-0	D	100?1	!11?10	report.6.2.in=office.in,report.7.2.out=office.out	conflict	3eb6a4605415c5c2a36c01d37fb79c85e103360337946ec093668ebbc844f46b
+C39	omit-1	D	100?1	111110	report.7.2.out=office.out	evaluate	7ccfb813a7d73f30ecb81bbf7c8684c5fbd027158f2cc292ad3a78f3c8cbb62c
+C39	omit-2	D	100?1	111110	report.6.2.in=office.in	evaluate	35eb0da3ed6cd8645327cc6a424c0b3b1563a05ddd171c088270da1df1ae38d4
+C39	omit-3	D	100?1	111110	report.6.2.in=office.in,report.7.2.out=office.out	evaluate	c22af8980ed505994e9268a846842ea133b0b0416974903aa67aefa7ed4f7236
+C39	omit-u	D	?00?1	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	0a722e69e330c54eb8108c1fa4fcba3e60ec3016a1ba38ffb04ed4b0b8d6a040
+C39	omit-r	D	1?0?1	!11110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	0d6222452db0375f1651145b96a0c42aa0fd8530e481ce235996707c853642ca
+C39	omit-w	D	10??1	!?1110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	582f8b80b4d919a09278e61ac1e0b5f741012840d7cc959017492fce1333d8de
+C39	omit-b	U	100??	!1?110	report.6.2.in=office.in,report.7.2.out=office.out	conflict	d94b17228584e06ab16355861c17d732e540831ecfdd41cf63f563978afcc61f
+original	C40	other subject	d1.e1.final.base.2.1 u=2e1ce89c7abadf44e8e54fc74b71042ad49917ac5624866bf946cac7ca844e5c r=9c288c2b1d9b6c8366b56658956906acdbe9a79c2a2c1a86252a5e3f1595825b w=be4ddc01aa14a74bfcef10aa6069e634c66cd028d50b8d893d38a656cd97b621 v=d83ec92dcba005512e7998386fe71ecb80fded3363470916951b44d3c7e7bb99 b=f42f6c81d15cd82956ae7c6f890f13586acca379fb325f51075a5162ab3786d3	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/a4,a5/end b/1/-/2/-/end
+C40	base	A	101?0	111110	report.6.2.in=office.in,report.7.2.other=office.other	evaluate	0513c2816613fda764500c36e4c7f25a961734bf1bce4bd63f0cbea0e5ce5f58
+C40	reverse	A	101?0	111110	report.6.2.in=office.in,report.7.2.other=office.other	evaluate	07f1247216782632d0903952e0845023f91b5681926148aba69cb2d12dacc341
+C40	duplicate	A	101?0	111110	report.6.2.in=office.in,report.7.2.other=office.other	evaluate	27441f5a1638043383ce68ab5eb2fae179b2bbf44835d829fc0ecfe1cb6b91ed
+C40	omit-0	U	101?0	111?10	report.6.2.in=office.in,report.7.2.other=office.other	evaluate	e59d5c45c07e000d870535c247473d6a48805501e73bd153925115be360bd749
+C40	omit-1	U	101?0	011110	report.7.2.other=office.other	evaluate	30d31a161d37924cbac78af22e8b3ec4e8edda0c366e0fba1cbf853365c7c97a
+C40	omit-2	A	101?0	111110	report.6.2.in=office.in	evaluate	1d56c69d8f2bd04e586851439c822085e063e294a7b307c4cf513955dcaaa333
+C40	omit-3	U	101?0	011110	report.6.2.in=office.in,report.7.2.other=office.other	evaluate	ff3f2088bcaaa7b3e8dfc608d964f012a9f122a74661bdfdca0df597304eb725
+C40	omit-u	U	?01?0	011110	report.6.2.in=office.in,report.7.2.other=office.other	evaluate	1d0f21b33acfdd16a097f00e07c2188c632a20346256d1960fa2cd4fb787f247
+C40	omit-r	A	1?1?0	011110	report.6.2.in=office.in,report.7.2.other=office.other	evaluate	b8fb0a1506d9c7d492ea681aad07c48069115daf5a127d7285bca09e512dbfb7
+C40	omit-w	A	10??0	1?1110	report.6.2.in=office.in,report.7.2.other=office.other	evaluate	1ac592e29256de3f33cb5c2c73f4583f664a51ba3d365abda1929d3cbaa07329
+C40	omit-b	U	101??	11?110	report.6.2.in=office.in,report.7.2.other=office.other	evaluate	1f57e9b9e605c77f5c3bc0f02970408e3c55f56b125b0f414bf201fe9cd4ed1c
+original	C41	wrong application subject	d1.e1.registered.apply.2.1 u=d06fc6c07db401f529c9202dc2ab7b90eca7c4c7278211583a658d0065a71c85 r=eeb450167cf207b24a688f84cefa58f963c6f43c25ee15cc58f5ebf3eab3a852 w=2a6fc90680eb44b436862ba77a3ed11f3bc13837c60603212648579cdbf91114 v=8738c2c5cd24578575f2d883d495d39c769926c4546380240f3b6ddf77744e6d b=8f0cb6a891c5c01f0558581598412887838775050bee7a87f9ef482987760016	fresh.2 u/1/a6/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C41	base	U	J0000	1111?0	-	evaluate	b8eece0a1d8b768151fa63e91e079d3ea570a5e73895281aa82769b233cfa90e
+C41	reverse	U	J0000	1111?0	-	evaluate	f80d74b2972ff1ec79e369821386ebe5693879a8efec0ebefe1e6c7d4b20efa8
+C41	duplicate	U	J0000	1111?0	-	evaluate	c00ebdce003303faa38ae4b8245a3a57c52b241312e4f276c221ee6e92ef8066
+C41	omit-0	U	J0000	111??0	-	evaluate	b446c31dd222ec19643668000384987231bad3153739cfd8a9a704ffbd6d356c
+C41	omit-1	U	J0000	1111?0	-	evaluate	a4870691c069d85344b6fef254a0108ce2930103614d6b8a3b11f17f416d7610
+C41	omit-u	U	?0000	0111?0	-	evaluate	454b338baeb9987f836e3e0e62aa1b406e91cabd8a26ad38bdd696c8a09a9a74
+C41	omit-r	U	J?000	0111?0	-	evaluate	50a899782dee0c77d207882f279903626991139e2ddc54a7bbd3b6cd9682ed06
+C41	omit-w	U	J0?00	1111?0	-	evaluate	87c715a5ce043da6e9c09a8e2e0e9f49da3d3f0f8192be61e5177e8bab3f51ad
+C41	omit-v	U	J00?0	0111?0	-	evaluate	84f4b70f3d667596a0e45e237585018e6505a52809f4ebd8e4f84f084a1f81af
+C41	omit-b	U	J000?	11?1?0	-	evaluate	679c6188ba4c09885df9e7938020d92d063e1eb8c4ed80a3b216d964c11ea780
+original	C42	matching application subject	d1.e1.registered.apply.2.1 u=d06fc6c07db401f529c9202dc2ab7b90eca7c4c7278211583a658d0065a71c85 r=eeb450167cf207b24a688f84cefa58f963c6f43c25ee15cc58f5ebf3eab3a852 w=2a6fc90680eb44b436862ba77a3ed11f3bc13837c60603212648579cdbf91114 v=8738c2c5cd24578575f2d883d495d39c769926c4546380240f3b6ddf77744e6d b=8f0cb6a891c5c01f0558581598412887838775050bee7a87f9ef482987760016	fresh.2 u/1/a6/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C42	base	A	J0000	111110	-	evaluate	550c82fa0cee1c014603d7dbaa14e6a54d4e90bdb0c7839a92a369c2b9969352
+C42	reverse	A	J0000	111110	-	evaluate	51aa629a7d6ee083dd08069ccf317f5c212c382703fc497071f014840718f134
+C42	duplicate	A	J0000	111110	-	evaluate	8187fc48f5b088754a093a12209737bed9d03b9057daa7fc3d14b87d263d548c
+C42	omit-0	U	J0000	111?10	-	evaluate	39ed5590b7ff754d2be354f503756d94b31b6e17787f9710dcd3aea9e2dce50e
+C42	omit-1	U	J0000	1111?0	-	evaluate	a4870691c069d85344b6fef254a0108ce2930103614d6b8a3b11f17f416d7610
+C42	omit-u	U	?0000	011110	-	evaluate	06943a2a4abfaef4d0b5bce102b10ae617796ce09fc6927d7e4cbffafd45eefe
+C42	omit-r	A	J?000	011110	-	evaluate	cb62bc54c25a3276c5c9a3d3cab8f9be5d2f34d1de01ce07ec0a776e4b6bc99d
+C42	omit-w	A	J0?00	111110	-	evaluate	bd45c221d40f5814126e0a027de814a0d24a8ef438a2d60413a42e16cda95e89
+C42	omit-v	A	J00?0	011110	-	evaluate	7feb699f045043c42b4fa3aaedbdf2ace8fe6f84d3b8466d9f72da672c834aeb
+C42	omit-b	U	J000?	11?110	-	evaluate	a7a2a05156a7d0e77a1c0e10c28fcf5e921a4ece775268493825a1212769e6da
+original	C43	opposed acceptance	d1.e1.registered.apply.2.1 u=d06fc6c07db401f529c9202dc2ab7b90eca7c4c7278211583a658d0065a71c85 r=eeb450167cf207b24a688f84cefa58f963c6f43c25ee15cc58f5ebf3eab3a852 w=2a6fc90680eb44b436862ba77a3ed11f3bc13837c60603212648579cdbf91114 v=8738c2c5cd24578575f2d883d495d39c769926c4546380240f3b6ddf77744e6d b=8f0cb6a891c5c01f0558581598412887838775050bee7a87f9ef482987760016	fresh.2 u/1/a6/2/-/end r/1/-/2/-/end w/1/-/2/-/end v/1/-/2/-/end b/1/-/2/-/end
+C43	base	I	J0000	1111!0	-	evaluate	8f3cc11987e091bc623d58493bad86553d2e3bbd85109455de7820c5c88eac17
+C43	reverse	I	J0000	1111!0	-	evaluate	17f798150fe0607ce065d7b64c82d79d5290fb82430d294f514300fdfc73367d
+C43	duplicate	I	J0000	1111!0	-	evaluate	63af60ada97cdc87387f5e5f61d7d8127f22651b499f794018d3a09218c96770
+C43	omit-0	I	J0000	111?!0	-	evaluate	0ec11b6810e81e1aef3811f2b5d9d8827ff021fa0b5ddf60210012224890d537
+C43	omit-1	D	J0000	111100	-	evaluate	ccb36e0fd29d4e6b92b7cb0c8ef1cdd20a38c20759a4e2800e4b6182349ba8bd
+C43	omit-2	A	J0000	111110	-	evaluate	550c82fa0cee1c014603d7dbaa14e6a54d4e90bdb0c7839a92a369c2b9969352
+C43	omit-u	I	?0000	0111!0	-	evaluate	77a8cbd272fb133100f661ea8ffaa1adeb31966d42e6df21ba1dd2b4d6efe4f0
+C43	omit-r	I	J?000	0111!0	-	evaluate	dc73282b9c5a5074aa274c2dfd9f732f094e761ea85e12ab0b837fb75978f38b
+C43	omit-w	I	J0?00	1111!0	-	evaluate	a87c4308fd2eb686949091ec7f0d05288da1acacbff3dda57466c4e25dee55fc
+C43	omit-v	I	J00?0	0111!0	-	evaluate	e72890713b33f9822605c725b2b088a181c80b83ad5f1926b81257ef0e1990e4
+C43	omit-b	I	J000?	11?1!0	-	evaluate	54d8448877d706955e03420b61e501b267be467e8b048056f19624fa9c7cc509
+original	C44	retained admission	d1.e1.retain.base.2.1 u=faec3f15fba1bf1f179dfe74ec235ba79e1785755d5073ea1492938b7fc4d001 r=12ea7c96c4529944b9361195dce0332accdf614848ef159c447fdc759e603945 w=229890c755d96d1a11dbd0202aefe3c93685e52e268ce859f5d2ba208faf6f1a v=8867ff07af946082462aaeb5a6d22a8e664c10e2fba44b01d040acc768b33d18 b=705cc8f2a71f686466d9ba73f8dc1010275789e934a4397c1003e58154e32a7d	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+C44	base	A	10100	111111	-	evaluate	f46b2644412207d20685aab862d4139886a704107e1aa5f5ee9eae485d7bbd0e
+C44	reverse	A	10100	111111	-	evaluate	e6b2950800fdedaae52814583186e9cac8b5a9b8ca6413c8e8e2a5723c8b00e2
+C44	duplicate	A	10100	111111	-	evaluate	04963af072173db34fb0d2939dca05fe14aaac93cfa57b6a22889bb4571e65ce
+C44	omit-0	A	10100	111?11	-	evaluate	099b798159839128a36fda2fd3cb42a29020ca8adda914a9187f8a5376a4cce1
+C44	omit-1	U	10100	111110	-	evaluate	b69ec30b6c763a2bdcab99b59a5b7ac02eab8831d6b9f226bee912d1b4729dda
+C44	omit-u	A	?0100	011111	-	evaluate	0c369464253f8fee96457baf39870194060faaf51b07bd85adb90cb262a3df49
+C44	omit-r	A	1?100	011111	-	evaluate	33474f9655158c4a377805c550467ee8cb68743200f78f0bd60846675a3dccd2
+C44	omit-w	A	10?00	1?1111	-	evaluate	ad4b007c35f5e629bcb18c6c5768607b55560f08a7fc8619c4dc6a51fa6314e5
+C44	omit-v	A	101?0	011111	-	evaluate	d96d8dec3135ab71b789435c85e7adfc3c17649c3904a4d4077e7064dff21c6e
+C44	omit-b	A	1010?	11?111	-	evaluate	9e54a5c22e6bafea21f3e143491c05a35d92702bd0394526240af7d9b748cf14
+original	C45	mandatory recheck	d1.e1.recheck.base.2.1 u=b7414692fd8530b2d8bddfa539b028bdc83b423c1c18043596e3529cad706bff r=b70bb48f6c2b93e2a84fc088d87e2890aaf3a2975b435bef198cff506230c0ee w=9a1e1bd7a884f9f1be72c60e983648824af323d93a53c940827e7ae324e74e63 v=a0982a11514bd63a1fd6ebe4d8915cdbaac23fa480bfeae17dc9c802e0ab3c16 b=4e41bdb9f125fdf7d95befbc2e19dd7f3a21109dbc9b2bbba609ee286ae399d6	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+C45	base	D	10100	111111	-	evaluate	b0db4988da0b32982f575560570e40fa787ff89ffd84da32938a56fd68b7e736
+C45	reverse	D	10100	111111	-	evaluate	a9cf8df19ab9ccaeea1b288a455dbef8776df7726e36556468b8d2828bb5827d
+C45	duplicate	D	10100	111111	-	evaluate	33925ce73a66d6a60688a6f210fad726f35d0e916a88427cb6f52081e28c0346
+C45	omit-0	D	10100	111?11	-	evaluate	3e1f2703eb054525c48f1a3d987ce833432dbe82736f297d0d8a83b0413d5512
+C45	omit-1	D	10100	111110	-	evaluate	5fdfcb3f84d077984dff2b7bc771b5c16db69c7decfc9fdc705f4e7d944c31e9
+C45	omit-u	U	?0100	011111	-	evaluate	7833385658a6a2a642d162a7db69876fc5a2eacc9f1c42b4fa4e35484a29655d
+C45	omit-r	U	1?100	011111	-	evaluate	e1be2b338632b1eabdc881297690ac85bda94ca894de3e31590eeb84ea0b9dcc
+C45	omit-w	U	10?00	1?1111	-	evaluate	c3935c5769f579cce2d55301c0508c558b7029efe05abcf2ee4ddabf1e5211f2
+C45	omit-v	U	101?0	011111	-	evaluate	124947ab26f6fa54c28bbaba906577092cf3cbf0c61ee21d1981356f3fc9068e
+C45	omit-b	D	1010?	11?111	-	evaluate	faf3f9fc9bdd1bb19157d9224ab1f13b5da5e7437858a6d48b6177c353a0afb0
+original	C46	producer discarded proposal a4,a5 before registration	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+C46	base	D	10100	111110	report.6.2.uw=office.true	evaluate	d07a26e550ad2d376788f3862078025fd4896f475ad6fbec769a29703421beaa
+C46	reverse	D	10100	111110	report.6.2.uw=office.true	evaluate	55c7065038adfecdd5e336d5fc37be13e527ba8ed51f10907f1e6f1be6e24618
+C46	duplicate	D	10100	111110	report.6.2.uw=office.true	evaluate	803e4fb56d15e5fa818c662340c2d591a22295c2cdd510b0b408c1e84d1be513
+C46	omit-0	D	10100	111?10	report.6.2.uw=office.true	evaluate	355492701a3e6da4ca4a56ec40bfa9baf168080a61a2fdbb4733259c75b44788
+C46	omit-1	D	10100	111110	-	evaluate	e53a785d7166b435ab25963c027e9d3935a24d6335d6b1bd41d4e7dd93e4a6ea
+C46	omit-2	D	10100	111110	report.6.2.uw=office.true	evaluate	c95b26f872f0fe97e0718f941d4baf5fe19922cc89e5b5971010aec68ce95060
+C46	omit-3	D	10100	111110	report.6.2.uw=office.true	evaluate	dd0f0197caa1873e194fc277813893e8708876d5fde97b4db20f921d1b284c3e
+C46	omit-u	U	?0100	011110	report.6.2.uw=office.open	evaluate	0570b59c098f3c40c53f763fbce48b74663487c26f7a9d6c7068215fc01c8cf0
+C46	omit-r	U	1?100	011110	report.6.2.uw=office.open	evaluate	49348a6cc6c3a836c7d0d8d1e08d536282b1f74f849d2ba37578e5400edf39a5
+C46	omit-w	U	10?00	1?1110	report.6.2.uw=office.open	evaluate	f3bab6b0387ec30cee0b669a240476e24a25031eb9d92a10e6f5aee5071c67e2
+C46	omit-v	U	101?0	011110	report.6.2.uw=office.open	evaluate	67b18cdc728c71e1bacf511afbda8972e4715fd6e183ff5b04da546955d7797f
+C46	omit-b	D	1010?	11?110	report.6.2.uw=office.open	evaluate	63ae88e43f1c68faebe76f1604a7ba90bad64c24d21b7d7b2953eb5ab9615a7e
+original	C47	V never attempted	d1.e1.registered.base.2.1 u=1aee37a5de07732f1245aa19f3f8d52c79c082decf85bea4f19a191cf8bcef17 r=3047b17fd565eb6c9fc8bd3ba780f86f8a7e3f684c2d10ebcbdcd19eee5ffb42 w=3a400a3fb6d416cb1b82ea934edb01fe9609ead44c63cf08e40a881d76e170ee v=92b8a2a014be9d8a0628b377a03b6802206b673058531c8b87a303ab2e3040d0 b=6acf82044a7996c5d94e8920f9a527f157e08de504697cefbac54fda10587859	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+C47	base	D	10100	111110	report.6.2.uw=office.true	evaluate	d07a26e550ad2d376788f3862078025fd4896f475ad6fbec769a29703421beaa
+C47	reverse	D	10100	111110	report.6.2.uw=office.true	evaluate	55c7065038adfecdd5e336d5fc37be13e527ba8ed51f10907f1e6f1be6e24618
+C47	duplicate	D	10100	111110	report.6.2.uw=office.true	evaluate	803e4fb56d15e5fa818c662340c2d591a22295c2cdd510b0b408c1e84d1be513
+C47	omit-0	D	10100	111?10	report.6.2.uw=office.true	evaluate	355492701a3e6da4ca4a56ec40bfa9baf168080a61a2fdbb4733259c75b44788
+C47	omit-1	D	10100	111110	-	evaluate	e53a785d7166b435ab25963c027e9d3935a24d6335d6b1bd41d4e7dd93e4a6ea
+C47	omit-2	D	10100	111110	report.6.2.uw=office.true	evaluate	c95b26f872f0fe97e0718f941d4baf5fe19922cc89e5b5971010aec68ce95060
+C47	omit-3	D	10100	111110	report.6.2.uw=office.true	evaluate	dd0f0197caa1873e194fc277813893e8708876d5fde97b4db20f921d1b284c3e
+C47	omit-u	U	?0100	011110	report.6.2.uw=office.open	evaluate	0570b59c098f3c40c53f763fbce48b74663487c26f7a9d6c7068215fc01c8cf0
+C47	omit-r	U	1?100	011110	report.6.2.uw=office.open	evaluate	49348a6cc6c3a836c7d0d8d1e08d536282b1f74f849d2ba37578e5400edf39a5
+C47	omit-w	U	10?00	1?1110	report.6.2.uw=office.open	evaluate	f3bab6b0387ec30cee0b669a240476e24a25031eb9d92a10e6f5aee5071c67e2
+C47	omit-v	U	101?0	011110	report.6.2.uw=office.open	evaluate	67b18cdc728c71e1bacf511afbda8972e4715fd6e183ff5b04da546955d7797f
+C47	omit-b	D	1010?	11?110	report.6.2.uw=office.open	evaluate	63ae88e43f1c68faebe76f1604a7ba90bad64c24d21b7d7b2953eb5ab9615a7e
+original	C48	outside V can take effect	d1.e1.external.base.2.1 u=2c1fb07438688199b203d6974f4a1c1e4a3b1701148ea02025cc23a8ca70d666 r=f6a9ded5c8c5e56d1631a78b67a2bfd582f88f7e816a070ce52b8d8973e7ad8c w=0b4997c26c562c3b6fef1fa01028b9dfc7f408c3e507b20ea257d3427a9770e6 v=81dedd47fe0ffd094fb730e7a53b99308867ce3975d1c586239ec0c2b9871775 b=0c09249b057e250e8e87c0d1b4e1c014d64d719942eff9a3168135df0ee77147	fresh.2 u/1/a1,a2,a3/2/-/end r/1/-/2/-/end w/1/-/2/x7/end v/1/-/2/-/end b/1/-/2/-/end
+C48	base	U	10100	011110	report.6.2.uw=office.true	evaluate	43380fbccb808d0b3a19ce66d4910d0338652b1c935d4f1a9026754c87c0d1e4
+C48	reverse	U	10100	011110	report.6.2.uw=office.true	evaluate	a989e931a090b60577607107f8631ff4e94c93b6c74c77f6b95515a223b2b891
+C48	duplicate	U	10100	011110	report.6.2.uw=office.true	evaluate	d6172df8ad1bc15cffbeffdcf7099d9f5a355294cc63ded5cffd5f1a269a2b4c
+C48	omit-0	U	10100	011?10	report.6.2.uw=office.true	evaluate	459641d8f31603f9917356759cfcf8a00aaa5d5f74b6fda787059edbf0558997
+C48	omit-1	U	10100	011110	-	evaluate	1d77ffc8365466a08a78e4150e00b438c12f98f060b7345bf5c32e3e95a1b172
+C48	omit-2	U	10100	011110	report.6.2.uw=office.true	evaluate	95c03406a7c16f3634507d9db084f5272cb78072474979535466b73e721b069e
+C48	omit-3	U	10100	011110	report.6.2.uw=office.true	evaluate	cd8f3d3fb09b23d3d9824376d4670f62c4dc956cd15ce5dbe06fc0877a78e5f2
+C48	omit-u	U	?0100	011110	report.6.2.uw=office.open	evaluate	1cf0b1012cf40d684665158c0777fd7832c6dffdde9a22559f8c7fa5fb263b38
+C48	omit-r	U	1?100	011110	report.6.2.uw=office.open	evaluate	53eb6e5cddca6261cb6a991f08e58251af975b50ba4a95293c21db36f9fc4178
+C48	omit-w	U	10?00	0?1110	report.6.2.uw=office.open	evaluate	ac475eaffa09ede0adb7bc6ee04fe3083c99349418eab4a89991555137e82d2e
+C48	omit-v	U	101?0	011110	report.6.2.uw=office.open	evaluate	ba9ea43df2560cdd7ce4562648e0b4bba57391e2d9b4b2192b242276d513a6c6
+C48	omit-b	U	1010?	01?110	report.6.2.uw=office.open	evaluate	2d673187e9fe348cc2d507d41f777f92e82a37c4f2a6061c3f57fee3062bc5a2
+witness	00?	000	001
+witness	01?	010	011
+witness	0??	000	001
+witness	11?	110	111
+witness	1?0	110	100
+witness	1??	110	100
+witness	?00	000	100
+witness	?0?	000	001
+witness	?1?	010	011
+witness	??0	000	100
+witness	???	000	001
+reveal	00?	000
+reveal	00?	001
+reveal	01?	010
+reveal	01?	011
+reveal	0?0	000
+reveal	0?0	010
+reveal	0?1	001
+reveal	0?1	011
+reveal	0??	00?
+reveal	0??	01?
+reveal	0??	0?0
+reveal	0??	0?1
+reveal	10?	100
+reveal	10?	101
+reveal	11?	110
+reveal	11?	111
+reveal	1?0	100
+reveal	1?0	110
+reveal	1?1	101
+reveal	1?1	111
+reveal	1??	10?
+reveal	1??	11?
+reveal	1??	1?0
+reveal	1??	1?1
+reveal	?00	000
+reveal	?00	100
+reveal	?01	001
+reveal	?01	101
+reveal	?0?	00?
+reveal	?0?	10?
+reveal	?0?	?00
+reveal	?0?	?01
+reveal	?10	010
+reveal	?10	110
+reveal	?11	011
+reveal	?11	111
+reveal	?1?	01?
+reveal	?1?	11?
+reveal	?1?	?10
+reveal	?1?	?11
+reveal	??0	0?0
+reveal	??0	1?0
+reveal	??0	?00
+reveal	??0	?10
+reveal	??1	0?1
+reveal	??1	1?1
+reveal	??1	?01
+reveal	??1	?11
+reveal	???	0??
+reveal	???	1??
+reveal	???	?0?
+reveal	???	?1?
+reveal	???	??0
+reveal	???	??1

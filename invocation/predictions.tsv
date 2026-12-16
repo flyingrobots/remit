@@ -1,0 +1,14 @@
+delivery	notice	flat	attributed	check
+original	reported	reportsOnly	supports	Authorized
+projected	reported	reportsOnly	supports	reference-redacted
+restricted	withheld	-	-	-
+missing-packet	reported	reportsOnly	supports	packet-missing
+altered-packet	reported	reportsOnly	supports	untrusted-material
+altered-registry	reported	reportsOnly	supports	untrusted-material
+other-cut	reported	reportsOnly	supports	wrong-case
+other-receipt	reported	reportsOnly	supports	wrong-bytes
+wrong-run	unresolved	-	-	run_not_found
+wrong-sequence	unresolved	-	-	seq_not_found
+truncated	unresolved	-	-	incomplete
+edited-reference	unresolved	-	-	unbound-run
+after-repeat	reported	reportsOnly	supports	Authorized

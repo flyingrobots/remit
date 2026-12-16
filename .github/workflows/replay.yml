@@ -28,10 +28,12 @@ jobs:
         run: python3 -BS -m unittest discover -s fixtures -p test_stage.py
       - name: Keep the portable build in the fixture workspace
         env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/explicit-target
           CARGO_BUILD_TARGET_DIR: ${{ runner.temp }}/outside-target
           CARGO_BUILD_BUILD_DIR: ${{ runner.temp }}/outside-build
         run: |
           make -C fixtures native SUITE=portable PYTHON=python3
+          test ! -e "$CARGO_TARGET_DIR"
           test ! -e "$CARGO_BUILD_TARGET_DIR"
           test ! -e "$CARGO_BUILD_BUILD_DIR"
       - run: make -C fixtures native SUITE=oracle PYTHON=python3

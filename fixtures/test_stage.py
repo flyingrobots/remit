@@ -2,13 +2,14 @@
 
 import os
 import select
+import signal
 import subprocess
 import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from stage import checked
+from stage import ROOT, checked
 
 # Hold the pipe open until the group dies. A separate handshake proves the
 # descendant started before its parent exits, without relying on a sleep.
@@ -25,13 +26,13 @@ if with_pipe.stdout.readline() != b"ready\\n":
     sys.exit(21)
 if sys.argv[2] == "timeout":
     time.sleep(10)
-sys.exit(19)
+sys.exit(0 if sys.argv[2] == "success" else 19)
 """
 
 
 class Cleanup(unittest.TestCase):
     def test_descendant_stops(self) -> None:
-        for mode in ("failure", "timeout"):
+        for mode in ("failure", "timeout", "success"):
             with self.subTest(mode=mode), TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 fifo = root / "alive"
@@ -43,6 +44,8 @@ class Cleanup(unittest.TestCase):
                     if mode == "timeout":
                         with self.assertRaises(subprocess.TimeoutExpired):
                             checked(args, root, 2)
+                    elif mode == "success":
+                        checked(args, root, 5)
                     else:
                         with self.assertRaises(
                             subprocess.CalledProcessError
@@ -53,6 +56,32 @@ class Cleanup(unittest.TestCase):
                         select.select([reader], [], [], 2)[0], "child still running"
                     )
                     self.assertEqual(reader.read(), b"")
+
+    def test_interrupt_during_container_launch(self) -> None:
+        # Exercise the CLI boundary without starting a container. The stand-in
+        # interrupts its own staging parent, then reports a missing container.
+        with TemporaryDirectory() as tmp:
+            docker = Path(tmp) / "docker"
+            docker.write_text(
+                "#!/usr/bin/env python3\n"
+                "import os, signal, sys\n"
+                "if sys.argv[1] == 'rm': sys.exit(7)\n"
+                "os.kill(os.getppid(), signal.SIGINT)\n",
+                encoding="ascii",
+            )
+            docker.chmod(0o700)
+            result = subprocess.run(
+                [sys.executable, "-IB", "fixtures/stage.py", "docker", "oracle"],
+                env={**os.environ, "PATH": tmp + os.pathsep + os.environ["PATH"]},
+                cwd=ROOT,
+                start_new_session=True,
+                capture_output=True,
+                check=False,
+                timeout=60,
+            )
+            self.assertIn(b"KeyboardInterrupt", result.stderr)
+            self.assertIn(b"Container cleanup failed", result.stderr)
+            self.assertEqual(result.returncode, -signal.SIGINT)
 
     def test_exited_group_preserves_status(self) -> None:
         with TemporaryDirectory() as tmp:

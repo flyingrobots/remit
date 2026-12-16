@@ -42,4 +42,4 @@ The [diagnostic tests](../../../tools/messages/test_diagnostics.py) run the gene
 
 The tests check exit status and repository-relative paths for a missing schema, stale Rust binding, extra schema, unreadable schema, missing declaration and failed write. They compare file contents before and after each check. The regeneration test compares every output with the committed bytes.
 
-Planned. Remove the entire schema directory. Check must leave it absent. Generate must recreate the directory and its original contents.
+`test_missing_schema_directory` removes the entire schema directory. It verifies that `check` leaves it absent and `generate` recreates the directory and its original contents.

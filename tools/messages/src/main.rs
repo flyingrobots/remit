@@ -84,6 +84,10 @@ fn run() -> Result<()> {
     let bindings = rust::render(&model)?;
     output(&root, Path::new("remit/cli/messages.rs"), &bindings, check)?;
     let directory = Path::new("schemas");
+    if !check {
+        fs::create_dir_all(root.join(directory))
+            .map_err(|error| format!("Cannot create {}: {error}", directory.display()))?;
+    }
     let mut expected = BTreeSet::new();
     for mut doc in json_schema::documents(&model) {
         wire(&mut doc)?;

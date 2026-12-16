@@ -2,20 +2,29 @@
 #![forbid(unsafe_code)]
 
 use serde_json::{Value, json};
-use std::{collections::BTreeSet, error::Error, fs, path::Path};
+use std::{collections::BTreeSet, error::Error, fs, io::ErrorKind, path::Path, process::ExitCode};
 use wesley_parley_vous::{catalog, json_schema, rust};
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
-fn output(file: &Path, contents: &str, check: bool) -> Result<()> {
-    if check {
-        if fs::read_to_string(file)? != contents {
-            return Err(format!("Stale generated file {}", file.display()).into());
-        }
-    } else {
-        fs::write(file, contents)?;
+const REGENERATE: &str = "Regenerate from the repository root with\n\
+    cargo run --locked --manifest-path tools/messages/Cargo.toml -- generate";
+
+fn output(root: &Path, file: &Path, contents: &str, check: bool) -> Result<()> {
+    let path = root.join(file);
+    let name = file.display();
+    if !check {
+        fs::write(path, contents).map_err(|error| format!("Cannot write {name}: {error}"))?;
+        return Ok(());
     }
-    Ok(())
+    match fs::read_to_string(path) {
+        Ok(actual) if actual == contents => Ok(()),
+        Ok(_) => Err(format!("Stale generated file: {name}\n\n{REGENERATE}").into()),
+        Err(error) if error.kind() == ErrorKind::NotFound => {
+            Err(format!("Missing generated file: {name}\n\n{REGENERATE}").into())
+        }
+        Err(error) => Err(format!("Cannot read {name}: {error}").into()),
+    }
 }
 
 // Wesley renders the data supplied to emit. Parley-vous validates the whole
@@ -60,19 +69,21 @@ fn wire(document: &mut json_schema::Document) -> Result<()> {
     Ok(())
 }
 
-fn main() -> Result<()> {
+fn run() -> Result<()> {
     let check = match std::env::args().nth(1).as_deref() {
         Some("generate") => false,
         Some("check") => true,
         _ => return Err("Expected generate or check".into()),
     };
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let sdl = fs::read_to_string(root.join("remit/cli/messages.graphql"))?;
+    let declaration = "remit/cli/messages.graphql";
+    let sdl = fs::read_to_string(root.join(declaration))
+        .map_err(|error| format!("Cannot read {declaration}: {error}"))?;
     let ir = wesley_core::lower_schema_sdl(&sdl)?;
     let model = catalog(&ir)?;
     let bindings = rust::render(&model)?;
-    output(&root.join("remit/cli/messages.rs"), &bindings, check)?;
-    let directory = root.join("schemas");
+    output(&root, Path::new("remit/cli/messages.rs"), &bindings, check)?;
+    let directory = Path::new("schemas");
     let mut expected = BTreeSet::new();
     for mut doc in json_schema::documents(&model) {
         wire(&mut doc)?;
@@ -81,16 +92,27 @@ fn main() -> Result<()> {
             .strip_prefix("remit.")
             .ok_or("Expected remit namespace")?;
         let file = directory.join(format!("{name}.json"));
-        output(&file, &json_schema::print(&doc), check)?;
+        output(&root, &file, &json_schema::print(&doc), check)?;
         expected.insert(file);
     }
     // A removed declaration leaves no document to compare. Report any
     // leftover schemas so the maintainer can review them before deletion.
-    for entry in fs::read_dir(directory)? {
-        let path = entry?.path();
+    let list_error = |error| format!("Cannot list {}: {error}", directory.display());
+    for entry in fs::read_dir(root.join(directory)).map_err(list_error)? {
+        let path = directory.join(entry.map_err(list_error)?.file_name());
         if path.extension().is_some_and(|ext| ext == "json") && !expected.contains(&path) {
-            return Err(format!("Unexpected schema {}", path.display()).into());
+            return Err(format!("Unexpected schema: {}", path.display()).into());
         }
     }
     Ok(())
+}
+
+fn main() -> ExitCode {
+    match run() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("{error}");
+            ExitCode::FAILURE
+        }
+    }
 }

@@ -6,7 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from compare import occurrence, supported
+from compare import occurrence, premises, supported
 from controls import Case
 from domain import History, Packet
 from forecast_v2 import Revised
@@ -95,4 +95,6 @@ class Rulings(unittest.TestCase):
                 with self.subTest(comparison=row[0]):
                     match(left, right)
                 with self.subTest(audit=row[0]):
-                    occurrence(self.trial(row), left)
+                    trial = self.trial(row)
+                    premises(trial, left, right)
+                    occurrence(trial, left)

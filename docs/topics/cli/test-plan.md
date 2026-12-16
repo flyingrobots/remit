@@ -35,3 +35,13 @@ The [native tests](../../../remit/tests/native.rs) run the binary in a temporary
 | Leave an extra JSON Schema beside the generated files | The message generator’s `check` command reports the unexpected file and leaves it intact |
 
 _Table 2. Runtime checks complement both read-only [regeneration checks](README.md#generate-the-contracts)._
+
+## Message generator
+
+The [diagnostic tests](../../../tools/messages/test_diagnostics.py) build the generator once in a temporary copy with the checkout’s Rust toolchain file. From the repository root, run `cargo fetch --locked --manifest-path tools/messages/Cargo.toml`, then `python3 -BS -m unittest -v tools.messages.test_diagnostics` with Python 3.11 or later.
+
+The tests check exit status and repository-relative paths for a missing schema, stale Rust binding, extra schema, unreadable schema, missing declaration and failed write. They compare file contents before and after each check. The regeneration test compares every output with the files copied from the current checkout.
+
+`test_missing_schema_directory` removes the entire schema directory. It verifies that `check` leaves it absent and `generate` recreates the directory and its original contents.
+
+The generator locates its inputs relative to the manifest it compiled with. CI checks that the test builds stay inside the temporary copy even when the caller supplies Cargo target and build directories.

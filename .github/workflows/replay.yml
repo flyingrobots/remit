@@ -84,3 +84,13 @@ jobs:
           cargo fmt --all -- --check
           cargo clippy --offline --locked --all-targets -- -D warnings
           cargo run --offline --locked -- check
+      - name: Exercise message generator diagnostics
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/messages-target
+          CARGO_BUILD_TARGET_DIR: ${{ runner.temp }}/messages-config-target
+          CARGO_BUILD_BUILD_DIR: ${{ runner.temp }}/messages-build
+        run: |
+          python3 -BS -m unittest -v tools.messages.test_diagnostics
+          test ! -e "$CARGO_TARGET_DIR"
+          test ! -e "$CARGO_BUILD_TARGET_DIR"
+          test ! -e "$CARGO_BUILD_BUILD_DIR"

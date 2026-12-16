@@ -92,4 +92,6 @@ Use the [pinned Wesley CLI revision](https://github.com/flyingrobots/wesley-cli/
 
 _Listing 4. To check an existing checkout, skip the two generation commands. The [CI workflow](../../../.github/workflows/replay.yml) checks both sets of outputs._
 
+If the message check reports a missing or stale file, run the regeneration command it prints from the repository root. It recreates `schemas/` if needed. Review the diff and run the check again. For a read or write failure, fix the reported filesystem problem first. The generator leaves unexpected schemas in place for you to review.
+
 Commit the SDL with the [parser](../../../remit/cli/generated/cli.rs), its [provenance](../../../remit/cli/generated/cli.provenance.json), the [Rust messages](../../../remit/cli/messages.rs) and the generated schemas. The [test plan](test-plan.md) covers disclosure, replay and the native run lifecycle.

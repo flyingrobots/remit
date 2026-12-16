@@ -16,22 +16,29 @@ pub(super) struct Envelope {
     schema: Schema,
     event: String,
     pub request_json: String,
+    snapshot_sha256: String,
     judgment: String,
     id: String,
     canonical: String,
 }
 
 /// A privileged in-memory result. It can only be obtained by running the
-/// evaluator. Its serialized form includes sensitive input and trace data.
+/// evaluator. Its serialized form may contain private inputs and trace data.
 pub struct Decision {
     request: String,
+    snapshot_digest: crate::host::Digest,
     receipt: DecisionReceipt,
 }
 
 impl Decision {
-    pub(super) fn new(request: &str, receipt: DecisionReceipt) -> Self {
+    pub(super) fn new(
+        request: &str,
+        receipt: DecisionReceipt,
+        snapshot_digest: crate::host::Digest,
+    ) -> Self {
         Self {
             request: request.to_owned(),
+            snapshot_digest,
             receipt,
         }
     }
@@ -72,6 +79,7 @@ impl Decision {
             },
             event: "decision".to_owned(),
             request_json: self.request.clone(),
+            snapshot_sha256: hex(&self.snapshot_digest),
             judgment: judgment.to_owned(),
             id: hex(&self.receipt.identity()),
             canonical: hex(self.receipt.canonical()),

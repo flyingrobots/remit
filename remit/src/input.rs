@@ -82,7 +82,7 @@ fn payload<'de, D: Deserializer<'de>>(d: D) -> Result<Option<r::Payload>, D::Err
 struct Request {
     actor: u64,
     represented: u64,
-    #[serde(with = "Permission")]
+    #[serde(deserialize_with = "permission")]
     permission: r::Permission,
     #[serde(with = "Scope")]
     scope: r::Scope,
@@ -114,7 +114,7 @@ struct Right {
     until: r::Cut,
     #[serde(with = "Scope")]
     scope: r::Scope,
-    #[serde(with = "Truth")]
+    #[serde(deserialize_with = "truth")]
     standing: r::Truth,
 }
 
@@ -122,7 +122,7 @@ struct Right {
 #[serde(remote = "r::Subject")]
 enum Subject {
     Link(u64),
-    Capability(#[serde(with = "Permission")] r::Permission),
+    Capability(#[serde(deserialize_with = "permission")] r::Permission),
     Principal(u64),
     Reinstate(u64),
 }
@@ -147,9 +147,9 @@ struct Withdrawal {
     effective: r::Cut,
     #[serde(default, deserialize_with = "lost")]
     lost: Option<r::Cut>,
-    #[serde(with = "Truth")]
+    #[serde(deserialize_with = "truth")]
     jurisdiction: r::Truth,
-    #[serde(with = "Truth")]
+    #[serde(deserialize_with = "truth")]
     standing: r::Truth,
 }
 
@@ -193,16 +193,16 @@ pub(super) struct Snapshot {
     policy: r::Policy,
     #[serde(with = "Cut")]
     cut: r::Cut,
-    #[serde(with = "Boundary")]
+    #[serde(deserialize_with = "boundary")]
     boundary: r::Boundary,
     #[serde(deserialize_with = "digest")]
     profile: r::Digest,
     closed: bool,
-    #[serde(with = "Truth")]
+    #[serde(deserialize_with = "truth")]
     clearance: r::Truth,
-    #[serde(with = "Truth")]
+    #[serde(deserialize_with = "truth")]
     fresh: r::Truth,
-    #[serde(with = "Truth")]
+    #[serde(deserialize_with = "truth")]
     submission: r::Truth,
     fuel: u64,
     output: u64,
@@ -280,4 +280,24 @@ pub(super) fn snapshot(bytes: &[u8]) -> Option<Snapshot> {
         return None;
     }
     serde_json::from_slice(bytes).ok()
+}
+
+// Serde also accepts a single-key map with a null value for a unit variant.
+// Require a string before resolving any of the named values.
+fn literal<'de, D: Deserializer<'de>>(
+    d: D,
+) -> Result<de::value::StringDeserializer<D::Error>, D::Error> {
+    Ok(de::value::StringDeserializer::new(String::deserialize(d)?))
+}
+
+fn truth<'de, D: Deserializer<'de>>(d: D) -> Result<r::Truth, D::Error> {
+    Truth::deserialize(literal(d)?)
+}
+
+fn permission<'de, D: Deserializer<'de>>(d: D) -> Result<r::Permission, D::Error> {
+    Permission::deserialize(literal(d)?)
+}
+
+fn boundary<'de, D: Deserializer<'de>>(d: D) -> Result<r::Boundary, D::Error> {
+    Boundary::deserialize(literal(d)?)
 }

@@ -33,7 +33,7 @@ pub use trust::Pinned;
 /// Implement [`host::Verifier`] with independent policy, jurisdiction, coverage and
 /// historical inputs. Use [`host::EvaluationV1::load`] before [`host::evaluate`] or [`host::verify`].
 /// Call [`host::explain`] with the host's projection before returning any information
-/// to a recipient. A privileged receipt contains the full historical evidence.
+/// to a recipient. Privileged receipts can contain private facts.
 pub mod host {
     pub use reference::{
         Admission, Allocation, Boundary, Context, Cut, DecisionReceipt, Digest, Disclosure,

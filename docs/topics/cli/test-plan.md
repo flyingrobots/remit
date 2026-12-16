@@ -38,6 +38,8 @@ _Table 2. Runtime checks complement both read-only [regeneration checks](README.
 
 ## Message generator
 
+Planned. Run the same cases through the compiled Rust generator in a temporary tree, including a clean check that must leave file modification times intact. Run the product tests without the research checkout and verify the original fixture paths in a staged copy.
+
 The [diagnostic tests](../../../tools/messages/test_diagnostics.py) build the generator once in a temporary copy with the checkout’s Rust toolchain file. From the repository root, run `cargo fetch --locked --manifest-path tools/messages/Cargo.toml`, then `python3 -BS -m unittest -v tools.messages.test_diagnostics` with Python 3.11 or later.
 
 The tests check exit status and repository-relative paths for a missing schema, stale Rust binding, extra schema, unreadable schema, missing declaration and failed write. They compare file contents before and after each check. The regeneration test compares every output with the files copied from the current checkout.

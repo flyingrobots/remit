@@ -1,0 +1,285 @@
+//! Exercise the installed interface through a real child process.
+#![forbid(unsafe_code)]
+use serde_json::Value;
+use std::{
+    fs,
+    path::{Path, PathBuf},
+    process::{Command, Output},
+};
+use tempfile::TempDir;
+
+const CLI: &str = env!("CARGO_BIN_EXE_remit");
+
+fn run(args: &[&str]) -> Output {
+    Command::new(CLI).args(args).output().unwrap()
+}
+
+fn success(out: &Output) -> &[u8] {
+    assert!(
+        out.status.success(),
+        "{:?}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    assert_eq!(out.stderr, b"");
+    &out.stdout
+}
+
+fn schemas() -> Vec<Value> {
+    let result = run(&["--schema"]);
+    let lines = std::str::from_utf8(success(&result)).unwrap();
+    let docs: Vec<Value> = lines
+        .lines()
+        .map(|line| serde_json::from_str(line).unwrap())
+        .collect();
+    assert_eq!(docs.len(), 6, "all machine message types");
+    docs
+}
+
+fn validate(line: &[u8], docs: &[Value]) -> Value {
+    let value: Value = serde_json::from_slice(line).unwrap();
+    let meta = &value["_schema"];
+    let doc = docs
+        .iter()
+        .find(|s| s["id"] == meta["id"] && s["version"] == meta["version"])
+        .expect("published schema");
+    let schema = &doc["schema"];
+    let validator = jsonschema::validator_for(schema).unwrap();
+    validator.validate(&value).unwrap();
+    value
+}
+
+fn one(bytes: &[u8]) -> Value {
+    assert_eq!(bytes.iter().filter(|&&c| c == b'\n').count(), 1);
+    validate(bytes, &schemas())
+}
+
+struct Case {
+    dir: TempDir,
+    record: PathBuf,
+}
+
+impl Case {
+    fn setup() -> Self {
+        let dir = tempfile::tempdir().unwrap();
+        let record = dir.path().join("saved decision.json");
+        fs::create_dir(dir.path().join("evidence")).unwrap();
+        for name in ["request.json", "trust.json", "evidence/snapshot.json"] {
+            fs::copy(
+                Path::new("examples/offline").join(name),
+                dir.path().join(name),
+            )
+            .unwrap();
+        }
+        Self { dir, record }
+    }
+    fn invoke(&self, command: &str, input: &str) -> Output {
+        Command::new(CLI)
+            .current_dir(self.dir.path())
+            .args([
+                command,
+                input,
+                "--evidence",
+                "evidence",
+                "--trust",
+                "trust.json",
+            ])
+            .output()
+            .unwrap()
+    }
+    fn save(&self) {
+        let decision = self.invoke("evaluate", "request.json");
+        fs::write(&self.record, success(&decision)).unwrap();
+    }
+    fn update(&self, field: &str, substitute: &str) {
+        let mut record: Value = serde_json::from_slice(&fs::read(&self.record).unwrap()).unwrap();
+        record[field] = Value::from(substitute);
+        fs::write(&self.record, record.to_string()).unwrap();
+    }
+}
+
+#[test]
+fn schemas_describe_themselves() {
+    let docs = schemas();
+    for doc in &docs {
+        let valid = validate(&serde_json::to_vec(doc).unwrap(), &docs);
+        assert_eq!(valid["event"], "schema");
+        let schema = &doc["schema"];
+        let validator = jsonschema::validator_for(schema).unwrap();
+        assert!(!validator.is_valid(&serde_json::json!({})));
+    }
+}
+
+#[test]
+fn help_lists_success_and_error_schemas() {
+    let docs = schemas();
+    for (name, id) in [
+        ("evaluate", "remit.decision"),
+        ("verify", "remit.verification"),
+        ("explain", "remit.explanation"),
+    ] {
+        let out = run(&[name, "--help"]);
+        let rows: Vec<Value> = std::str::from_utf8(success(&out))
+            .unwrap()
+            .lines()
+            .map(|line| validate(line.as_bytes(), &docs))
+            .collect();
+        let header = rows.first().unwrap();
+        assert_eq!(header["event"], "help");
+        assert_eq!(header["command"], name);
+        assert!(rows.iter().any(|d| d["id"] == id));
+        assert!(rows.iter().any(|d| d["id"] == "remit.error"));
+    }
+}
+
+#[test]
+fn help_has_no_side_effects() {
+    let out = run(&["--help"]);
+    let first = std::str::from_utf8(success(&out))
+        .unwrap()
+        .lines()
+        .next()
+        .unwrap();
+    assert_eq!(validate(first.as_bytes(), &schemas())["command"], "remit");
+}
+
+#[test]
+fn trusted_operator_can_save_verified_bytes() {
+    let case = Case::setup();
+    case.save();
+    let original = one(&fs::read(&case.record).unwrap());
+    assert_eq!(original["judgment"], "Authorized");
+    assert_eq!(
+        original["id"],
+        include_str!("../../tests/root.hex").lines().nth(1).unwrap()
+    );
+    let check = case.invoke("verify", "saved decision.json");
+    let verified = one(success(&check));
+    assert_eq!(verified["event"], "verification");
+    assert_eq!(verified["id"], original["id"]);
+    assert_eq!(verified["verified"], true);
+    assert_eq!(verified["judgment"], "Authorized");
+    assert!(verified.get("canonical").is_none());
+}
+
+#[test]
+fn explain_uses_only_permitted_projection() {
+    let case = Case::setup();
+    case.save();
+    let out = case.invoke("explain", "saved decision.json");
+    let data = one(success(&out));
+    assert_eq!(data["projection"], "Authorized");
+    assert_eq!(data.as_object().unwrap().len(), 3);
+}
+
+#[test]
+fn no_trust_no_existence_oracle() {
+    let first = run(&["explain", "absent"]);
+    let other = run(&["explain", "examples/offline/request.json"]);
+    assert_eq!(success(&first), success(&other));
+    assert_eq!(one(&first.stdout)["projection"], "WITHHELD");
+}
+
+#[test]
+fn claimed_judgment_is_never_disclosed() {
+    let case = Case::setup();
+    case.save();
+    case.update("judgment", "Denied");
+    let out = case.invoke("explain", "saved decision.json");
+    let absent = case.invoke("explain", "no-such-file");
+    assert_eq!(success(&out), success(&absent));
+    assert_eq!(one(&out.stdout)["projection"], "WITHHELD");
+}
+
+fn failure(output: &Output, status: i32, code: &str) {
+    assert_eq!(output.status.code(), Some(status));
+    assert!(output.stdout.is_empty());
+    let err = one(&output.stderr);
+    assert_eq!(err["event"], "error");
+    assert_eq!(err["code"], code);
+    assert!(!String::from_utf8_lossy(&output.stderr).contains("PRIVATE"));
+}
+
+#[test]
+fn a_single_changed_receipt_fails_verification() {
+    let case = Case::setup();
+    case.save();
+    case.update("canonical", "PRIVATE");
+    failure(
+        &case.invoke("verify", "saved decision.json"),
+        1,
+        "receipt_mismatch",
+    );
+}
+
+#[test]
+fn a_later_snapshot_cannot_replace_the_original() {
+    let case = Case::setup();
+    case.save();
+    fs::write(case.dir.path().join("evidence/snapshot.json"), "PRIVATE").unwrap();
+    failure(
+        &case.invoke("verify", "saved decision.json"),
+        1,
+        "input_mismatch",
+    );
+}
+
+#[test]
+fn unreadable_input_is_an_error() {
+    let case = Case::setup();
+    failure(&case.invoke("evaluate", "PRIVATE"), 1, "read");
+}
+
+#[test]
+fn bounded_file_reader() {
+    let case = Case::setup();
+    fs::write(&case.record, vec![0; remit::limits::RECEIPT + 1]).unwrap();
+    failure(
+        &case.invoke("verify", "saved decision.json"),
+        1,
+        "oversized",
+    );
+}
+
+#[test]
+fn no_implicit_local_trust() {
+    let out = run(&[
+        "evaluate",
+        "examples/offline/request.json",
+        "--evidence",
+        "examples/offline/evidence",
+    ]);
+    failure(&out, 2, "usage");
+}
+
+#[test]
+fn duplicate_trust_option_fails() {
+    let out = run(&[
+        "verify",
+        "receipt",
+        "--trust",
+        "a",
+        "--trust",
+        "b",
+        "--evidence",
+        "evidence",
+    ]);
+    failure(&out, 2, "usage");
+}
+
+#[test]
+fn human_switch_and_alias() {
+    let args = [
+        "evaluate",
+        "examples/offline/request.json",
+        "--evidence",
+        "examples/offline/evidence",
+        "--trust",
+        "examples/offline/trust.json",
+    ];
+    let out = run(&[&args[..], &["--human"]].concat());
+    let alias = run(&[&["--humanize"], &args[..]].concat());
+    assert_eq!(success(&out), success(&alias));
+    let prose = std::str::from_utf8(&out.stdout).unwrap();
+    assert!(prose.contains("Authorized"));
+    assert!(!prose.contains("request_json"));
+}

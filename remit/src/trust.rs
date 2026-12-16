@@ -15,6 +15,7 @@ struct Trust {
 }
 
 #[derive(Deserialize)]
+#[serde(try_from = "String")]
 enum Access {
     Restricted,
     Occurrence,
@@ -77,7 +78,7 @@ impl Pinned {
                 other => Error::Evaluation(other),
             })?;
         let receipt = host::evaluate(&input).map_err(Error::Evaluation)?;
-        Ok(Decision::new(text, receipt))
+        Ok(Decision::new(text, receipt, self.0.snapshot_sha256))
     }
 
     /// Reconstruct a privileged record and check every claimed field. The original
@@ -103,14 +104,14 @@ impl Pinned {
             return "WITHHELD";
         }
         let decision = self.verify(record, snapshot).ok();
-        let bytes = host::explain(decision.as_ref().map(Decision::receipt), self);
+        let bytes = host::explain(decision.as_ref().map(Decision::receipt), &self.0.projection);
         str::from_utf8(bytes).unwrap_or("WITHHELD")
     }
 }
 
-impl host::Disclosure for Pinned {
+impl host::Disclosure for Access {
     fn projection(&self) -> host::Projection {
-        match self.0.projection {
+        match self {
             Access::Restricted => host::Projection::Restricted,
             Access::Occurrence => host::Projection::Occurrence,
             Access::Verdict => host::Projection::Verdict,
@@ -136,5 +137,17 @@ impl host::Verifier for Selected {
             return Err(host::EvaluationError::InvalidWitness);
         }
         Ok(snapshot.bind(self.0))
+    }
+}
+
+impl TryFrom<String> for Access {
+    type Error = &'static str;
+    fn try_from(name: String) -> Result<Self, Self::Error> {
+        match name.as_str() {
+            "Restricted" => Ok(Self::Restricted),
+            "Occurrence" => Ok(Self::Occurrence),
+            "Verdict" => Ok(Self::Verdict),
+            _ => Err("unknown projection"),
+        }
     }
 }

@@ -11,7 +11,7 @@ cargo fetch --locked --manifest-path remit/Cargo.toml
 cargo test --offline --locked --manifest-path remit/Cargo.toml --doc
 ```
 
-_Listing 1. The example verifies an Authorized decision. Cargo reports one passing documentation test._
+_Listing 1. The example verifies an Authorized decision. Cargo reports two passing documentation tests._
 
 A Rust project can depend on the local package at `remit/`. Set the path relative to the consuming project. The following entry assumes two sibling checkouts.
 
@@ -33,7 +33,7 @@ Use `remit::Pinned` when a trusted operator has already approved these exact inp
 | [Trust](../../../remit/examples/offline/trust.json) | `remit.trust.v1` binds both exact file digests and the observer projection. | 4,096 |
 | [Request](../../../remit/examples/offline/request.json) | `remit.request.v1` states the actor, represented principal, permission, scope, optional delegation payload and subject. | 8,192 |
 | [Snapshot](../../../remit/examples/offline/evidence/snapshot.json) | `remit.snapshot.v1` fixes the policy, cut, boundary, profile, coverage, limits and up to 256 facts. | 65,536 |
-| Private receipt | `remit.decision` version 1.0.0 carries the original request text, judgment, identity and canonical bytes. | 327,680 |
+| Private receipt | `remit.decision` version 1.0.0 carries the original request text, snapshot digest, judgment, identity and canonical bytes. | 327,680 |
 
 _Table 1. All inputs use UTF-8 JSON. Digests use 64 lowercase hexadecimal digits. Even whitespace in a pinned file counts._
 
@@ -54,7 +54,7 @@ The four evidence values are `Yes`, `No`, `Open` and `Conflict`. A withdrawal ca
 
 ## Handle the result
 
-`Pinned::evaluate` produces a privileged decision. `Decision::to_json` saves it. A second host calls `Pinned::verify` with the saved record and original snapshot. Verification compares every envelope field to the reconstructed decision. A verified Denied receipt remains a denial. Invalid input returns an error. Insufficient evidence can produce Underdetermined. A decisive contradiction can produce Inconsistent.
+`Pinned::evaluate` produces a privileged decision. `Decision::to_json` saves it. A second host calls `Pinned::verify` with the saved record and original snapshot. Verification compares every envelope field to the reconstructed decision. The envelope records the exact snapshot digest separately because two inputs can normalize to the same decision. The receipt never substitutes for the original snapshot. An exhausted output budget can leave only a compact commitment. A verified Denied receipt remains a denial. Invalid input returns an error. Insufficient evidence can produce Underdetermined. A decisive contradiction can produce Inconsistent.
 
 Keep raw evidence and receipts private. Call `Pinned::explain` for the intended recipient. Verdict reveals only the judgment. Occurrence returns `Reported`. Restricted, missing and unverifiable deliveries return `WITHHELD`. The host still controls file access, timing and transport.
 

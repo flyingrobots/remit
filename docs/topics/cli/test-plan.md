@@ -13,5 +13,8 @@ From `remit/`, run `cargo test --offline --locked --test cli` after fetching the
 | C7 | Vary file bytes and flags with seed 30 | Invalid files cannot disclose a decision and unknown options fail | `arbitrary_short_file_cannot_establish_a_record`, `unknown_options_never_select_an_operation` |
 | C8 | Read every help line | Root schemas match the published set | `root_help_includes_the_published_contracts` |
 | C9 | Pad a valid receipt to its exact byte limit and one byte over | Accept the boundary and withhold above it | `exact_byte_limit_accepts_a_valid_document_only_through_the_cap` |
+| C10 | Compare the declaration and parser with the Wesley manifest | Both SHA-256 digests match | `wesley_provenance_matches_the_declaration_and_parser` |
+| C11 | Vary argument order and file names | Identical decision bytes for identical files, including non-UTF-8 names on Linux | `paths_can_follow_options_and_contain_equals`, `native_paths_survive_argument_parsing` |
+| C12 | Pass only one pin or unsupported syntax | Exit 2 with a usage error and empty standard output | `reject_partial_pins_and_unsupported_syntax` |
 
 _Table 1. Successful verification concerns a receipt. An invocation has no power to carry out the requested action._

@@ -3,9 +3,25 @@
 #![deny(clippy::print_stdout, clippy::print_stderr, clippy::exit)]
 
 mod arguments;
+
+// Preserve the generator's exact bytes for wesley-cli check.
+#[rustfmt::skip]
+#[expect(
+    unreachable_pub,
+    clippy::allow_attributes_without_reason,
+    clippy::collapsible_if,
+    clippy::doc_markdown,
+    clippy::explicit_auto_deref,
+    clippy::manual_find,
+    clippy::question_mark,
+    clippy::too_many_lines,
+    reason = "Wesley emits a standalone public API into a private module"
+)]
+#[path = "../cli/generated/cli.rs"]
+mod cli;
 mod messages;
 
-use arguments::{Action, Command, Inputs};
+use arguments::{Command, Inputs};
 use remit::{Error, Pinned, limits};
 use std::{
     fs::File,
@@ -65,18 +81,18 @@ fn run(command: Command, human: bool) -> Result<Vec<u8>, Failure> {
         Command::Help(topic) => messages::help(topic, human),
         Command::Schemas => messages::schemas(None),
         Command::Withheld => messages::explanation("WITHHELD", human),
-        Command::Run(Action::Explain, files) => {
+        Command::Explain(files) => {
             // This observer must not learn if a private input was absent or rejected.
             let answer = project(&files).unwrap_or("WITHHELD");
             messages::explanation(answer, human)
         }
-        Command::Run(Action::Evaluate, files) => {
+        Command::Evaluate(files) => {
             let (host, snapshot) = select(&files)?;
             let input = read(&files.path, limits::REQUEST)?;
             let decision = host.evaluate(&input, &snapshot)?;
             messages::decision(&decision, human)
         }
-        Command::Run(Action::Verify, files) => {
+        Command::Verify(files) => {
             let (host, snapshot) = select(&files)?;
             let record = read(&files.path, limits::RECEIPT)?;
             let decision = host.verify(&record, &snapshot)?;
@@ -94,9 +110,11 @@ fn emit(mut stream: impl Write, bytes: &[u8]) -> Result<(), Failure> {
 }
 
 fn main() -> ExitCode {
-    let args: Vec<_> = std::env::args_os().skip(1).collect();
-    let human = args.iter().any(|x| x == "--human" || x == "--humanize");
-    let result = arguments::parse(args)
+    let mut args: Vec<_> = std::env::args_os().skip(1).collect();
+    let count = args.len();
+    args.retain(|x| x != "--human" && x != "--humanize");
+    let human = args.len() != count;
+    let result = arguments::parse(&args)
         .and_then(|c| run(c, human))
         .and_then(|bytes| emit(io::stdout().lock(), &bytes));
     match result {

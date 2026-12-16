@@ -1,0 +1,57 @@
+# Remit owns the writer controls (--human, --humanize, --schema) and
+# publishes the versioned JSON Lines contracts separately in /schemas.
+schema @cliTool(
+  name: "remit"
+  version: "0.1.0"
+  intent: "Check an offline authority decision. No command grants authority or executes an action."
+) {
+  query: Query
+}
+
+type Query {
+  version: String!
+}
+
+directive @cliTool(name: String!, version: String!, intent: String!) on SCHEMA
+directive @cliCommand(
+  name: String!
+  intent: String!
+  idempotent: Boolean!
+  network: Boolean!
+) on INPUT_OBJECT
+directive @pos(index: Int!) on INPUT_FIELD_DEFINITION
+directive @flag(name: String!) on INPUT_FIELD_DEFINITION
+
+input EvaluateArgs @cliCommand(
+  name: "evaluate"
+  intent: "Evaluate at a pinned cut. Save the private JSON line for replay. Success means the decision was computed."
+  idempotent: true
+  network: false
+) {
+  request: String! @pos(index: 0)
+  evidence: String! @flag(name: "--evidence")
+  trust: String! @flag(name: "--trust")
+}
+
+input VerifyArgs @cliCommand(
+  name: "verify"
+  intent: "Replay the original request. Success means the receipt matches, even for a denial."
+  idempotent: true
+  network: false
+) {
+  receipt: String! @pos(index: 0)
+  evidence: String! @flag(name: "--evidence")
+  trust: String! @flag(name: "--trust")
+}
+
+"""Supply both --evidence and --trust or omit both to withhold the projection."""
+input ExplainArgs @cliCommand(
+  name: "explain"
+  intent: "Return only the approved projection. Missing or unverifiable evidence returns WITHHELD."
+  idempotent: true
+  network: false
+) {
+  receipt: String! @pos(index: 0)
+  evidence: String @flag(name: "--evidence")
+  trust: String @flag(name: "--trust")
+}

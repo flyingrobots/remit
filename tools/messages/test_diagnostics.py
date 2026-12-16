@@ -25,16 +25,22 @@ class Diagnostics(unittest.TestCase):
 
     def setUp(self) -> None:
         shutil.copytree(ROOT / "schemas", self.root / "schemas")
-        self.addCleanup(shutil.rmtree, self.root / "schemas")
+        self.addCleanup(self.clean_schemas)
         (self.root / "remit/cli").mkdir(parents=True)
         self.addCleanup(shutil.rmtree, self.root / "remit")
         for name in (BINDING, DECLARATION):
             shutil.copyfile(ROOT / name, self.root / name)
 
+    def clean_schemas(self) -> None:
+        directory = self.root / "schemas"
+        if directory.exists():
+            shutil.rmtree(directory)
+
     def files(self) -> dict[str, bytes]:
         return {
             str(path.relative_to(self.root)): path.read_bytes()
             for folder in ("schemas", "remit/cli")
+            if (self.root / folder).is_dir()
             for path in (self.root / folder).iterdir()
             if path.is_file()
         }
@@ -61,6 +67,16 @@ class Diagnostics(unittest.TestCase):
         (self.root / SCHEMA).unlink()
         message = self.invoke("check", error=f"Missing generated file: {SCHEMA}")
         self.assertIn(REGENERATE, message)
+
+    def test_missing_schema_directory(self) -> None:
+        original = self.files()
+        self.clean_schemas()
+        message = self.invoke("check", error="Missing generated file: schemas/")
+        self.assertIn(REGENERATE, message)
+        self.assertFalse((self.root / "schemas").exists())
+        self.invoke("generate")
+        self.assertEqual(self.files(), original)
+        self.invoke("check")
 
     def test_stale_binding(self) -> None:
         (self.root / BINDING).write_bytes(b"stale")

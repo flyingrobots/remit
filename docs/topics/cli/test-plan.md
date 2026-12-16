@@ -41,3 +41,5 @@ _Table 2. Runtime checks complement both read-only [regeneration checks](README.
 The [diagnostic tests](../../../tools/messages/test_diagnostics.py) run the generator in a temporary copy. From `tools/messages`, run `python3 -BS -m unittest -v test_diagnostics` with Python 3.11 or later after `cargo fetch --locked`.
 
 The tests check exit status and repository-relative paths for a missing schema, stale Rust binding, extra schema, unreadable schema, missing declaration and failed write. They compare file contents before and after each check. The regeneration test compares every output with the committed bytes.
+
+Planned. Remove the entire schema directory. Check must leave it absent. Generate must recreate the directory and its original contents.

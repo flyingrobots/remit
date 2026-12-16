@@ -76,6 +76,34 @@ class Fixtures(unittest.TestCase):
             b"".join(omitted), (self.root / "portable/omissions.tsv").read_bytes()
         )
 
+        for command, pattern in (
+            (
+                (*PY, "portable/consume.py"),
+                rb"Median ns per world,[^\n]+\n\d+ \d+ \d+ \d+\n",
+            ),
+            (("target/debug/examples/portable",), rb"(?:\d+ ns\n){3}"),
+        ):
+            with self.subTest(reader=command[0]):
+                full = subprocess.run(
+                    [*command, "portable", "measure"],
+                    cwd=self.root,
+                    capture_output=True,
+                    check=True,
+                    timeout=90,
+                )
+                self.assertRegex(full.stdout, b"^" + pattern + b"$")
+                empty = subprocess.run(
+                    [*command, "portable/jim", "measure"],
+                    cwd=self.root,
+                    capture_output=True,
+                    check=False,
+                    timeout=90,
+                )
+                self.assertNotEqual(empty.returncode, 0)
+                self.assertEqual(empty.stdout, b"")
+                self.assertIn(b"512 benchmark worlds", empty.stderr)
+                self.assertNotIn(b"Traceback", empty.stderr)
+
     def test_oracle(self) -> None:
         self.call(*PY, "-m", "unittest", "discover", "-s", "study")
         output = self.work / "forecasts"

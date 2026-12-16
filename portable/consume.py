@@ -403,6 +403,8 @@ def run(row: Row, profile: int) -> str:
 
 def measure(rows: list[Row]) -> None:
     samples = [(q, records) for name, q, records in rows if name.startswith("world-")]
+    if len(samples) != 512:
+        raise SystemExit("measure requires 512 benchmark worlds")
     timings: list[tuple[int, int, int, int]] = []
     for _ in range(11):
         start = perf_counter_ns()

@@ -58,6 +58,7 @@ def stage_remit(source: Path, remit: Path) -> None:
         ("tests", "**/*.rs"),
         ("portable", "*.py"),
         ("study", "*.py"),
+        ("study/rulings", "*.py"),
         ("history", "*.py"),
         ("history", "*.ts"),
     ):
@@ -67,7 +68,11 @@ def stage_remit(source: Path, remit: Path) -> None:
             shutil.copyfile(path, dest)
 
     # Keep generated runs and timings out of the comparison.
-    manifest = source / "fixtures/inputs.sha256"
+    for name in ("inputs.sha256", "rulings.sha256"):
+        copy_pinned(source, remit, source / "fixtures" / name)
+
+
+def copy_pinned(source: Path, remit: Path, manifest: Path) -> None:
     for line in manifest.read_text(encoding="ascii").splitlines():
         expected, name = line.split("  ", 1)
         path = (source / name).resolve(strict=True)

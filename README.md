@@ -40,7 +40,19 @@ _Table 1. The [runner](fixtures/run.py) checks the original forecast discrepanci
 
 [GitHub Actions](.github/workflows/replay.yml) runs the portable and oracle suites on pull requests and pushes to `main`. The invocation and history suites require the separate checkouts listed below.
 
-Two limits matter when reading the original studies. [C02 and C10](tests/conformance.rs#L245-L248) use the same withdrawn delegation. C10 supplies no independent test of signature renewal. The [original forecast manifest](study/forecast-v2.sha256) lists 23 distinct files in 24 entries. It checks `study/forecast_v2.py` twice.
+Two limits matter when reading the original studies. [C02 and C10](tests/conformance.rs) use the same withdrawn delegation. C10 supplies no independent test of signature renewal. The [original forecast manifest](study/forecast-v2.sha256) lists 23 distinct files in 24 entries. It checks `study/forecast_v2.py` twice.
+
+### Can two readers agree and still be wrong?
+
+Ask whether the agent could submit at position 1. The observer lacks the register for an alternative path, V. Both historical readers answer Underdetermined. Give them a ruling that excludes V at position 2. Both now answer Denied. What did the officer establish about position 1?
+
+Nothing. The earlier register is still missing.
+
+Run `make -C fixtures native SUITE=oracle` with Git available. The suite checks the [eight predictions](study/rulings/forecast.tsv) against the [original results](study/rulings/original.tsv) and [corrected results](study/rulings/candidate.tsv). Both original readers missed four predictions. Either later ruling changed the earlier answer. Both together suppressed the earlier receipt. A dispute about V also obscured Jim’s independent Apply right.
+
+The [comparison](study/rulings/compare_pair.py) applies a [separate correction](study/rulings/candidate.patch) in a temporary copy. All four earlier receipts must agree byte for byte. Jim’s right survives either resolution of V. When the officers disagree, the host records Authorized as a diagnostic and issues no receipt. The comparison also checks every historical observation and limit probe again. Only elapsed times may differ.
+
+The partial output `Frozen comparison mismatch` records the three expected errors in the first forecast. Look for the final `OK` and a successful exit.
 
 ## Run in Docker
 
@@ -57,7 +69,7 @@ make -C fixtures docker PARLEY=/path/to/parley-vous CLAIMS=/path/to/contextual-c
 
 _Listing 3. Choose one command and substitute your checkout paths. Omitting `SUITE` runs all four suites and requires both optional adapters. Substitute `native` for `docker` to run on the host._
 
-The [Makefile](fixtures/Makefile) accepts `PYTHON` to select a Python 3.13 executable. The [staging step](fixtures/stage.py) reads the current Rust sources and checks 23 files against the [fixture manifest](fixtures/inputs.sha256). The original oracle also checks its [source pins](study/forecast-v2.sha256). A mismatch calls for investigation before changing any expectation.
+The [Makefile](fixtures/Makefile) accepts `PYTHON` to select a Python 3.13 executable. The [staging step](fixtures/stage.py) reads the current Rust sources and checks 23 files against the [fixture manifest](fixtures/inputs.sha256). It checks six more files against the [rulings manifest](fixtures/rulings.sha256). The original oracle also checks its [source pins](study/forecast-v2.sha256). A mismatch calls for investigation before changing any expectation.
 
 The Docker target pulls missing tool images by digest. Bun and npm may fetch locked dependencies on the host. The [test container](fixtures/compose.yaml) has no network access. It reads the staged inputs through a read-only mount and builds in temporary storage. The limits are two CPUs, 3 GiB of memory, 192 processes and a 1.5 GiB temporary filesystem. The container and temporary files are removed on return. Tool images stay cached.
 

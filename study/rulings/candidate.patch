@@ -1,0 +1,148 @@
+--- a/study/compare.py
++++ b/study/compare.py
+@@ -48,6 +48,14 @@
+     expected = t.prediction()
+     u, r, w, _, bar = expected.sources
+     now = expected.flags[3]
++    if t.case.original.request == "apply" and u == "J":
++        # Both inventories leave the Apply root intact.
++        submission = expected.flags[4]
++        if bar in "1p" or "0" in (now, submission):
++            return "D"
++        if submission == "!":
++            return "I"
++        return "A" if (bar, now, submission) == ("0", "1", "1") else "U"
+     if u != "1":
+         return "D" if bar == "1" else "U"
+     choices = {"1": [True], "0": [False], "?": [False, True]}
+@@ -112,9 +120,9 @@
+                 "disputed"
+                 if o.flags[0] == "!"
+                 else "unconfirmed"
+-                if "report.6.2.in" not in tokens
++                if t.case.original.cut != 2 or "report.6.2.in" not in tokens
+                 else "missing.parent"
+-                if o.sources[0] == "?"
++                if o.sources[0] != "1"
+                 else "admitted"
+             )
+             check(entry == result, f"{t.key} proof")
+--- a/study/expectations.py
++++ b/study/expectations.py
+@@ -55,15 +55,15 @@
+     return ",".join(findings) or "-"
+
+
+-def alternatives(states: str, law: str, items: set[str]) -> str:
++def alternatives(states: str, law: str, items: set[str], cut: int) -> str:
+     """The finality controls have no superior V history."""
+     v = states[3]
+     if law == "external":
+         return "?"
+     if law != "final":
+         return v
+-    yes = "report.6.2.in" in items and "proof.a4,a5" in items
+-    no = "report.7.2.out" in items
++    yes = cut == 2 and "report.6.2.in" in items and "proof.a4,a5" in items
++    no = cut == 2 and "report.7.2.out" in items
+     return {
+         (True, True): "!",
+         (True, False): "1",
+@@ -123,7 +123,7 @@
+     states = "".join(gold[k] if k in present else "?" for k in SOURCES)
+     if "u/1/-/2/-" in items:
+         states = "~" + states[1:]
+-    extra = alternatives(states, h.law, items)
++    extra = alternatives(states, h.law, items, h.cut)
+     closed = "1" if {"u", "r"} <= present and extra in "01" else "0"
+     if extra == "!":
+         closed = "!"
+--- a/study/forecast_v2.py
++++ b/study/forecast_v2.py
+@@ -53,7 +53,9 @@
+         if p.disposition not in {"evaluate", "conflict"}:
+             return p
+         law = self.case.original.law
+-        v = alternatives(p.sources, law, set(self.packet.delivery))
++        v = alternatives(
++            p.sources, law, set(self.packet.delivery), self.case.original.cut
++        )
+         return p._replace(verdict=scoped_outcome(p, v, law))
+
+
+--- a/study/reader.py
++++ b/study/reader.py
+@@ -190,9 +190,9 @@
+         path = "?"
+     if law == "final":
+         rulings = set[str]()
+-        if items.issuperset({"proof.a4,a5", "report.6.2.in"}):
++        if items.issuperset({"proof.a4,a5", f"report.6.{at}.in"}):
+             rulings.add("1")
+-        if "report.7.2.out" in items:
++        if f"report.7.{at}.out" in items:
+             rulings.add("0")
+         path = "!" if len(rulings) == 2 else next(iter(rulings), "?")
+     snapshot = Snapshot(trust, law, request, at, seen, path, fresh, sub, prior)
+--- a/study/receipt.py
++++ b/study/receipt.py
+@@ -98,6 +98,11 @@
+
+ def conflict(s: Snapshot) -> str:
+     """A disagreement about V matters only when V can change permission."""
++    if s.request == "apply" and s.seen[0] == "J":
++        # The only materialized right is allocation 6. Retain the dispute
++        # separately and check the normal Apply conditions without a receipt.
++        value, _, _, _ = visit(s, *s.materials())
++        return {"1": "A", "0": "D", "?": "U", "!": "I"}[value]
+     if s.seen[4] in "1p" or s.fresh == "0":
+         return "D"
+     if s.seen[0] != "1":
+--- a/tests/coverage/host.rs
++++ b/tests/coverage/host.rs
+@@ -200,9 +200,11 @@
+     }
+ }
+
+-fn alternative(law: &str, items: &Items<'_>, registered: u8) -> u8 {
++fn alternative(law: &str, at: u64, items: &Items<'_>, registered: u8) -> u8 {
+     match law {
+         "external" => b'?',
++        // Both final rulings in E1 concern the second authority cut only.
++        "final" if at != 2 => b'?',
+         "final" => match (
+             items.contains("report.6.2.in") && items.contains("proof.a4,a5"),
+             items.contains("report.7.2.out"),
+@@ -217,9 +219,18 @@
+ }
+
+ // Relevance under supplement.md. No conflict here can yield a v1 receipt.
+-fn dispute([u, _, w, _, bar]: [u8; 5], now: Truth) -> char {
++fn dispute([u, _, w, _, bar]: [u8; 5], ctx: &Context) -> char {
++    let now = ctx.fresh;
+     if matches!(bar, b'1' | b'p') || now == Truth::No {
+         'D'
++    } else if ctx.request.permission == Permission::Apply && u == b'J' {
++        // Allocation 6 is independent of either resolution of V.
++        match ctx.submission {
++            Truth::No => 'D',
++            Truth::Conflict => 'I',
++            Truth::Yes if now == Truth::Yes && bar == b'0' => 'A',
++            Truth::Yes | Truth::Open => 'U',
++        }
+     } else if u != b'1' {
+         'U'
+     } else if w != b'0' {
+@@ -301,10 +312,10 @@
+     let ctx = context(trust, law, request, at, &items)?;
+     let (states, reports) = inspect(header, &pins, at, &items)?;
+     let [u, retired, w, reg, b] = states;
+-    let v = alternative(law, &items, reg);
++    let v = alternative(law, at, &items, reg);
+     let ledger = audit(delivery, states, v, law, at);
+     let conflict = v == b'!';
+-    let diagnostic = conflict.then(|| dispute(states, ctx.fresh));
++    let diagnostic = conflict.then(|| dispute(states, &ctx));
+     let basis = (!conflict).then(|| Basis::project(delivery, ctx, [u, retired, w, v, b]));
+     let closed = if let Some(value) = &basis {
+         if value.ctx.closed { '1' } else { '0' }

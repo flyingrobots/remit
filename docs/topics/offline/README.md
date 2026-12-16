@@ -47,6 +47,7 @@ The operator must establish the following premises before approving the snapshot
 
 - `closed` says the list of potentially sufficient routes is complete. A known route can still have `Open` standing.
 - `clearance` accounts for global prohibitions.
+- Check withdrawal coverage for each link in every listed route at the selected cut. Include applicable withdrawals. If coverage is unknown and the link could still stand, set its `standing` to `Open`. Keep `closed` true when the route list is complete.
 - `fresh` covers the selected historical cut for this use.
 - `submission` concerns the matching submission for Apply.
 

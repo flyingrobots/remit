@@ -84,3 +84,6 @@ jobs:
           cargo fmt --all -- --check
           cargo clippy --offline --locked --all-targets -- -D warnings
           cargo run --offline --locked -- check
+      - name: Exercise message generator diagnostics
+        working-directory: tools/messages
+        run: python3 -BS -m unittest -v test_diagnostics

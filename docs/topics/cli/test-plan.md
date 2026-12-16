@@ -35,3 +35,7 @@ The [native tests](../../../remit/tests/native.rs) run the binary in a temporary
 | Leave an extra JSON Schema beside the generated files | The message generator’s `check` command reports the unexpected file and leaves it intact |
 
 _Table 2. Runtime checks complement both read-only [regeneration checks](README.md#generate-the-contracts)._
+
+## Message generator
+
+Planned. Run the generator in a temporary checkout. Check the exit status and repository-relative diagnostic for a missing schema, stale Rust binding, extra schema, unreadable schema, missing declaration and failed write. Compare the files before and after each check. Regenerate and compare every output with the committed bytes.

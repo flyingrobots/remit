@@ -18,3 +18,7 @@ From `remit/`, run `cargo test --offline --locked --test cli` after fetching the
 | C12 | Pass only one pin or unsupported syntax | Exit 2 with a usage error and empty standard output | `reject_partial_pins_and_unsupported_syntax` |
 
 _Table 1. Successful verification concerns a receipt. An invocation has no power to carry out the requested action._
+
+## Native writer
+
+Exercise discovery, a real invocation receipt, the separately saved decision and replay. Check dry runs and existing files. Validate the generated output types against their declared schemas and compare regeneration with the checked-in files.

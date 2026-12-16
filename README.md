@@ -38,6 +38,8 @@ _Listing 2. The outer runner counts suites. The portable suite compares 1,147 de
 
 _Table 1. The [runner](fixtures/run.py) checks the original forecast discrepancies before accepting the revised comparison. A new discrepancy fails the suite._
 
+[GitHub Actions](.github/workflows/replay.yml) runs the portable and oracle suites on pull requests and pushes to `main`. The invocation and history suites require the separate checkouts listed below.
+
 ## Run in Docker
 
 Use Docker Compose with support for read-only image mounts and install jq. The test run used Docker Engine 29.8.2 and Compose 5.5.0. Both targets use the same host staging step and accept the same suite names.

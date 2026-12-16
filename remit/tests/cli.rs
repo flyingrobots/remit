@@ -367,3 +367,97 @@ fn exact_byte_limit_accepts_a_valid_document_only_through_the_cap() {
     let projection = case.invoke("explain", "saved decision.json");
     assert_eq!(one(success(&projection))["projection"], "WITHHELD");
 }
+
+#[test]
+fn wesley_provenance_matches_the_declaration_and_parser() {
+    use sha2::{Digest, Sha256};
+
+    fn digest(file: &str) -> String {
+        let bytes = fs::read(file).unwrap_or_else(|err| panic!("Cannot read {file} ({err})"));
+        format!("{:x}", Sha256::digest(bytes))
+    }
+
+    let source = digest("cli/remit.graphql");
+    let manifest: Value =
+        serde_json::from_slice(&fs::read("cli/generated/cli.provenance.json").unwrap()).unwrap();
+    assert_eq!(manifest["sourceDigest"], source);
+    let outputs = manifest["outputs"].as_array().unwrap();
+    let [parser] = outputs.as_slice() else {
+        panic!("Expected one standalone parser");
+    };
+    assert_eq!(parser["path"], "cli.rs");
+    assert_eq!(parser["sha256"], digest("cli/generated/cli.rs"));
+}
+
+#[test]
+fn paths_can_follow_options_and_contain_equals() {
+    let case = Case::setup();
+    let dir = case.dir.path();
+    fs::copy(dir.join("request.json"), dir.join("a=b")).unwrap();
+    let result = Command::new(CLI)
+        .current_dir(dir)
+        .args([
+            "evaluate",
+            "--trust",
+            "trust.json",
+            "--evidence",
+            "evidence",
+            "a=b",
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(
+        success(&result),
+        success(&case.invoke("evaluate", "request.json"))
+    );
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn native_paths_survive_argument_parsing() {
+    use std::{ffi::OsStr, os::unix::ffi::OsStrExt};
+    let case = Case::setup();
+    let dir = case.dir.path();
+    let request = OsStr::from_bytes(b"request-\xff");
+    let snapshot = OsStr::from_bytes(b"evidence-\xfe");
+    let pins = OsStr::from_bytes(b"trust-\xfd");
+    let expected = case.invoke("evaluate", "request.json");
+    for (src, dest) in [
+        ("request.json", request),
+        ("evidence", snapshot),
+        ("trust.json", pins),
+    ] {
+        fs::rename(dir.join(src), dir.join(dest)).unwrap();
+    }
+    let result = Command::new(CLI)
+        .current_dir(dir)
+        .arg("evaluate")
+        .arg(request)
+        .arg("--trust")
+        .arg(pins)
+        .arg("--evidence")
+        .arg(snapshot)
+        .output()
+        .unwrap();
+    assert_eq!(success(&result), success(&expected));
+}
+
+#[test]
+fn reject_partial_pins_and_unsupported_syntax() {
+    for args in [
+        &["explain", "r", "--trust", "PRIVATE"][..],
+        &["explain", "r", "--evidence", "PRIVATE"],
+        &["explain", "r", "--trust=PRIVATE", "--evidence", "e"],
+        &["explain", "r", "--trust", "t", "--evidence", "-"],
+        &["explain", "r", "--trust", "", "--evidence", "e"],
+        &["explain", "--", "r"],
+        &["explain", "-"],
+        &["explain", ""],
+        &["explain", "r", "--help"],
+        &["explain", "--schema"],
+        &["--version"],
+        &["--dry-run", "explain", "r"],
+    ] {
+        failure(&run(args), 2, "usage");
+    }
+}

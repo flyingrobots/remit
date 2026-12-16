@@ -23,11 +23,14 @@ def checked(args: tuple[str, ...] | list[str], folder: Path, deadline: int) -> N
     with subprocess.Popen(args, cwd=folder, start_new_session=True) as child:
         try:
             result = child.wait(timeout=deadline)
-        except (KeyboardInterrupt, subprocess.TimeoutExpired):
-            if child.poll() is None:
+        finally:
+            # Each fixture command owns a private session. Descendants can
+            # outlive its leader even on successful exit.
+            try:
                 os.killpg(child.pid, signal.SIGKILL)
-                child.wait()
-            raise
+            except ProcessLookupError:
+                pass
+            child.wait()
         if result:
             raise subprocess.CalledProcessError(result, args)
 
@@ -187,18 +190,29 @@ def check(suite: str, mode: str) -> None:
             ]
         try:
             checked(command, ROOT, 900)
-        except (KeyboardInterrupt, subprocess.TimeoutExpired):
+        except (KeyboardInterrupt, subprocess.TimeoutExpired) as failure:
             if mode == "docker":
-                subprocess.run(
-                    ["docker", "rm", "-f", Path(scratch).name],
-                    cwd=ROOT,
-                    timeout=30,
-                    check=True,
-                )
+                try:
+                    subprocess.run(
+                        ["docker", "rm", "-f", Path(scratch).name],
+                        cwd=ROOT,
+                        timeout=30,
+                        check=True,
+                    )
+                except (OSError, subprocess.SubprocessError) as cleanup:
+                    failure.add_note(f"Container cleanup failed: {cleanup}")
             raise
 
 
-if __name__ == "__main__":
+class Termination(KeyboardInterrupt):
+    """Unwind stage and process cleanup before restoring SIGTERM status."""
+
+
+def terminate(_number: int, _frame: object) -> None:
+    raise Termination
+
+
+def main() -> None:
     os.umask(0o077)
     mode = sys.argv[1]
     if mode == "stage":
@@ -207,3 +221,14 @@ if __name__ == "__main__":
         check(sys.argv[2], mode)
     else:
         raise ValueError("Unknown fixture mode")
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, terminate)
+    try:
+        main()
+    except Termination as failure:
+        for note in getattr(failure, "__notes__", ()):
+            print(note, file=sys.stderr)
+        signal.signal(signal.SIGTERM, signal.SIG_DFL)
+        signal.raise_signal(signal.SIGTERM)

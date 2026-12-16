@@ -60,28 +60,36 @@ class Cleanup(unittest.TestCase):
     def test_interrupt_during_container_launch(self) -> None:
         # Exercise the CLI boundary without starting a container. The stand-in
         # interrupts its own staging parent, then reports a missing container.
-        with TemporaryDirectory() as tmp:
-            docker = Path(tmp) / "docker"
-            docker.write_text(
-                "#!/usr/bin/env python3\n"
-                "import os, signal, sys\n"
-                "if sys.argv[1] == 'rm': sys.exit(7)\n"
-                "os.kill(os.getppid(), signal.SIGINT)\n",
-                encoding="ascii",
-            )
-            docker.chmod(0o700)
-            result = subprocess.run(
-                [sys.executable, "-IB", "fixtures/stage.py", "docker", "oracle"],
-                env={**os.environ, "PATH": tmp + os.pathsep + os.environ["PATH"]},
-                cwd=ROOT,
-                start_new_session=True,
-                capture_output=True,
-                check=False,
-                timeout=60,
-            )
-            self.assertIn(b"KeyboardInterrupt", result.stderr)
-            self.assertIn(b"Container cleanup failed", result.stderr)
-            self.assertEqual(result.returncode, -signal.SIGINT)
+        for stop in (signal.SIGINT, signal.SIGTERM):
+            with self.subTest(signal=stop), TemporaryDirectory() as tmp:
+                docker = Path(tmp) / "docker"
+                docker.write_text(
+                    "#!/usr/bin/env python3\n"
+                    "import os, signal, sys\n"
+                    "if sys.argv[1] == 'rm': sys.exit(7)\n"
+                    "os.kill(os.getppid(), int(os.environ['STOP_SIGNAL']))\n",
+                    encoding="ascii",
+                )
+                docker.chmod(0o700)
+                result = subprocess.run(
+                    [sys.executable, "-IB", "fixtures/stage.py", "docker", "oracle"],
+                    env={
+                        **os.environ,
+                        "STOP_SIGNAL": str(int(stop)),
+                        "TMPDIR": tmp,
+                        "PATH": tmp + os.pathsep + os.environ["PATH"],
+                    },
+                    cwd=ROOT,
+                    start_new_session=True,
+                    capture_output=True,
+                    check=False,
+                    timeout=60,
+                )
+                self.assertEqual(result.returncode, -stop)
+                self.assertEqual(list(Path(tmp).glob("remit-stage-*")), [])
+                self.assertIn(b"Container cleanup failed", result.stderr)
+                if stop == signal.SIGINT:
+                    self.assertIn(b"KeyboardInterrupt", result.stderr)
 
     def test_exited_group_preserves_status(self) -> None:
         with TemporaryDirectory() as tmp:

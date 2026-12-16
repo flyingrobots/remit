@@ -165,6 +165,8 @@ def check(suite: str, mode: str) -> None:
         out = Path(scratch).resolve() / "inputs"
         stage(out, suite)
         if mode == "native":
+            # The parent removes the work tree even if the child is interrupted.
+            os.environ["TMPDIR"] = scratch
             command = [sys.executable, "-IB", str(out / "run.py"), suite]
         else:
             os.environ["REMIT_FIXTURE_DIR"] = str(out)

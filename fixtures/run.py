@@ -23,6 +23,7 @@ class Fixtures(unittest.TestCase):
         cls.addClassCleanup(temp.cleanup)
         cls.work = Path(temp.name)
         cls.root = cls.work / "remit"
+        os.environ["CARGO_TARGET_DIR"] = str(cls.root / "target")
         os.environ["REMIT_ROOT"] = str(cls.root)
         os.environ["REMIT_PYTHON"] = sys.executable
         os.environ["CAPTURE"] = str(cls.work / "capture")
@@ -115,7 +116,6 @@ if __name__ == "__main__":
     os.umask(0o077)
     os.environ["CARGO_INCREMENTAL"] = "0"
     os.environ["CARGO_NET_OFFLINE"] = "true"
-    os.environ.pop("CARGO_TARGET_DIR", None)
     suite = sys.argv[1:]
     if suite not in (
         [],

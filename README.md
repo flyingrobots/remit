@@ -40,17 +40,22 @@ _Table 1. The [runner](fixtures/run.py) checks the original forecast discrepanci
 
 [GitHub Actions](.github/workflows/replay.yml) runs the portable and oracle suites on pull requests and pushes to `main`. The invocation and history suites require the separate checkouts listed below.
 
+Two limits matter when reading the original studies. [C02 and C10](tests/conformance.rs#L245-L248) use the same withdrawn delegation. C10 supplies no independent test of signature renewal. The [original forecast manifest](study/forecast-v2.sha256) lists 23 distinct files in 24 entries. It checks `study/forecast_v2.py` twice.
+
 ## Run in Docker
 
-Use Docker Compose with support for read-only image mounts and install jq. The test run used Docker Engine 29.8.2 and Compose 5.5.0. Both targets use the same host staging step and accept the same suite names.
+Install Rust 1.100.1, Make, Python 3.13 and jq on the host. Run `cargo fetch --locked` from the repository root once. Both targets stage the locked crates on the host with `cargo vendor --offline` before running the tests.
+
+Use Docker Compose with support for read-only image mounts. The test run used Docker Engine 29.8.2 and Compose 5.5.0.
 
 ```sh
 make -C fixtures docker SUITE=oracle
-make -C fixtures docker SUITE=invocation
-make -C fixtures docker
+make -C fixtures docker SUITE=invocation PARLEY=/path/to/parley-vous CLAIMS=/path/to/contextual-claims
+make -C fixtures docker SUITE=history WARP=/path/to/git-warp
+make -C fixtures docker PARLEY=/path/to/parley-vous CLAIMS=/path/to/contextual-claims WARP=/path/to/git-warp
 ```
 
-_Listing 3. Choose one command. Omitting `SUITE` runs all four suites and requires both optional adapters. Substitute `native` for `docker` to run on the host._
+_Listing 3. Choose one command and substitute your checkout paths. Omitting `SUITE` runs all four suites and requires both optional adapters. Substitute `native` for `docker` to run on the host._
 
 The [Makefile](fixtures/Makefile) accepts `PYTHON` to select a Python 3.13 executable. The [staging step](fixtures/stage.py) reads the current Rust sources and checks 23 files against the [fixture manifest](fixtures/inputs.sha256). The original oracle also checks its [source pins](study/forecast-v2.sha256). A mismatch calls for investigation before changing any expectation.
 
@@ -66,6 +71,8 @@ The portable and oracle suites run from a checkout or an unpacked Remit source a
 | `history` | `WARP` for Git Warp at `2035b262` | Node 26, npm and the Git Warp development dependencies installed for compilation |
 
 _Table 2. The [full revisions](fixtures/stage.py) must exist locally. Set the variables to the checkout directories on the make command line. The runner leaves those checkouts in place. Access to the external projects is separate from access to Remit._
+
+The [defaults](fixtures/Makefile#L3-L5) are `~/git/parley-vous`, `~/Downloads/contextual-claims` and `~/git/git-warp`, respectively. Choose a Git Warp checkout you trust. The [history build](history/prepare.py) runs the TypeScript compiler from that checkout on the host.
 
 ## Where authority comes from
 

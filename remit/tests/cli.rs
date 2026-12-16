@@ -49,7 +49,9 @@ fn validate(line: &[u8], docs: &[Value]) -> Value {
 }
 
 fn one(bytes: &[u8]) -> Value {
-    assert_eq!(bytes.iter().filter(|&&c| c == b'\n').count(), 1);
+    let line = std::str::from_utf8(bytes).unwrap();
+    assert!(line.ends_with('\n'));
+    assert_eq!(line.lines().count(), 1);
     validate(bytes, &schemas())
 }
 
@@ -192,7 +194,7 @@ fn claimed_judgment_is_never_disclosed() {
 
 fn failure(output: &Output, status: i32, code: &str) {
     assert_eq!(output.status.code(), Some(status));
-    assert!(output.stdout.is_empty());
+    assert_eq!(output.stdout, b"");
     let err = one(&output.stderr);
     assert_eq!(err["event"], "error");
     assert_eq!(err["code"], code);

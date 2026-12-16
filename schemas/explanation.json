@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flyingrobots.dev/remit/schemas/remit.explanation/1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "_schema",
+    "event",
+    "projection"
+  ],
+  "properties": {
+    "_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "const": "remit.explanation"
+        },
+        "version": {
+          "const": "1.0.0"
+        }
+      }
+    },
+    "event": {
+      "const": "explanation"
+    },
+    "projection": {
+      "enum": [
+        "Authorized",
+        "Denied",
+        "Underdetermined",
+        "Inconsistent",
+        "Reported",
+        "WITHHELD"
+      ]
+    }
+  }
+}

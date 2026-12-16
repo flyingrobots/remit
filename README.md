@@ -6,6 +6,10 @@ Suppose I withdraw the only delegation you can see. A complete register rules ou
 
 The [portable fixtures](portable/source/cases.tsv) ask both questions. The first answer is Denied. The second is Underdetermined. The [Rust evaluator](src/lib.rs) and the [independent Python reader](portable/consume.py) must agree on every byte of the decision.
 
+## Check a decision from the terminal
+
+[Run the command line example](docs/topics/cli/README.md) to save a receipt, verify it offline and see how an observer’s policy changes the answer you may disclose. Rust 1.100.1 and Cargo are sufficient.
+
 ## Use the Rust library
 
 [Run the offline example](docs/topics/offline/README.md) to save a private decision and verify it with independently pinned inputs. Applications with their own evidence adapters can use the existing verifier port through `remit::host`. The [documentation](docs/README.md) describes the trust boundary.

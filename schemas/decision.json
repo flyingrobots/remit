@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flyingrobots.dev/remit/schemas/remit.decision/1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "_schema",
+    "event",
+    "request_json",
+    "snapshot_sha256",
+    "id",
+    "canonical",
+    "judgment"
+  ],
+  "properties": {
+    "_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "const": "remit.decision"
+        },
+        "version": {
+          "const": "1.0.0"
+        }
+      }
+    },
+    "event": {
+      "const": "decision"
+    },
+    "request_json": {
+      "type": "string",
+      "maxLength": 8192,
+      "minLength": 1
+    },
+    "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "canonical": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{2})+$",
+      "maxLength": 262144
+    },
+    "judgment": {
+      "enum": [
+        "Authorized",
+        "Denied",
+        "Underdetermined",
+        "Inconsistent"
+      ]
+    }
+  }
+}

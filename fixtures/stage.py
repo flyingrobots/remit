@@ -5,11 +5,11 @@ import shutil
 import signal
 import subprocess
 import sys
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
-STUDY = "HEAD"
 PARLEY = "e540b3217ae5bfba3bd0b7ad5826879e1b471ee4"
 CLAIMS = "c2c74a374f01e3135b54adca28b25cbb6377c6f5"
 WARP = "2035b262da7880d3b7ebf0d85a453daa30d7ccfa"
@@ -40,27 +40,54 @@ def export(repo: Path, commit: str, target: Path, *paths: str) -> None:
         run(target, "tar", "-xf", archive)
 
 
+def stage_remit(source: Path, remit: Path) -> None:
+    """Use the supplied source tree, including in an unpacked source archive."""
+    remit.mkdir()
+    for file in (
+        "Cargo.toml",
+        "Cargo.lock",
+        "rust-toolchain.toml",
+        "history/tsconfig.json",
+    ):
+        dest = remit / file
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / file, dest)
+    for folder, pattern in (
+        ("src", "**/*.rs"),
+        ("examples", "**/*.rs"),
+        ("tests", "**/*.rs"),
+        ("portable", "*.py"),
+        ("study", "*.py"),
+        ("history", "*.py"),
+        ("history", "*.ts"),
+    ):
+        for path in (source / folder).glob(pattern):
+            dest = remit / path.relative_to(source)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, dest)
+
+    # Keep generated runs and timings out of the comparison.
+    manifest = source / "fixtures/inputs.sha256"
+    for line in manifest.read_text(encoding="ascii").splitlines():
+        expected, name = line.split("  ", 1)
+        path = (source / name).resolve(strict=True)
+        if (
+            not path.is_relative_to(source)
+            or path.relative_to(source).as_posix() != name
+        ):
+            raise ValueError("Invalid input path")
+        data = path.read_bytes()
+        if sha256(data).hexdigest() != expected:
+            raise ValueError(f"Frozen input changed: {name}")
+        dest = remit / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+
+
 def stage(out: Path, suite: str) -> None:
     out.mkdir(mode=0o700)
     remit = out / "remit"
-    # Test today's implementation. The coverage study checks its own historical
-    # source pins and will explicitly reject an incompatible revision.
-    remit.mkdir()
-    for name in ("src", "examples"):
-        shutil.copytree(ROOT / name, remit / name)
-    for file in ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml"):
-        shutil.copyfile(ROOT / file, remit / file)
-
-    export(
-        ROOT,
-        STUDY,
-        remit,
-        "tests",
-        "answers.tsv",
-        "portable",
-        "study",
-        "history",
-    )
+    stage_remit(ROOT, remit)
     run(remit, "cargo", "vendor", "--offline", "--locked", "vendor")
     (remit / ".cargo").mkdir()
     (remit / ".cargo/config.toml").write_text(
@@ -103,8 +130,9 @@ def stage_invocation(out: Path) -> None:
     probe = recorder / "probe"
     probe.mkdir()
     for file in (ROOT / "invocation").iterdir():
-        if file.suffix == ".ts" or file.name == "predictions.tsv":
+        if file.suffix == ".ts":
             shutil.copyfile(file, probe / file.name)
+    shutil.copyfile(out / "remit/invocation/predictions.tsv", probe / "predictions.tsv")
 
 
 def stage_history(out: Path, remit: Path) -> None:

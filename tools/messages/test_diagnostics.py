@@ -73,6 +73,10 @@ class Diagnostics(unittest.TestCase):
             self.assertNotIn(str(self.root), result.stderr)
         return result.stderr
 
+    def test_fixture_preserves_rust_toolchain(self) -> None:
+        pin = Path("rust-toolchain.toml")
+        self.assertEqual((self.root / pin).read_bytes(), (ROOT / pin).read_bytes())
+
     def test_missing_schema(self) -> None:
         (self.root / SCHEMA).unlink()
         message = self.invoke("check", error=f"Missing generated file: {SCHEMA}")

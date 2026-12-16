@@ -24,6 +24,7 @@ class Fixtures(unittest.TestCase):
         cls.work = Path(temp.name)
         cls.root = cls.work / "remit"
         os.environ["CARGO_TARGET_DIR"] = str(cls.root / "target")
+        os.environ["CARGO_BUILD_BUILD_DIR"] = str(cls.root / "build")
         os.environ["REMIT_ROOT"] = str(cls.root)
         os.environ["REMIT_PYTHON"] = sys.executable
         os.environ["CAPTURE"] = str(cls.work / "capture")

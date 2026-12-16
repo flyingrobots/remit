@@ -23,13 +23,20 @@ def checked(args: tuple[str, ...] | list[str], folder: Path, deadline: int) -> N
     with subprocess.Popen(args, cwd=folder, start_new_session=True) as child:
         try:
             result = child.wait(timeout=deadline)
-        except (KeyboardInterrupt, subprocess.TimeoutExpired):
-            if child.poll() is None:
+            if result:
+                raise subprocess.CalledProcessError(result, args)
+        except (
+            KeyboardInterrupt,
+            subprocess.TimeoutExpired,
+            subprocess.CalledProcessError,
+        ):
+            # Descendants can outlive the leader of this private session.
+            try:
                 os.killpg(child.pid, signal.SIGKILL)
-                child.wait()
+            except ProcessLookupError:
+                pass
+            child.wait()
             raise
-        if result:
-            raise subprocess.CalledProcessError(result, args)
 
 
 def export(repo: Path, commit: str, target: Path, *paths: str) -> None:

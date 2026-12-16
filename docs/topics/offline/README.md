@@ -39,7 +39,7 @@ _Table 1. All inputs use UTF-8 JSON. Digests use 64 lowercase hexadecimal digits
 
 ## Supply a snapshot
 
-The [input definitions](../../../remit/src/input.rs) map to the [reference fields](../../../src/lib.rs). Use unsigned 64-bit integers for identifiers and masks. Preserve exact integers when producing JSON. The host assigns meanings to local identifiers and resource bits. The permission bits are Propose 1, Submit 2, Apply 4 and Delegate 8. A Delegate request requires the recipient, rights and remaining depth in its payload.
+The [input definitions](../../../remit/src/input.rs) map to the [reference fields](../../../src/lib.rs). Use literal JSON strings for permissions, evidence values and boundaries. Use unsigned 64-bit integers for identifiers and masks. Preserve exact integers when producing JSON. The host assigns meanings to local identifiers and resource bits. The permission bits are Propose 1, Submit 2, Apply 4 and Delegate 8. A Delegate request requires the recipient, rights and remaining depth in its payload.
 
 The adapter asks a new question at the supplied cut. It has no retained admission or graph observation. Use your own verifier for those inputs. A `Right` records a root or delegation. A `Withdraw` records a withdrawal, its jurisdiction, scope and effective position. Every fact needs a distinct identifier after exact duplicates collapse. The reference port applies its own size and fuel limits.
 

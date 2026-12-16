@@ -11,5 +11,6 @@ These checks run in `remit/tests/offline.rs`. From `remit/`, run `cargo test --o
 | R5 | Restrict the projection | Reveal only what the observer may see | `occurrence_projection`, `verdict_projection`, `restricted_hides_existence`, `forged_judgment_fails_before_projection` |
 | R6 | Vary bytes and fuel | Reconstruct genuine records and reject altered evidence | `changed_evidence_never_replays`, `arbitrary_record_requires_reconstruction`, `replay_with_variable_fuel` |
 | R7 | Swap equivalent inputs or policies | Distinguish exact bytes and isolate the projection | `repinned_fuel_cannot_relabel_an_existing_delivery`, `projection_requires_a_literal_name` and the `Pinned` compile-fail example |
+| R8 | Supply object aliases for names | Require a string for each named input | `permission_requires_a_name`, `evidence_requires_a_truth_name`, `checkpoint_requires_a_boundary_name` |
 
 _Table 1. The [public tests](../../../remit/tests/offline.rs) compare behavior at the Rust API._

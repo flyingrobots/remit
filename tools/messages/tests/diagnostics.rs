@@ -12,7 +12,8 @@ use tempfile::TempDir;
 const BINDING: &str = "remit/cli/messages.rs";
 const SOURCE: &str = "remit/cli/messages.graphql";
 const SCHEMA: &str = "schemas/explanation.json";
-const REMEDY: &str = "cargo run --locked --manifest-path tools/messages/Cargo.toml -- generate";
+const REMEDY: &str =
+    "cargo run --locked --manifest-path tools/messages/Cargo.toml -- --root DIRECTORY generate";
 
 struct Project(TempDir);
 
@@ -112,6 +113,7 @@ fn missing_schema() {
     fs::remove_file(project.path(SCHEMA)).unwrap();
     let error = project.invoke("check", Some(&format!("Missing generated file: {SCHEMA}")));
     assert!(error.contains(REMEDY));
+    assert!(!error.contains("Cargo.toml -- generate"));
 }
 
 #[test]
@@ -121,6 +123,7 @@ fn missing_directory() {
     fs::rename(project.path("schemas"), project.path("original")).unwrap();
     let error = project.invoke("check", Some("Missing generated file: schemas/"));
     assert!(error.contains(REMEDY));
+    assert!(!error.contains("Cargo.toml -- generate"));
     assert!(!project.path("schemas").try_exists().unwrap());
     project.invoke("generate", None);
     for (path, (bytes, _)) in original {
@@ -135,6 +138,7 @@ fn stale_binding() {
     fs::write(project.path(BINDING), b"stale").unwrap();
     let error = project.invoke("check", Some(&format!("Stale generated file: {BINDING}")));
     assert!(error.contains(REMEDY));
+    assert!(!error.contains("Cargo.toml -- generate"));
 }
 
 #[test]
@@ -149,7 +153,7 @@ fn unreadable_schema() {
     let project = Project::new();
     fs::write(project.path(SCHEMA), [0xff]).unwrap();
     let error = project.invoke("check", Some(&format!("Cannot read {SCHEMA}: ")));
-    assert!(!error.contains(REMEDY));
+    assert!(!error.contains("cargo run --locked"));
 }
 
 #[test]
@@ -157,7 +161,7 @@ fn missing_declaration() {
     let project = Project::new();
     fs::remove_file(project.path(SOURCE)).unwrap();
     let error = project.invoke("check", Some(&format!("Cannot read {SOURCE}: ")));
-    assert!(!error.contains(REMEDY));
+    assert!(!error.contains("cargo run --locked"));
 }
 
 #[test]

@@ -106,7 +106,7 @@ The portable and oracle suites run from a checkout or an unpacked Remit source a
 
 _Table 2. The [full revisions](research/fixtures/stage.py) must exist locally. Set the variables to the checkout directories on the make command line. The runner leaves those checkouts in place. Access to the external projects is separate from access to Remit._
 
-The [defaults](research/fixtures/Makefile#L3-L5) are `~/git/parley-vous`, `~/Downloads/contextual-claims` and `~/git/git-warp`, respectively. Choose a Git Warp checkout you trust. The [history build](research/history/prepare.py) runs the TypeScript compiler from that checkout on the host.
+The [defaults](research/fixtures/Makefile#L4-L6) are `~/git/parley-vous`, `~/Downloads/contextual-claims` and `~/git/git-warp`, respectively. Relative overrides on `make -C fixtures` resolve from `fixtures/`, including `PYTHON`. Choose a Git Warp checkout you trust. The [history build](research/history/prepare.py) runs the TypeScript compiler from that checkout on the host.
 
 ## Where authority comes from
 

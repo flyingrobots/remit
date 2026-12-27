@@ -70,12 +70,20 @@ fn wire(document: &mut json_schema::Document) -> Result<()> {
 }
 
 fn run() -> Result<()> {
-    let check = match std::env::args().nth(1).as_deref() {
-        Some("generate") => false,
-        Some("check") => true,
-        _ => return Err("Expected generate or check".into()),
+    const USAGE: &str = "Usage: remit-messages [--root DIRECTORY] check|generate";
+    let mut args = std::env::args_os().skip(1).peekable();
+    let root = if args.peek().is_some_and(|arg| arg == "--root") {
+        args.next();
+        std::path::PathBuf::from(args.next().filter(|p| !p.is_empty()).ok_or(USAGE)?)
+    } else {
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
     };
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let mode = args.next().ok_or(USAGE)?;
+    let check = match (mode.to_str(), args.next()) {
+        (Some("check"), None) => true,
+        (Some("generate"), None) => false,
+        _ => return Err(USAGE.into()),
+    };
     let declaration = "remit/cli/messages.graphql";
     let sdl = fs::read_to_string(root.join(declaration))
         .map_err(|error| format!("Cannot read {declaration}: {error}"))?;

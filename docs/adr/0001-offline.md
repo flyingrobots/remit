@@ -4,7 +4,7 @@ Proposed for v0.1 on 2026-12-16.
 
 ## Context
 
-The original evaluator accepts authenticated materials from a verifier. Its source is part of a [frozen comparison](../../study/rulings/baseline.sha256). A JSON parser alone has no jurisdiction to declare an inventory complete.
+The original evaluator accepts authenticated materials from a verifier. Its source is part of a [frozen comparison](../../research/study/rulings/baseline.sha256). A JSON parser alone has no jurisdiction to declare an inventory complete.
 
 ## Decision
 

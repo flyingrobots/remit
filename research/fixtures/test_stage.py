@@ -72,7 +72,7 @@ class Cleanup(unittest.TestCase):
                 )
                 docker.chmod(0o700)
                 result = subprocess.run(
-                    [sys.executable, "-IB", "fixtures/stage.py", "docker", "oracle"],
+                    [sys.executable, "-IB", "research/fixtures/stage.py", "docker", "oracle"],
                     env={
                         **os.environ,
                         "STOP_SIGNAL": str(int(stop)),

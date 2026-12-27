@@ -9,7 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PARLEY = "e540b3217ae5bfba3bd0b7ad5826879e1b471ee4"
 CLAIMS = "c2c74a374f01e3135b54adca28b25cbb6377c6f5"
 WARP = "2035b262da7880d3b7ebf0d85a453daa30d7ccfa"
@@ -50,7 +50,6 @@ def stage_remit(source: Path, remit: Path) -> None:
         "Cargo.toml",
         "Cargo.lock",
         "rust-toolchain.toml",
-        "history/tsconfig.json",
     ):
         dest = remit / file
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -64,24 +63,32 @@ def stage_remit(source: Path, remit: Path) -> None:
         ("study/rulings", "*.py"),
         ("history", "*.py"),
         ("history", "*.ts"),
+        ("history", "tsconfig.json"),
     ):
-        for path in (source / folder).glob(pattern):
-            dest = remit / path.relative_to(source)
+        base = source if folder in {"src", "examples", "tests"} else source / "research"
+        for path in (base / folder).glob(pattern):
+            dest = remit / path.relative_to(base)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, dest)
 
     # Keep generated runs and timings out of the comparison.
     for name in ("inputs.sha256", "rulings.sha256"):
-        copy_pinned(source, remit, source / "fixtures" / name)
+        copy_pinned(source, remit, source / "research/fixtures" / name)
 
 
 def copy_pinned(source: Path, remit: Path, manifest: Path) -> None:
     for line in manifest.read_text(encoding="ascii").splitlines():
         expected, name = line.split("  ", 1)
-        path = (source / name).resolve(strict=True)
+        relative = Path(name)
+        if name == "answers.tsv" or relative.is_relative_to("tests"):
+            location = relative
+        else:
+            location = Path("research") / relative
+        path = (source / location).resolve(strict=True)
         if (
             not path.is_relative_to(source)
-            or path.relative_to(source).as_posix() != name
+            or path.relative_to(source) != location
+            or relative.as_posix() != name
         ):
             raise ValueError("Invalid input path")
         data = path.read_bytes()
@@ -109,7 +116,7 @@ def stage(out: Path, suite: str) -> None:
     for link in out.rglob("*"):
         if link.is_symlink() and not link.resolve().is_relative_to(out):
             raise ValueError("External link in staged inputs")
-    shutil.copyfile(ROOT / "fixtures/run.py", out / "run.py")
+    shutil.copyfile(ROOT / "research/fixtures/run.py", out / "run.py")
 
 
 def stage_invocation(out: Path) -> None:
@@ -137,7 +144,7 @@ def stage_invocation(out: Path) -> None:
     )
     probe = recorder / "probe"
     probe.mkdir()
-    for file in (ROOT / "invocation").iterdir():
+    for file in (ROOT / "research/invocation").iterdir():
         if file.suffix == ".ts":
             shutil.copyfile(file, probe / file.name)
     shutil.copyfile(out / "remit/invocation/predictions.tsv", probe / "predictions.tsv")
@@ -182,7 +189,7 @@ def check(suite: str, mode: str) -> None:
                 "docker",
                 "compose",
                 "-f",
-                "fixtures/compose.yaml",
+                "research/fixtures/compose.yaml",
                 "run",
                 "--pull",
                 "never",

@@ -38,10 +38,8 @@ _Table 2. Runtime checks complement both read-only [regeneration checks](README.
 
 ## Message generator
 
-The [diagnostic tests](../../../tools/messages/test_diagnostics.py) build the generator once in a temporary copy with the checkout’s Rust toolchain file. From the repository root, run `cargo fetch --locked --manifest-path tools/messages/Cargo.toml`, then `python3 -BS -m unittest -v tools.messages.test_diagnostics` with Python 3.11 or later.
+Run `cargo test --locked --manifest-path tools/messages/Cargo.toml` from the repository root. The [Rust diagnostics suite](../../../tools/messages/tests/diagnostics.rs) runs the compiled generator with `--root DIRECTORY` on a fresh temporary copy of the declaration and generated files for each test. Without that option, the generator still uses its compiled manifest location.
 
-The tests check exit status and repository-relative paths for a missing schema, stale Rust binding, extra schema, unreadable schema, missing declaration and failed write. They compare file contents before and after each check. The regeneration test compares every output with the files copied from the current checkout.
+The tests check exit status and repository-relative paths for a missing schema, stale Rust binding, extra schema, unreadable schema, missing declaration and failed write. They compare contents and modification times across read-only checks. A malformed command must fail before writing files.
 
-`test_missing_schema_directory` removes the entire schema directory. It verifies that `check` leaves it absent and `generate` recreates the directory and its original contents.
-
-The generator locates its inputs relative to the manifest it compiled with. CI checks that the test builds stay inside the temporary copy even when the caller supplies Cargo target and build directories.
+The `missing_directory` case verifies that `check` leaves the absent schema directory untouched and `generate` recreates its contents. For an explicit root, replace `DIRECTORY` in the suggested command with the quoted absolute path of the inspected directory. For missing or stale outputs in the default checkout, review the source declaration before running `cargo run --locked --manifest-path tools/messages/Cargo.toml -- generate`. Inspect the diff and repeat the [contract checks](README.md#generate-the-contracts).

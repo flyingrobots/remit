@@ -10,7 +10,10 @@ type Result<T> = std::result::Result<T, Box<dyn Error>>;
 const REGENERATE: &str = "Regenerate from the repository root with\n\
     cargo run --locked --manifest-path tools/messages/Cargo.toml -- generate";
 
-fn output(root: &Path, file: &Path, contents: &str, check: bool) -> Result<()> {
+const EXPLICIT_REGENERATE: &str = "From the repository root, replace DIRECTORY with the absolute path of the inspected directory.\n\
+    cargo run --locked --manifest-path tools/messages/Cargo.toml -- --root DIRECTORY generate";
+
+fn output(root: &Path, file: &Path, contents: &str, check: bool, remedy: &str) -> Result<()> {
     let path = root.join(file);
     let name = file.display();
     if !check {
@@ -19,9 +22,9 @@ fn output(root: &Path, file: &Path, contents: &str, check: bool) -> Result<()> {
     }
     match fs::read_to_string(path) {
         Ok(actual) if actual == contents => Ok(()),
-        Ok(_) => Err(format!("Stale generated file: {name}\n\n{REGENERATE}").into()),
+        Ok(_) => Err(format!("Stale generated file: {name}\n\n{remedy}").into()),
         Err(error) if error.kind() == ErrorKind::NotFound => {
-            Err(format!("Missing generated file: {name}\n\n{REGENERATE}").into())
+            Err(format!("Missing generated file: {name}\n\n{remedy}").into())
         }
         Err(error) => Err(format!("Cannot read {name}: {error}").into()),
     }
@@ -70,19 +73,39 @@ fn wire(document: &mut json_schema::Document) -> Result<()> {
 }
 
 fn run() -> Result<()> {
-    let check = match std::env::args().nth(1).as_deref() {
-        Some("generate") => false,
-        Some("check") => true,
-        _ => return Err("Expected generate or check".into()),
+    const USAGE: &str = "Usage: remit-messages [--root DIRECTORY] check|generate";
+    let mut args = std::env::args_os().skip(1).peekable();
+    let (root, remedy) = if args.peek().is_some_and(|arg| arg == "--root") {
+        args.next();
+        (
+            std::path::PathBuf::from(args.next().filter(|p| !p.is_empty()).ok_or(USAGE)?),
+            EXPLICIT_REGENERATE,
+        )
+    } else {
+        (
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."),
+            REGENERATE,
+        )
     };
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let mode = args.next().ok_or(USAGE)?;
+    let check = match (mode.to_str(), args.next()) {
+        (Some("check"), None) => true,
+        (Some("generate"), None) => false,
+        _ => return Err(USAGE.into()),
+    };
     let declaration = "remit/cli/messages.graphql";
     let sdl = fs::read_to_string(root.join(declaration))
         .map_err(|error| format!("Cannot read {declaration}: {error}"))?;
     let ir = wesley_core::lower_schema_sdl(&sdl)?;
     let model = catalog(&ir)?;
     let bindings = rust::render(&model)?;
-    output(&root, Path::new("remit/cli/messages.rs"), &bindings, check)?;
+    output(
+        &root,
+        Path::new("remit/cli/messages.rs"),
+        &bindings,
+        check,
+        remedy,
+    )?;
     let directory = Path::new("schemas");
     if !check {
         fs::create_dir_all(root.join(directory))
@@ -96,7 +119,7 @@ fn run() -> Result<()> {
             .strip_prefix("remit.")
             .ok_or("Expected remit namespace")?;
         let file = directory.join(format!("{name}.json"));
-        output(&root, &file, &json_schema::print(&doc), check)?;
+        output(&root, &file, &json_schema::print(&doc), check, remedy)?;
         expected.insert(file);
     }
     // A removed declaration leaves no document to compare. Report any

@@ -72,7 +72,13 @@ class Cleanup(unittest.TestCase):
                 )
                 docker.chmod(0o700)
                 result = subprocess.run(
-                    [sys.executable, "-IB", "fixtures/stage.py", "docker", "oracle"],
+                    [
+                        sys.executable,
+                        "-IB",
+                        "research/fixtures/stage.py",
+                        "docker",
+                        "oracle",
+                    ],
                     env={
                         **os.environ,
                         "STOP_SIGNAL": str(int(stop)),
@@ -98,3 +104,49 @@ class Cleanup(unittest.TestCase):
                     [sys.executable, "-BS", "-c", "raise SystemExit(7)"], Path(tmp), 5
                 )
             self.assertEqual(failure.exception.returncode, 7)
+
+
+class FixtureEntryPoint(unittest.TestCase):
+    def test_relative_overrides_start_in_fixtures(self) -> None:
+        with TemporaryDirectory() as tmp:
+            probe = Path(tmp) / "probe"
+            probe.write_text(
+                "#!/usr/bin/env python3\n"
+                "import os, sys\n"
+                "from pathlib import Path\n"
+                "print(Path(sys.argv[2]).resolve(strict=True))\n"
+                "for name in ('WARP', 'CLAIMS', 'PARLEY'):\n"
+                "    print(Path(os.environ[name]).resolve())\n",
+                encoding="ascii",
+            )
+            probe.chmod(0o700)
+            result = subprocess.run(
+                [
+                    "make",
+                    "-s",
+                    "-C",
+                    "fixtures",
+                    "native",
+                    f"PYTHON={os.path.relpath(probe, ROOT / 'fixtures')}",
+                    "WARP=../warp",
+                    "CLAIMS=../claims",
+                    "PARLEY=../parley",
+                ],
+                cwd=ROOT,
+                check=True,
+                timeout=10,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(
+                result.stdout.splitlines()[-4:],
+                [
+                    str(ROOT / name)
+                    for name in (
+                        "research/fixtures/stage.py",
+                        "warp",
+                        "claims",
+                        "parley",
+                    )
+                ],
+            )
